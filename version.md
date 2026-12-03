@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.373`
+**Versão atual:** `0.2.374`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,17 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.374` — 2026-12-03 — LEB-D-300-A's aggregate completes Grok 4.7 at xhigh: five runs, mean 518, Bronze, 31st of 62
+
+- `results/2026/LEB-D-300-A/aggregate.json`, `results/results.json` and `results/README.md`, written by `tools/export-results.py --publish-aggregate LEB-D-300-A` from the lab's private archive. Only
+  the `grok-4.7-xhigh` entry and the aggregate's notes change (checked by agent against HEAD).
+- On the owner's word of 2026-12-03 ("vamos publicar"). `grok-4.7-xhigh` goes from two runs (mean 576) to the five scheduled: runs 1 and 2 (556, 596) through OpenCode 1.18.33 on 2026-10-18, runs 3
+  to 5 (484, 524, 438) through Grok Build CLI 1.0.92 on 2026-11-24. Run 4 was stopped at the 90-minute budget and is scored on what it left, so the mean of the four completed runs is 518 (95% interval
+  461 to 576) and the expected score per scheduled attempt 520. Runs 1, 2 and 5 lost 15 points each for a new defect of their own change; run 5's charge is the owner's ruling of 2026-11-24.
+- The entry's model id is now `grok-4.7`, xAI's own, which runs 3 to 5 sent; runs 1 and 2 sent OpenRouter's `x-ai/grok-4.7` for the same model (one model, one entry: the owner's rule of 2026-11-22).
+- A sixth run made on 2026-12-03 (390) came after the five scheduled and stays out of the archive, as runs beyond the five have since the owner's rule of 2026-10-27; the reading says so.
+- The notes now name Grok Build CLI among the clients that ran with an exception to the rule against bypassing approvals (`--always-approve`, no sandbox), and its cost as the client's own estimate.
 
 ### `0.2.373` — 2026-12-03 — The Grok Build CLI lane goes public: its session audit, its tests and its design section
 
