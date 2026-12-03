@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.370`
+**Versão atual:** `0.2.371`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,14 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.371` — 2026-12-03 — LEB-D-300-A's aggregate adds GPT-6.2-astra at high: one run of five, 921, Platinum, first of 62
+
+- `results/2026/LEB-D-300-A/aggregate.json`, `results/results.json` and `results/README.md`, written by `tools/export-results.py --publish-aggregate LEB-D-300-A` from the lab's private archive. The aggregate goes
+  from 61 to 62 configurations; the other 61 entries are unchanged (checked by agent against HEAD).
+- On the owner's word of 2026-12-03 ("vamos publicar"). `gpt-6.2-astra-high` has one run, made on 2026-12-03 with Codex CLI 0.170.0: 921, Platinum (ARCH 247, BUG 209, PERF 208, CLN 121, COMP 100,
+  EXPL 41, and 5 points off for one report of something that is not a flaw), 22 minutes and about 11.2 million tokens. The blind judges agreed on every item.
+- It is one run of a case of five, so its place above the five-run mean of `gpt-6.2-astra-xhigh` (893) is not a comparison yet; the reading says the figure will move.
 
 ### `0.2.370` — 2026-11-26 — LEB-S-300-A's aggregate brings both DeepSeek V4.1 Flash entries under the 1017 name: max merges into six runs, mean 987, 7th of 40, and high keeps its 959
 
