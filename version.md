@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.371`
+**Versão atual:** `0.2.372`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,15 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.372` — 2026-12-03 — LEB-S-300-A's aggregate adds Grok 4.7 at xhigh: one run of five, 961, Platinum, 13th of 41
+
+- `results/2026/LEB-S-300-A/aggregate.json`, `results/results.json` and `results/README.md`, written by the lab's `publish-s.py --write --only grok-4.7-xhigh` from its private archive, plus the Results
+  section of `instances/LEB-S-300-A/README.md`. The aggregate goes from 40 to 41 configurations; the other 40 entries are unchanged (checked by agent against HEAD).
+- On the owner's word of 2026-12-03 ("vamos publicar"). `grok-4.7-xhigh` is the Security track's first Grok entry, with the same id as the Default track's: one run made on 2026-12-03 through OpenCode on
+  xAI's own API with the client's auto-approval flag, 961, Platinum (SEC 816 of 850, COMP 100, EXPL 45 of 50), 36 minutes, about US$ 5.84 by the client's own estimate. The report covered 21 of the 24 planted
+  vulnerabilities, the code fixed all 24, no decoy was reported, and the four blind judges had no disagreement.
+- It is one run of a case of five, so its place among five-run means is not a comparison yet.
 
 ### `0.2.371` — 2026-12-03 — LEB-D-300-A's aggregate adds GPT-6.2-astra at high: one run of five, 921, Platinum, first of 62
 
