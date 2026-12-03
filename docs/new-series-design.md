@@ -253,7 +253,36 @@ package) runs under the same rules, with what is the client's own replaced:
   model between quotes (seen in the first smoke); a message piped in is appended as it is, and the audit compares what the record kept with the declared text.
 - **Cost and time.** The record has tokens and a cost, which is the client's own price-table estimate and is labeled as one, and no model time; the time is the session's.
 - **The provider is part of the configuration.** The same model can be reached through the vendor's own API or through a gateway (OpenRouter, Novita AI, the Kilo Code
-  gateway), and what comes back can differ. A run records its provider as `served_by`, and a gateway's run is a different agent from the vendor's own API.
+  gateway), and what comes back can differ. A run records its provider as `served_by`. A gateway's run was a different agent from the vendor's own API until
+  2026-11-22, when the owner made one model one entry whatever the route.
+
+#### Grok Build CLI as the client
+
+Built on 2026-11-24 (`tools/auditar-grok.py`, and the lab's `laboratorio-grok.py`) and proved that day on the bench VMs, by a smoke and then three cases of Grok 4.7 at
+`xhigh` on the Default track. It is xAI's own coding client (command `grok`), installed in the snapshot at an exact version (1.0.92) through npm, and it reaches xAI's own
+API; until then Grok ran through OpenCode on OpenRouter. The same case (one message, one budget, the same package) runs under the same rules, with what is the client's own
+replaced:
+
+- **The pin is the command line, and the proof is the audit.** `grok -p <message> --model <model> --effort <effort> --output-format streaming-json` starts the case. The
+  client keeps a folder per session: `summary.json` (the model, the effort, the sandbox profile, the kind of session), `events.jsonl` (every turn, with its permission mode
+  and how it ended), `chat_history.jsonl` (the user message, and the model and backend fingerprint of every assistant message) and `usage.json`. The audit reads every
+  session, the ones the agent spawns included; a message answered by another model is a switch, and a main session at another model or effort, with more user messages than
+  declared or with another text, is an operator error.
+- **Permissions: `--always-approve --sandbox off`**, the client's form of Codex's bypass: it approves every tool call without asking and runs no sandbox, on a disposable VM.
+  The lab declares `--permissions bypass` and the audit checks every turn of the main session ran in that mode with the sandbox off, and counts the tool calls. It is the
+  same exception as Codex's bypass and OpenCode's `--auto`, and a configuration whose every run auto-approved carries `client_mode: permissions auto-approved`.
+- **Authentication is the lab's xAI API key.** The key lives in a 600 file on the workstation and goes to the VM over ssh's stdin into a tmpfs file; a launcher reads it into a
+  variable it does not export, deletes the file and starts the client with the key in the client's environment alone. The snapshot holds no login, since an active login
+  would win over the key. Before the case the lab writes two settings of the client's own (`shell_environment_policy.exclude` for the key's variables and
+  `features.proc_protection`), so the commands the agent runs cannot read the lab's credential: a probe through the driver found no copy of it in the agent's environment
+  or under `/proc`. Nothing about the model, its tools or the task changes, and each run's record carries the two settings. The evidence is scanned for the key.
+- **Cost and time.** The session's `usage.json` and the stream's last line (`end`) carry the tokens and the client's own cost, an estimate from xAI's price table, labeled as
+  one; the client keeps no model time, so the time is the session's. A session the lab stops at the budget writes neither: the audit then adds up the stream's per-call
+  `usage` events and prices them with the same table, which reproduces the client's own figure on every completed run of the lab.
+- **The client's extras are left on.** The default tool list includes spawning subagents and a web search; the lab left the tools as they come, and the audit counts every
+  call by name. None of the first runs used either.
+- **One model, one entry.** Grok 4.7 at `xhigh` on the Default track has runs from both clients: runs 1 and 2 through OpenCode on OpenRouter (2026-10-18), runs 3 to 5
+  through this one (2026-11-24). How a run reached the model is not an aspect of the entry (owner, 2026-11-22); each run's record names its client and its route.
 
 ### 6.2 Outcomes
 

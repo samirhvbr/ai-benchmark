@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.372`
+**Versão atual:** `0.2.373`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,18 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.373` — 2026-12-03 — The Grok Build CLI lane goes public: its session audit, its tests and its design section
+
+- `tools/auditar-grok.py`, the audit the lab has run on every Grok Build CLI (xAI) session since 2026-11-24, moves from the private lab to `tools/` beside the Codex, OpenCode and Claude Code
+  audits: who answered every message, the effort, the permission mode of every turn, the user message against the declared one, the tokens and the client's own cost, and the outcome. A session the
+  lab stopped at the budget takes its totals from the stream's per-call usage events at xAI's price table. Re-run on the four Grok Build sessions of the lab, it gives the outcome, tokens and cost
+  each run's record holds.
+- `tests/test_auditar_grok.py`: seven tests on synthetic session folders in the shapes the client wrote (completed, switch, operator error on effort, bypass and message, the budget stop with its
+  rebuilt totals, a refusal, no end line).
+- `docs/new-series-design.md` §6.1 gets "Grok Build CLI as the client" (the pin and its proof, `--always-approve --sandbox off` as the same exception as Codex's bypass, the key kept from the
+  agent's own commands, cost and time, one model one entry), and the OpenCode section's line that a gateway's run is a different agent now says that held until the owner's rule of 2026-11-22.
+- On the owner's word of 2026-12-03 ("vamos publicar"): the Default track's Grok 4.7 entry has three runs made through this client, published in the next version.
 
 ### `0.2.372` — 2026-12-03 — LEB-S-300-A's aggregate adds Grok 4.7 at xhigh: one run of five, 961, Platinum, 13th of 41
 
