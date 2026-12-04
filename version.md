@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.374`
+**Versão atual:** `0.2.375`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,15 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.375` — 2026-12-04 — LEB-D-300-A's aggregate completes GPT-6.2-sol at xhigh: five runs, mean 717, Silver, 13th of 62
+
+- `results/2026/LEB-D-300-A/aggregate.json`, `results/results.json` and `results/README.md`, written by `tools/export-results.py --publish-aggregate LEB-D-300-A` from the lab's private archive. Only
+  the `gpt-6.2-sol-xhigh` entry changes (checked by agent against HEAD).
+- On the owner's word of 2026-12-04. `gpt-6.2-sol-xhigh` goes from three runs (mean 694) to the five scheduled: runs 1 to 3 (662, 703, 716) on 2026-11-19 stay as published, runs 4 and 5 (704, 798)
+  ran on 2026-12-03 through Codex CLI 0.170.0. Mean 717, 95% interval 681 to 760.
+- The spread, 662 to 798, is wider than most entries' (median 83 points among the other 40 five-run entries; this one is 136, the 8th widest): it comes from architecture, where run 5 scored 218 of 283 and the other
+  four 133 to 158. Run 5's two judges disagreed only on a false positive written under two spellings, settled by the standing rule; the reading names the source of the spread.
 
 ### `0.2.374` — 2026-12-03 — LEB-D-300-A's aggregate completes Grok 4.7 at xhigh: five runs, mean 518, Bronze, 31st of 62
 
