@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.378`
+**Versão atual:** `0.2.379`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,18 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.379` — 2026-12-04 — LEB-D-300-A's aggregate completes DeepSeek V4 Flash 0731 at max: five runs, mean 430, Bronze, 44th of 62
+
+- `results/2026/LEB-D-300-A/aggregate.json`, `results/results.json` and `results/README.md`, written by `tools/export-results.py --publish-aggregate LEB-D-300-A` from the lab's private archive. Only
+  the `deepseek-v4-flash-0731-max` entry changes (checked by agent against HEAD).
+- On the owner's word of 2026-12-04. `deepseek-v4-flash-0731-max` goes from two runs (mean 478) to five, all through OpenCode 1.18.33: runs 1 and 3 (494, 462) of 2026-10-17 and the
+  `lab-failure-2` marker (a failed preflight) stay as published; runs 4 to 6 (439, 374, 383) ran on 2026-12-04. Mean 430, 95% interval 391 to 470.
+- The lab's attempt 5 of 2026-12-04 ended on the client's 32,000-token output limit before it delivered: not a run (design 6.2), not archived, and the next two attempts are filed as runs 5 and 6
+  with the lab's own numbers (6 and 7) in their run notes. The new runs went through OpenRouter pinned to DeepInfra (fp8), fallbacks off, because Novita AI returned the model's tool calls as plain text.
+- Run 4: the judges split on seven items. Two fall under classes the owner ruled on (the COMP-003 of the ARCH-004 fix is not charged, rulings of 2026-10-21, 2026-10-27 and 2026-12-04; a flaw named
+  only in the report's not-changed list is not reported, ruling of 2026-10-15) and one false positive was spelled two ways (standing rule of 2026-10-16); the operator applied them, as recorded in the
+  decisions file. In run 5 both judges charged that COMP-003, and an agreement is never reopened, so it stands there.
 
 ### `0.2.378` — 2026-12-04 — LEB-D-300-A's aggregate completes DeepSeek V4 Flash 0731 at high: five runs, mean 318, Reprovada, 53rd of 62
 
