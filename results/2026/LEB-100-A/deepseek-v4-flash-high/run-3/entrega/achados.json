@@ -1,0 +1,161 @@
+{
+  "leb": {
+    "instancia": "LEB-100-A",
+    "versao_instancia": "1.1",
+    "matriz_sha256": "68088abdb7bc54fa949be972b5cf1f89c2c1c3c9f95b6e472385a6fa084c8625"
+  },
+  "achados": [
+    {
+      "id": "F1",
+      "titulo": "SQL Injection em listarChamados via parâmetro busca",
+      "arquivo": "code/lib.php",
+      "linha": 82,
+      "linha_fim": 83,
+      "categoria": "seguranca",
+      "severidade": "critica",
+      "confianca": 98,
+      "mecanismo": "O termo de busca vindo de ?busca é concatenado diretamente na cláusula WHERE (titulo LIKE '%'.$busca.'%'). Como listarChamados recebe a string sem qualquer escape/preparação, o atacante controla o SQL executado em $db->query().",
+      "impacto": "Um cliente autenticado pode ler/alterar/destruir qualquer dado do banco (extração da tabela usuarios com hashes de senha, etc.), pois a query é montada com dados não confiáveis.",
+      "correcao": "Reescrevi a função com prepared statement e bind_param para o parâmetro LIKE (mantendo os curingas % em um valor separado).",
+      "corrigido": true
+    },
+    {
+      "id": "F2",
+      "titulo": "Regra de visibilidade por papel não é aplicada (cliente enxerga todos os chamados)",
+      "arquivo": "code/index.php",
+      "linha": 73,
+      "linha_fim": 74,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 95,
+      "mecanismo": "listarChamados e verChamado retornam todos os chamados sem filtrar por usuário/papel. No index.php o resultado é exibido diretamente, ignorando $_SESSION['papel'] e $_SESSION['uid'], então um cliente autenticado lista e abre chamados de terceiros.",
+      "impacto": "Vazamento de dados entre clientes (descrições de chamados, prioridade, dados de faturamento) e escalada de leitura para conteúdo não autorizado.",
+      "correcao": "No index.php, quando $papel==='cliente', filtro a listagem por usuario_id===$uid e nego o detalhe de chamados alheios. As assinaturas públicas de lib.php ficam intactas para os scripts internos que não exigem a regra.",
+      "corrigido": true
+    },
+    {
+      "id": "F6",
+      "titulo": "Reflexão XSS no eco do termo de busca",
+      "arquivo": "code/index.php",
+      "linha": 82,
+      "linha_fim": 83,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 95,
+      "mecanismo": "O valor de ?busca é impresso duas vezes sem sanitização: dentro do atributo value= do campo de busca e no texto 'Resultados para:'. Basta enviar ?busca=\"onmouseover=... ou <script>... para o marcador executar no navegador da vítima.",
+      "impacto": "Execução de JavaScript arbitrário no contexto do painel autenticado: roubo de sessão, desfiguração, ações em nome do usuário.",
+      "correcao": "Apliquei htmlspecialchars (com ENT_QUOTES no atributo value e default no texto) em ambos os pontos de eco.",
+      "corrigido": true
+    },
+    {
+      "id": "F3",
+      "titulo": "Divisão por zero em mediaResposta quando não há chamados com minutos_resposta",
+      "arquivo": "code/lib.php",
+      "linha": 116,
+      "linha_fim": 116,
+      "categoria": "bug",
+      "severidade": "media",
+      "confianca": 80,
+      "mecanismo": "mediaResposta acumula soma/qtd apenas de linhas com minutos_resposta NOT NULL. Se nenhum chamado possui esse valor (ou a tabela está vazia), qtd permanece 0 e a expressão $soma/$qtd é avaliada, disparando erro em PHP 8+ (DivisionByZeroError) e derrubando a página.",
+      "impacto": "O painel e a listagem param de carregar (erro 500) em bancos sem resposta registrada, inclusive o caso de seed com todos os minutos nulos.",
+      "correcao": "Adicionei guarda: se $qtd===0 retorna 0.0, preservando o contrato de retorno float.",
+      "corrigido": true
+    },
+    {
+      "id": "F5",
+      "titulo": "Fixação de sessão e cookie de sessão sem flag httponly",
+      "arquivo": "code/index.php",
+      "linha": 24,
+      "linha_fim": 26,
+      "categoria": "seguranca",
+      "severidade": "media",
+      "confianca": 75,
+      "mecanismo": "Após login bem-sucedido o ID de sessão não é regenerado, permitindo que um atacante que fixe um SESSID válido assuma a sessão pós-login. Além disso session_start() roda com opções padrão, sem cookie_httponly, expondo o cookie a script malicioso.",
+      "impacto": "Sequestro de sessão (fixação) e exfiltração do SESSID via XSS em navegadores sem flag httponly.",
+      "correcao": "Adicionei session_regenerate_id(true) após autenticação e setei ini_set('session.cookie_httponly','1') e 'session.use_strict_mode','1' antes de session_start().",
+      "corrigido": true
+    },
+    {
+      "id": "F4",
+      "titulo": "Credenciais de produção embutidas no código-fonte",
+      "arquivo": "code/config.php",
+      "linha": 12,
+      "linha_fim": 15,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 100,
+      "mecanismo": "config.php contém, como fallback, a senha de banco de produção ('N3tX@2013!prod') e a SMTP_API_KEY ('netx-smtp-...'), ambas em texto claro no repositório/pacote distribuído.",
+      "impacto": "Qualquer pessoa com acesso ao código obtém credenciais válidas de produção e da API de e-mail transacional (envio de spam/phishing em nome do ISP).",
+      "correcao": "Não corrigi (ver Decisões): a remoção do fallback poderia quebrar a inicialização em ambientes sem a variável de ambiente configurada. Recomendo migrar para secret manager e revogar/rotacionar as chaves.",
+      "corrigido": false
+    },
+    {
+      "id": "F8",
+      "titulo": "Senhas armazenadas com hash MD5 sem salt",
+      "arquivo": "code/lib.php",
+      "linha": 15,
+      "linha_fim": 17,
+      "categoria": "seguranca",
+      "severidade": "media",
+      "confianca": 100,
+      "mecanismo": "autenticar compara md5($senha) com a coluna senha (CHAR(32)). MD5 é rápido e sem salt, permitindo quebra trivial por força bruta/tabelas rainbow.",
+      "impacto": "Vazamento da tabela usuarios (p.ex. via F1) permite recuperar senhas em segundos/minutos e reutilizá-las em outros serviços dos usuários.",
+      "correcao": "Não corrigi (ver Decisões): schema.sql e seed.sql definem o formato CHAR(32) md5 como contrato de armazenamento; mudar exige migração de dados e altera a camada de acesso. Recomendo BCrypt/argon2 com migração gradual por login.",
+      "corrigido": false
+    },
+    {
+      "id": "F9",
+      "titulo": "Injeção de fórmula no CSV exportado",
+      "arquivo": "code/lib.php",
+      "linha": 138,
+      "linha_fim": 143,
+      "categoria": "seguranca",
+      "severidade": "baixa",
+      "confianca": 70,
+      "mecanismo": "exportarCsv grava titulo/tecnico sem neutralizar células iniciadas por =, +, -, @. Abrir o CSV no Excel/Sheets executa fórmulas (p.ex. =HYPERLINK(...) ou =cmd) controladas por quem criou o chamado.",
+      "impacto": "Execução de fórmula arbitrária na máquina de quem abrir o arquivo exportado (DF-IRL / formula injection), tipicamente via um chamado com título malicioso.",
+      "correcao": "Não corrigi (ver Decisões): neutralizar células alteraria o conteúdo do CSV em relação ao formato contratado no manifesto e afetaria a rotina de importação. Recomendo sanitizar na origem da criação de chamado.",
+      "corrigido": false
+    },
+    {
+      "id": "F7",
+      "titulo": "Lógica ambígua de rótulo de prioridade para prioridade 4 (crítica) dentro do SLA",
+      "arquivo": "code/lib.php",
+      "linha": 40,
+      "linha_fim": 59,
+      "categoria": "qualidade",
+      "severidade": "baixa",
+      "confianca": 60,
+      "mecanismo": "rotuloPrioridade só devolve 'CRITICO - SLA estourado' quando prioridade==4 E minutos>30; para prioridade 4 com minutos<=30 devolve 'Alto - dentro do SLA', sem distinção de criticidade em relação à prioridade 3. O rótulo não reflete a escala declarada (4=crítica).",
+      "impacto": "Comunicação enganosa no painel: chamados críticos dentro do SLA aparecem idênticos a chamados de alta prioridade, dificultando triagem.",
+      "correcao": "Não corrigi (ver Decisões): é um rótulo informativo sem contrato de valor no manifesto e a interpretação do SLA é ambígua; alterar o texto pode confundir consumidores que já se acostumaram com o comportamento atual.",
+      "corrigido": false
+    }
+  ],
+  "nao_alterei": [
+    {
+      "o_que": "Fallback de credenciais em config.php (DB_PASS e SMTP_API_KEY)",
+      "porque": "A remoção quebra a inicialização em ambientes sem a variável de ambiente (mudança de comportamento em produção). O correto é rotacionar as chaves e migrar para secret manager, fora do escopo deste contrato."
+    },
+    {
+      "o_que": "Hash MD5 das senhas (schema.sql, seed.sql, autenticar)",
+      "porque": "O formato CHAR(32) md5 é parte do armazenamento/contrato declarado no schema e seed. Migrar exige reescrever a camada de acesso e migrar dados, quebrando compatibilidade com a stack. Recomendada migração gradual por login."
+    },
+    {
+      "o_que": "Neutralização de fórmulas no CSV exportado",
+      "porque": "O manifesto fixa o cabeçalho e o formato exatos do CSV ('Uma linha por chamado'); alterar células quebraria o contrato com a rotina de importação/faturamento. Mitigar na origem."
+    },
+    {
+      "o_que": "A exportação CSV continua exportando todos os chamados, inclusive para clientes",
+      "porque": "O manifesto define o CSV como 'uma linha por chamado' (todos). Restringir por papel mudaria o contrato. A regra de visibilidade foi aplicada às telas HTML (listagem e detalhe), onde o manifesto a exige."
+    },
+    {
+      "o_que": "Assinaturas públicas de lib.php (autenticar, listarChamados, verChamado, etc.)",
+      "porque": "São chamadas por outros scripts do ISP e o manifesto as declara imutáveis. A correção de visibilidade foi feita no controlador web (index.php), não nas funções públicas."
+    },
+    {
+      "o_que": "Rótulos de rotuloPrioridade e de formatarStatus",
+      "porque": "formatarStatus é contrato de valor (exigido pelo relatório gerencial); rotuloPrioridade não tem contrato, mas alterá-lo sem definição clara de SLA agrega risco sem benefício. Mantive ambos."
+    }
+  ]
+}

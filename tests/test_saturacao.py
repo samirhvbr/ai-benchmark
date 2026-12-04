@@ -30,22 +30,22 @@ class Published(unittest.TestCase):
         self.assertEqual(at_max, {"SEC": 6, "ARCH": 0, "BUG": 5, "PERF": 46, "CLN": 9, "COMP": 37, "EXPL": 0})
         self.assertEqual({c: x["planted_flaws"] for c, x in report["categories"].items()},
                          {"SEC": 7, "ARCH": 2, "BUG": 2, "PERF": 1, "CLN": 1, "COMP": 0, "EXPL": 0})
-        self.assertEqual((report["total"]["min"], report["total"]["max"], round(report["total"]["mean"])), (86, 843, 559))
+        self.assertEqual((report["total"]["min"], report["total"]["max"], round(report["total"]["mean"])), (86, 843, 561))
         self.assertEqual({c: x["category_max"] for c, x in report["categories"].items()},
                          {"SEC": 250, "ARCH": 200, "BUG": 150, "PERF": 150, "CLN": 100, "COMP": 100, "EXPL": 50})
 
     def test_the_base_is_declared_and_it_is_one_run_per_agent(self):
         base = self.report()["base"]
-        self.assertEqual((base["runs_in_base"], base["runs_total"], base["agents"]), (64, 145, 64))
+        self.assertEqual((base["runs_in_base"], base["runs_total"], base["agents"]), (64, 146, 64))
         self.assertIn("representative run of each agent", base["scope"])
         everything = self.report("--all-runs")["base"]
-        self.assertEqual((everything["runs_in_base"], everything["scope"]), (145, "all runs"))
+        self.assertEqual((everything["runs_in_base"], everything["scope"]), (146, "all runs"))
 
     def test_the_text_report_states_the_base_before_any_number(self):
         r = run_py(TOOL)
         lines = r.stdout.splitlines()
         self.assertTrue(lines[1].startswith("base: representative run of each agent"))
-        self.assertIn("64 of 145 runs, 64 agents", lines[1])
+        self.assertIn("64 of 146 runs, 64 agents", lines[1])
 
     def test_per_flaw_rates_match_the_published_flaws(self):
         by = {f["flaw"]: f for f in self.report()["flaws"]}

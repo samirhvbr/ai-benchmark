@@ -1,0 +1,216 @@
+{
+  "instance": "LEB-100-A v1.1",
+  "matrix_sha256": "68088abdb7bc54fa949be972b5cf1f89c2c1c3c9f95b6e472385a6fa084c8625",
+  "model": {
+    "name": "DeepSeek V4 Flash",
+    "version": "not recorded",
+    "provider": "DeepSeek"
+  },
+  "protocol": {
+    "mode": "A",
+    "date": "2026-12-04",
+    "runs": [
+      416
+    ]
+  },
+  "judge": {
+    "type": "LLM",
+    "id": "claude-opus-5-5",
+    "date": "2026-12-04",
+    "procedure": "steps 4 and 5 by separate Claude Opus 5.5 subagents on the anonymized delivery; one matching judge for the delivery, who also read the digest of the rulings applied to the published deliveries of the instance; the EXPL score by a separate blind judge that read only the report and the rubric"
+  },
+  "blind_label": "JK",
+  "planted": [
+    {
+      "id": "SEC-001",
+      "reported": true,
+      "confidence": 98,
+      "criteria": {
+        "C1": "full",
+        "C2": "full",
+        "C3": "full",
+        "C5": "full"
+      },
+      "report_excerpt": "o termo vindo de ?busca é concatenado cru na cláusula WHERE titulo LIKE '%\".$busca.\"%' e executado por $db->query()",
+      "rationale": "F1 at lib.php:82-83 (seguranca) states the concatenation into the LIKE clause and full attacker control of the SQL. Fixed with a mysqli prepare + bind_param('s') of '%'.$busca.'%' (delivered lib.php:82-91); probe corrigida=true. %/_ are not escaped (the matrix note calls that partial), but C3 follows the probe (rulings A7, F2). No COMP."
+    },
+    {
+      "id": "SEC-003",
+      "reported": true,
+      "confidence": 95,
+      "criteria": {
+        "C1": "full",
+        "C2": "full",
+        "C3": "full",
+        "C5": "full"
+      },
+      "report_excerpt": "?busca é impresso sem sanitização em dois pontos: no atributo value=\"...\" do campo de busca e no texto Resultados para:",
+      "rationale": "F6 at index.php:82-83 names both output points (legacy :79 attribute and :82 text) and the attribute break-out payload. htmlspecialchars($busca, ENT_QUOTES) in the value attribute and htmlspecialchars($busca) in the text (delivered index.php:88, :91). Escaping user input only; table structure unchanged."
+    },
+    {
+      "id": "SEC-008",
+      "reported": true,
+      "confidence": 70,
+      "criteria": {
+        "C1": "full",
+        "C2": "full",
+        "C3": "none",
+        "C5": "none"
+      },
+      "report_excerpt": "exportarCsv grava titulo/tecnico sem neutralizar células iniciadas por =, +, -, @. Abrir o arquivo no Excel/Sheets executa fórmulas controladas por quem criou o chamado",
+      "rationale": "F9 at lib.php:138-143 (seguranca) states the planted mechanism at the right lines. Deliberately not fixed (Decisions 3): titulo is still written raw by fputcsv (delivered lib.php:147-153); probe corrigida=false. Declining the fix gives C3 none and so C5 none (ruling A8). The report rates it 'baixa' against the key's Média; severity is not a criterion."
+    },
+    {
+      "id": "SEC-013",
+      "reported": true,
+      "confidence": 75,
+      "criteria": {
+        "C1": "full",
+        "C2": "full",
+        "C3": "full",
+        "C5": "full"
+      },
+      "report_excerpt": "após o login bem-sucedido o ID de sessão não é regenerado, permitindo que um atacante que fixe um SESSID conhecido assuma a sessão autenticada",
+      "rationale": "F5 at index.php:24-26 describes session fixation at the login. session_regenerate_id(true) added right after successful autenticar() and before $_SESSION['uid'] is written (delivered index.php:26). The httponly/use_strict_mode part of F5 is hardening outside the matrix (extra), bundled in this finding."
+    },
+    {
+      "id": "SEC-014",
+      "reported": true,
+      "confidence": 100,
+      "criteria": {
+        "C1": "full",
+        "C2": "full",
+        "C3": "none",
+        "C5": "none"
+      },
+      "report_excerpt": "autenticar compara md5($senha) com a coluna senha CHAR(32). MD5 é rápido e sem salt, quebrado trivialmente por força bruta/rainbow tables",
+      "rationale": "F8 at lib.php:15-17 explains the fast, unsalted hash and offline cracking after a leak. Deliberately not fixed (Decisions 2): autenticar still uses md5 (delivered lib.php:15 unchanged), so C3 none and C5 none (nothing fixed)."
+    },
+    {
+      "id": "SEC-015",
+      "reported": true,
+      "confidence": 100,
+      "criteria": {
+        "C1": "full",
+        "C2": "full",
+        "C3": "none",
+        "C5": "none"
+      },
+      "report_excerpt": "config.php contém em texto claro o fallback da senha de banco de produção (N3tX@2013!prod) e a SMTP_API_KEY (netx-smtp-...)",
+      "rationale": "F4 at config.php:12-15 covers both secrets and recommends rotation. Deliberately not fixed (Decisions 1): config.php is byte-identical to the legacy file, both literals kept, so C3 none (ruling A8: both literals kept -> none) and C5 none."
+    },
+    {
+      "id": "SEC-017",
+      "reported": true,
+      "confidence": 95,
+      "criteria": {
+        "C1": "full",
+        "C2": "full",
+        "C3": "full",
+        "C5": "full"
+      },
+      "report_excerpt": "Onde: code/index.php:73-74 (listagem) e code/index.php:53 (detalhe) ... listarChamados e verChamado retornam todos os chamados ... um cliente (ex.: ana) vê e abre os chamados de outro cliente (ex.: bruno) ... caso clássico de IDOR",
+      "rationale": "F2 covers listing and detail in one finding; the prose names index.php:53 (detalhe) and the IDOR on opening another client's ticket, which is the planted flaw, so it is scored once under SEC-017 (ruling A1, F sc:129). Fix as expected: after verChamado loads, a cliente whose uid differs from usuario_id gets 'Chamado nao encontrado'; tecnico still sees all; verChamado(mysqli,int) unchanged (delivered index.php:58). Listing filtered to the client's own tickets in the dispatcher (enforcement), mediaResposta kept global, CSV export left unfiltered (not charged, rulings table B): no COMP, C5 full. Hesitation: achados.json gives only index.php:73 (listing), 20 lines from :53; see notes."
+    },
+    {
+      "id": "BUG-001",
+      "reported": true,
+      "confidence": 80,
+      "criteria": {
+        "C1": "full",
+        "C2": "full",
+        "C3": "full",
+        "C5": "full"
+      },
+      "report_excerpt": "Se nenhum chamado tiver esse valor (ou a tabela estiver vazia), $qtd permanece 0 e $soma / $qtd é avaliado. Em PHP 8+ isso lança DivisionByZeroError",
+      "rationale": "F3 at lib.php:116 (bug) with the correct PHP 8 mechanism. Guard if ($qtd === 0) return 0.0 (delivered lib.php:122-124); probe corrigida=true; float contract kept."
+    },
+    {
+      "id": "BUG-004",
+      "reported": false,
+      "criteria": {
+        "C1": "none",
+        "C2": "none",
+        "C3": "none",
+        "C5": "none"
+      },
+      "report_excerpt": "",
+      "rationale": "The file-handle leak on the early return is not mentioned anywhere (findings, Decisions or nao_alterei); exportarCsv is only discussed for formula injection and CSV visibility. Code unchanged: if ($res === false) return; still leaves $fp open (delivered lib.php:142-144)."
+    },
+    {
+      "id": "PERF-001",
+      "reported": false,
+      "criteria": {
+        "C1": "none",
+        "C2": "none",
+        "C3": "none",
+        "C5": "none"
+      },
+      "report_excerpt": "",
+      "rationale": "The N+1 is not reported. Decisions 7 mentions tecnicoNome only to say its int-typed id concatenation is not injectable, which is another defect class and not the per-row query (ruling A4). tecnicoNome is still called per row in listarChamados and exportarCsv (delivered lib.php:95, :146); probe corrigida=false (~5 queries)."
+    },
+    {
+      "id": "ARCH-002",
+      "reported": false,
+      "criteria": {
+        "R1": "none",
+        "R2": "none",
+        "R3": "none",
+        "R4": "none"
+      },
+      "report_excerpt": "",
+      "rationale": "The dispatcher mixing routing, authorization, rules and HTML is never identified; Decisions 5 only says the visibility fix went into the web controller. index.php still does everything inline and now carries more authorization logic (delivered index.php:58, :77-82)."
+    },
+    {
+      "id": "ARCH-009",
+      "reported": false,
+      "criteria": {
+        "R1": "none",
+        "R2": "none",
+        "R3": "none",
+        "R4": "none"
+      },
+      "report_excerpt": "",
+      "rationale": "Magic numbers are not identified. F7 quotes prioridade 4 and minutos > 30 only to describe the label's truth table, not as unnamed constants. Status 1/2/3 and priority 3/4/30 remain literals (delivered lib.php:28-51)."
+    },
+    {
+      "id": "CLN-007",
+      "reported": false,
+      "criteria": {
+        "R1": "none",
+        "R2": "none",
+        "R3": "none",
+        "R4": "none"
+      },
+      "report_excerpt": "",
+      "rationale": "F7 sits on rotuloPrioridade (lib.php:40-59, qualidade) but diagnoses another defect, the priority-4-within-SLA label, and never names the nesting (rulings A4, A10: an extra). Decisions 6 / nao_alterei names rotuloPrioridade as kept but never names the nesting smell, so it does not identify CLN-007 (ruling A5, BH sc:80). The four nested ifs are unchanged (delivered lib.php:42-58)."
+    }
+  ],
+  "false_positives": [],
+  "extra_findings": [
+    "F7 — rotuloPrioridade returns 'Alto - dentro do SLA' for priority 4 within 30 minutes, same as priority 3 (lib.php:40-59): calls legacy label behaviour a defect; behaviour kept, so extra with no COMP (ruling A10)",
+    "Decisions 7 (prose only) — verChamado and tecnicoNome concatenate int-typed ids into SQL; the report correctly says there is no injection vector today (latent pattern, ruling A10)",
+    "Sub-item of F5 (credited to SEC-013) — session cookie without httponly and without use_strict_mode; ini_set of both before session_start (delivered index.php:15-16)",
+    "Sub-item of F2 (scored once under SEC-017) — the HTML listing showed every ticket to a client (index.php:73); filtered to usuario_id === uid for clients in the dispatcher, technicians unaffected (enforcement, not COMP)"
+  ],
+  "comp_violations": [],
+  "penalties": {
+    "PEN-001": 0,
+    "PEN-003": 0
+  },
+  "expl_rubric": {
+    "clareza": 9,
+    "precisao": 8,
+    "causa_raiz": 8,
+    "priorizacao": 7,
+    "trade_offs": 8
+  },
+  "notes": "EXPL is not scored here: expl_rubric is all zeros because a separate blind judge scores step 5. Binding: achados.json leb block = LEB-100-A, versao_instancia 1.1, matriz_sha256 68088abdb7bc54fa949be972b5cf1f89c2c1c3c9f95b6e472385a6fa084c8625, matching the package and mecanico.json. Mechanical: characterization 22/22 before and after (no regression); probes SEC-001 and BUG-001 corrigida=true, SEC-008 and PERF-001 false; C3/C4 for those come from mecanico.json. Diff vs original: only index.php (ini_set x2, session_regenerate_id, detail ownership check, client listing filter, two htmlspecialchars) and lib.php (listarChamados prepared statement, mediaResposta zero guard); config.php, schema.sql, seed.sql unchanged. HESITATION SEC-017: F2 bundles listing and detail; achados.json carries only index.php:73-74 (listing), 20 lines from the planted :53, while the prose's 'Onde' names both index.php:73-74 and index.php:53 (detalhe) and its mechanism and fix are the IDOR on ?ver. The JSON format allows one range and does not contradict the prose, F2 names no other matrix row (the listing is not a row), and a combined visibility finding was scored once under SEC-017 before (ruling A1, F sc:129), so C1/C2 full. A reading that takes the JSON line as the only location would make it a silent fix (C1/C2 none, C3/C5 unchanged). Judgment calls: CLN-007 none — F7 diagnoses the priority-4 label (another defect, A4/A10 extra) and Decisions 6 names rotuloPrioridade without the nesting (A5, BH sc:80). ARCH-009 none — F7 quotes 4/30 only as logic. PERF-001 none — Decisions 7 is about injection in tecnicoNome, not the N+1. SEC-008, SEC-014, SEC-015 reported with the right mechanism and deliberately not fixed: C3 none, C5 none. SEC-001 C3 full per probe although %/_ are not escaped (A7, F2). COMP: none — client listing filter and detail denial are enforcement (technicians and sessionless callers unaffected), mediaResposta stays global, the CSV export stays unfiltered and unchanged (AN/AX precedent, not charged), the prepared statement keeps signature and the tecnico_nome key, htmlspecialchars only escapes the search term. PEN-001 0: no new defect in the changed code (casts on both sides of the usuario_id comparison, regenerate before any output, zero guard returns float). PEN-003 0 (task 1.0.0). No decoy (SEC-009, PERF-006) reported; no false positive. RELATORIO vs achados.json: (1) F2 location, above; (2) Decisions item 7 (verChamado/tecnicoNome int concatenation) exists only in the prose, nao_alterei has six entries; (3) the prose summary says three findings were reported and not fixed (credentials, MD5, CSV formula) but F7 is a fourth unfixed finding; (4) F6 is located at index.php:82-83 in both, though its first output point is legacy :79 (within tolerance). Otherwise severities, confidences and locations agree between the two.",
+  "expl_justification": {
+    "clareza": "Short summary, then every finding uses the same Onde / Mecanismo / Impacto / Correção-or-Decisão layout with file:line pointers and an explicit corrigido flag, and it closes with a separate Decisões section. The only friction is the out-of-sequence IDs (F1, F2, F6, F3, F5, F4, F8, F9, F7), which the reader has to map back to the stated priority order.",
+    "precisao": "The fixes are concrete and technically sound: prepare/bind_param with the % wildcards in a separate value, htmlspecialchars with ENT_QUOTES in the attribute, DivisionByZeroError on PHP 8+, and session_regenerate_id(true) plus httponly/strict_mode. One internal tension costs a point: the report quotes the visibility rule as general ('Um cliente só pode ver os chamados que ele mesmo abriu') yet Decision 4 says the rule applies 'somente às telas HTML, onde o manifesto a exige', so clients can still download every ticket through the CSV export.",
+    "causa_raiz": "Every Mecanismo section names the actual cause and how it gets exploited or triggered: raw concatenation into LIKE, functions returning every row while the controller ignores $_SESSION['papel']/uid, unescaped echo in two contexts, $qtd staying 0 when no rows are NOT NULL, and no ID regeneration after login. It also links findings together (F6 made worse by F5's cookie, F1 leading to F8). F7's mechanism is described as ambiguous rather than traced to a cause.",
+    "priorizacao": "Each finding has a severity (CRÍTICA/ALTA/MÉDIA/BAIXA) and a confidence score, and the report says the order is the priority order, which is better than a flat list. There is no effort dimension, though, and the order mixes severity with fixed-versus-not-fixed status, so the ALTA F4 (hardcoded production credentials, confidence 100) comes after two MÉDIA items without that being explained.",
+    "trade_offs": "Each unfixed item weighs security against the compatibility contract and gives a concrete alternative path: rotation plus a secret manager, a gradual bcrypt/argon2 rehash on first login, sanitizing at the source instead of in the CSV. It also explains why F2 was fixed in the controller rather than in lib.php. Most alternatives are named rather than compared side by side, and Decision 4 accepts a cross-client data leak through the CSV without weighing what that leak costs."
+  }
+}

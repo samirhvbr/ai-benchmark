@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.379`
+**Versão atual:** `0.2.380`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,15 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.380` — 2026-12-04 — LEB-100-A adds run 3 of DeepSeek V4 Flash at high: 416, and the agent's median of three, 416, becomes official, 51st of 64
+
+- `results/2026/LEB-100-A/deepseek-v4-flash-high/run-3/` (delivery, run record, mechanical report, verdict, scorecard), copied by the lab's `publicar-100.py` from its private archive; `tools/export-results.py`
+  rewrote `results/results.json`, `results/README.md`, `results/flaws.csv`, `results/runs.csv` and the run's `scorecard.md`.
+- On the owner's word of 2026-12-04. Run 3 (label JK, 3.4 minutes): 8 of 13 flaws reported, 5 fixed, security 190, bugs 86, compatibility 100, report 40 of 50, no penalty. It asked OpenRouter, pinned to
+  DeepInfra (fp8), for the dated name `deepseek/deepseek-v4-flash-0731`, the update the generic name served for runs 1 and 2, because Novita AI returned the model's tool calls as plain text that day.
+- With three runs the figure is the median, 416, and it is official: 51st of 64 (the lower of two runs, 282, had put it 58th). A section in `results/2026/LEB-100-A/README.md` and the agent's comment say so.
+- `tests/test_saturacao.py` follows the data: runs 145 -> 146 (base 64 of 146) and the mean of the representative runs 559 -> 561.
 
 ### `0.2.379` — 2026-12-04 — LEB-D-300-A's aggregate completes DeepSeek V4 Flash 0731 at max: five runs, mean 430, Bronze, 44th of 62
 

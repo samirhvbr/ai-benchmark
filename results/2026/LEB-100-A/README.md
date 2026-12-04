@@ -1517,6 +1517,23 @@ both Claude Opus subagents. With two runs each, the figure of an agent on the le
   (one COMP-003: the listing's SLA average now counts only the logged-in client's tickets) and one penalty of 15 points (PEN-001: the fix for spreadsheet formulas in the export also changed the `-` placeholder of the
   technician column). Its report scored 42 of 50, with 13 extra findings and no false positive. Run 1 scored 590.
 
+### Run of 2026-12-04
+
+One delivery was scored on this date: run 3 of DeepSeek V4 Flash at `high`, the third and last run of an agent whose runs 1 and 2 were scored on 2026-09-30 and 2026-10-03. It was made through the unattended lab
+(`laboratorio-opencode-100.py`): one `opencode run` session of OpenCode 1.18.33 that got the fixed first message once and ran to its own end under a 90-minute cap (`operator_replies` 0), with the client's auto-approval
+flag, as the unprivileged user `leb` on a restored machine with GitHub blocked and the package as the only instance folder in `/srv`. Runs 1 and 2 asked Novita AI and OpenRouter for the generic name
+`deepseek/deepseek-v4-flash`; run 3 asked OpenRouter, pinned to DeepInfra (fp8) with fallbacks off, for the dated name `deepseek/deepseek-v4-flash-0731`, the 2026-07-31 update the generic name served when the earlier
+runs were made, because on 2026-12-04 Novita AI returned the model's tool calls as plain text. It was judged blind like the others: a label drawn at random among the two-letter ones not used before, one matching judge
+and one blind EXPL judge, both Claude Opus subagents. With three runs the agent's figure on the leaderboard is the median, 416, and it becomes official: 51st of 64, where the lower of two runs (282) had put it 58th.
+
+| Label | Run | Outcome |
+| --- | --- | --- |
+| **JK** | DeepSeek V4 Flash, `high`, run 3 | 416 |
+
+- **DeepSeek V4 Flash at `high` (JK): 416, Bronze, run 3.** 3.4 minutes and 0.38 million tokens. It reported 8 of the 13 flaws and fixed 5: security 190 (SEC-008, SEC-014 and SEC-015 reported and deliberately
+  not fixed), bugs 86 (BUG-001 fixed; BUG-004 neither named nor fixed), performance 0 (PERF-001 neither named nor fixed), architecture 0 and clean code 0; compatibility 100 and no penalty. Its report scored 40 of
+  50, with 4 extra findings and no false positive. Runs 1 and 2 scored 612 and 282.
+
 ## Runs withdrawn for an incomplete record
 
 On 2026-10-04 the operator decided that a run counts only with its record complete: the client and
