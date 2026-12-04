@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.383`
+**Versão atual:** `0.2.384`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,12 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.384` — 2026-12-04 — The aggregate schema allows a merged entry up to ten runs, the two five-run cases it joins
+
+- `scoring/publicacao-agregada.schema.json`: `runs_count` had a maximum of 6, the one merged entry so far (DeepSeek V4.1 Flash 1017 at max on LEB-S-300-A). The owner's split of the D V4.1 Flash
+  entries by date (2026-12-04) gives DeepSeek V4.1 Flash 1017 at max on LEB-D-300-A eight runs. The maximum becomes 10, the most two five-run entries can bring together; the exporter still refuses
+  any count above five that the private archive's `runs-decided.json` does not name (design 6.3). No published figure changes in this commit.
 
 ### `0.2.383` — 2026-12-04 — LEB-100-A adds MiniMax-M4 at max: three runs, 728, 719 and 660, median 719, Silver, 10th of 65
 
