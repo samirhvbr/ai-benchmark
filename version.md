@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.376`
+**Versão atual:** `0.2.377`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,18 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.377` — 2026-12-04 — LEB-D-300-A's aggregate completes MiniMax M2.7 at its default effort: five runs, mean 480, Bronze, 36th of 62
+
+- `results/2026/LEB-D-300-A/aggregate.json`, `results/results.json` and `results/README.md`, written by `tools/export-results.py --publish-aggregate LEB-D-300-A` from the lab's private archive. Only
+  the `minimax-m2.7-default` entry changes (checked by agent against HEAD).
+- On the owner's word of 2026-12-04. `minimax-m2.7-default` goes from two runs (mean 466) to the five scheduled, all through OpenCode 1.18.33 on MiniMax's own API: runs 1 and 2 (423, 510) of
+  2026-10-26 stay as published, runs 5 to 7 (571, 423, 471) ran on 2026-10-30. Mean 480, 95% interval 433 to 529. Attempts 3 and 4 finished their work, but a Proxmox outage that morning killed the
+  lab before it could audit them and file their record; they are `lab-failure-3` and `lab-failure-4` markers, and runs 6 and 7 are their reruns.
+- In run 5 the judges split on ARCH-001.R2 (one none, one full): the report's diagnosis is the bank's webhook protocol living in the billing service, not the mix of billing run, settlement and money
+  rules the row describes, and the size it gives for the class is wrong. The owner settled it as none on 2026-12-04 (full would have given 579, mean 481).
+- As in runs 1 and 2, the client ran its own compaction agent in runs 5 to 7, which the audit counts as an operator error; the operator revised each outcome to completed with the reason in the run
+  record, as the owner decided for this configuration.
 
 ### `0.2.376` — 2026-12-04 — LEB-D-300-A's aggregate completes GPT-6.2-astra at high: five runs, mean 899, Gold, first of 62
 
