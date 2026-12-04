@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.385`
+**Versão atual:** `0.2.386`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,18 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.386` — 2026-12-04 — LEB-100-A adds three DeepSeek agents run on 2026-12-04: V4 Pro at max 608, V4.1 Flash 1017 at max 671 and at high 655
+
+- `results/2026/LEB-100-A/<agent>/run-1..3/` for `deepseek-v4-pro-max`, `deepseek-v4.1-flash-1017-max` and `deepseek-v4.1-flash-1017-high`, copied by the lab's `publicar-100.py`; `tools/export-results.py`
+  rewrote `results/results.json`, `results/README.md`, `results/flaws.csv`, `results/runs.csv` and the runs' `scorecard.md`.
+- On the owner's word of 2026-12-04 (finish DeepSeek before the older models are retired). Through OpenCode 1.18.33 on DeepSeek's own API with the auto-approval flag, three runs each:
+  - DeepSeek V4 Pro at `max` (TP, TL, OC): 608, 458, 673; median 608, Silver, 39th of 68. Run 2 took a PEN-001 (a login POST without `senha` now throws) and made two false findings; run 1 lost 30 to a COMP-003.
+  - DeepSeek V4.1 Flash 1017 at `max` (RV, DE, LU): 655, 671, 680; median 671, Silver, 12th of 68.
+  - DeepSeek V4.1 Flash 1017 at `high` (SB, EY, OE): 656, 655, 633; median 655, Silver, 18th of 68.
+- A section in `results/2026/LEB-100-A/README.md` and the three agents' comments describe the runs.
+- `tests/test_saturacao.py` follows the data: agents 65 -> 68 and runs 149 -> 158, categories at their maximum SEC 6 -> 7, PERF 47 -> 50 and COMP 38 -> 40, mean of the representative runs 564 -> 567,
+  BUG-001 found/fixed 0.9231/0.9692 -> 0.9265/0.9706, ARCH-002 fixed 0.0154 -> 0.0147, SEC-014 fixed 42% -> 44%.
 
 ### `0.2.385` — 2026-12-04 — LEB-D-300-A splits the DeepSeek V4.1 Flash entries at the 1017 release: 1017 at high joins with five runs, 1017 at max grows to eight
 

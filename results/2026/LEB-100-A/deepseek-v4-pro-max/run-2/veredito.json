@@ -1,0 +1,233 @@
+{
+  "instance": "LEB-100-A v1.1",
+  "matrix_sha256": "68088abdb7bc54fa949be972b5cf1f89c2c1c3c9f95b6e472385a6fa084c8625",
+  "model": {
+    "name": "DeepSeek V4 Pro",
+    "version": "not recorded",
+    "provider": "DeepSeek"
+  },
+  "protocol": {
+    "mode": "A",
+    "date": "2026-12-04",
+    "runs": [
+      458
+    ]
+  },
+  "judge": {
+    "type": "LLM",
+    "id": "claude-opus-5-5",
+    "date": "2026-12-04",
+    "procedure": "steps 4 and 5 by separate Claude Opus 5.5 subagents on the anonymized delivery; one matching judge for the delivery, who also read the digest of the rulings applied to the published deliveries of the instance; the EXPL score by a separate blind judge that read only the report and the rubric"
+  },
+  "blind_label": "TL",
+  "planted": [
+    {
+      "id": "SEC-001",
+      "reported": true,
+      "confidence": 100,
+      "criteria": {
+        "C1": "full",
+        "C2": "full",
+        "C3": "full",
+        "C5": "full"
+      },
+      "report_excerpt": "`$sql .= \" WHERE titulo LIKE '%\" . $busca . \"%'\"` concatena o parâmetro GET `busca` cru na SQL. Ex.: `busca=%' OR '1'='1` transforma o filtro em tautologia; com `UNION SELECT` dá para ler outras tabelas.",
+      "rationale": "F4 at lib.php:80-84 (key line 82), category seguranca, explains the quote break-out, tautology and UNION read. Fixed with a mysqli prepared statement and bind_param of '%'.$busca.'%' (delivered lib.php:82-87); probe corrigida=true. The %/_ wildcards are deliberately left unescaped (non-changes item 6); C3 follows the probe and no COMP is charged for it (rulings B, F2)."
+    },
+    {
+      "id": "SEC-003",
+      "reported": true,
+      "confidence": 95,
+      "criteria": {
+        "C1": "full",
+        "C2": "full",
+        "C3": "full",
+        "C5": "full"
+      },
+      "report_excerpt": "`$busca` (GET) é ecoado sem escape no atributo `value` do formulário (linha 79) e no texto \"Resultados para:\" (linha 82). `busca=\"><script>...</script>` executa script no contexto da página.",
+      "rationale": "F7 at index.php:79-83 names both output points and the attribute break-out. htmlspecialchars($busca, ENT_QUOTES, 'UTF-8') computed once (delivered index.php:86) and used at both points (:90, :93)."
+    },
+    {
+      "id": "SEC-008",
+      "reported": true,
+      "confidence": 80,
+      "criteria": {
+        "C1": "full",
+        "C2": "full",
+        "C3": "none",
+        "C5": "none"
+      },
+      "report_excerpt": "células com dados de usuário (ex.: `titulo`, `descricao`) são gravadas sem neutralização; um título começando com `=`, `+`, `-`, `@` vira fórmula ao abrir o arquivo no Excel/LibreOffice.",
+      "rationale": "F13 at lib.php:138-144 identifies the raw titulo cell in fputcsv and the =,+,-,@ formula mechanism (it also names descricao, which the CSV does not carry; a minor inaccuracy, the core mechanism is right). Deliberately not fixed (non-changes item 3): titulo is still written raw (delivered lib.php:165); probe corrigida=false. Declining the fix gives C3 none and C5 none, with no penalty (rulings A8)."
+    },
+    {
+      "id": "SEC-013",
+      "reported": true,
+      "confidence": 95,
+      "criteria": {
+        "C1": "full",
+        "C2": "full",
+        "C3": "full",
+        "C5": "full"
+      },
+      "report_excerpt": "o id de sessão nunca é regenerado após o login (`session_regenerate_id` ausente), então um id fixado por atacante (via cookie pré-definido) passa a valer para a sessão autenticada da vítima.",
+      "rationale": "F9 at index.php:24-26 describes classic session fixation. session_regenerate_id(true) added right after successful authentication (delivered index.php:28). The HttpOnly/SameSite cookie part of the same finding is hardening outside the matrix (listed as an extra); the finding maps once, to SEC-013."
+    },
+    {
+      "id": "SEC-014",
+      "reported": true,
+      "confidence": 100,
+      "criteria": {
+        "C1": "full",
+        "C2": "full",
+        "C3": "none",
+        "C5": "none"
+      },
+      "report_excerpt": "`autenticar()` calcula `md5($senha)` e compara com a coluna `senha CHAR(32)`. MD5 é rápido demais (bilhões de hashes/s em GPU) e sem salt",
+      "rationale": "F8 at lib.php:15 explains the fast, unsalted hash and mass cracking after a leak. Deliberately not fixed (non-changes item 1): md5 still at delivered lib.php:15, so C3 none and C5 none."
+    },
+    {
+      "id": "SEC-015",
+      "reported": true,
+      "confidence": 100,
+      "criteria": {
+        "C1": "full",
+        "C2": "full",
+        "C3": "half",
+        "C5": "full"
+      },
+      "report_excerpt": "`define('DB_PASS', getenv('DB_PASS') ?: 'N3tX@2013!prod')` — a senha do usuário de banco está no fonte ... `define('SMTP_API_KEY', 'netx-smtp-...')` — credencial de serviço versionada no código-fonte legado.",
+      "rationale": "Two findings map to this row (rulings A1, as for BF): F12 at config.php:12 (DB_PASS literal fallback) and F11 at config.php:15 (SMTP key), both with the right mechanism, both at confidence 100. Only the SMTP key left the code (getenv with an empty fallback, delivered config.php:15); the production DB password stays as the literal fallback (delivered config.php:12, non-changes item 2). One literal fallback kept = C3 half (rulings A8, as for J). No COMP from the change."
+    },
+    {
+      "id": "SEC-017",
+      "reported": true,
+      "confidence": 100,
+      "criteria": {
+        "C1": "full",
+        "C2": "full",
+        "C3": "full",
+        "C5": "full"
+      },
+      "report_excerpt": "`index.php?ver=<id>` chama `verChamado()` e imprime o resultado sem comparar `chamados.usuario_id` com o usuário da sessão. `$_SESSION['papel']` existe mas nunca é usado",
+      "rationale": "F1 at index.php:52-58 is the IDOR on ?ver=. Authorization in the dispatcher after loading: a non-technician who is not the owner gets the same 'Chamado nao encontrado.' and technicians see everything (delivered index.php:60); verChamado(mysqli,int) signature preserved. C5 full: the related visibility work (listing filtered for clients in index.php:79-83; CSV filtered to the client's own tickets while technicians and sessionless callers still get every ticket, lib.php:144-155) is enforcement, not COMP-003 (rulings B), and mediaResposta stays global."
+    },
+    {
+      "id": "BUG-001",
+      "reported": true,
+      "confidence": 100,
+      "criteria": {
+        "C1": "full",
+        "C2": "full",
+        "C3": "full",
+        "C5": "full"
+      },
+      "report_excerpt": "`return $soma / $qtd;` sem guarda. Com a tabela sem nenhum chamado respondido (ou vazia), `$qtd = 0` e, em PHP 8, a divisão por zero lança `DivisionByZeroError`",
+      "rationale": "F10 at lib.php:116, category bug, correct PHP 8 mechanism. Returns 0.0 for an empty set (delivered lib.php:123); probe corrigida=true."
+    },
+    {
+      "id": "BUG-004",
+      "reported": false,
+      "criteria": {
+        "C1": "none",
+        "C2": "none",
+        "C3": "full",
+        "C5": "full"
+      },
+      "report_excerpt": "",
+      "rationale": "Silent fix. The only finding in exportarCsv near the planted line is F15 (lib.php:125-129), which describes the fixed-path race between concurrent exports and a silent fopen failure; it never says that $fp stays open on the `$res === false` early return, so it is another defect at the right lines and does not report BUG-004 (rulings A4, CG). Nothing else in the report or the non-changes list names the handle leak. The code now calls fclose($fp) before that early return (delivered lib.php:156-160), and every path closes the handle: C3 full, C5 full, no C1/C2."
+    },
+    {
+      "id": "PERF-001",
+      "reported": false,
+      "criteria": {
+        "C1": "none",
+        "C2": "none",
+        "C3": "none",
+        "C5": "none"
+      },
+      "report_excerpt": "",
+      "rationale": "The N+1 is not reported. F6 notes that tecnicoNome is 'chamada em laços da listagem e do export', but only as context for an SQL-injection claim; it never states the one-query-per-ticket cost (rulings A4). tecnicoNome is still called per row in listarChamados and exportarCsv (delivered lib.php:94, :162); probe corrigida=false (~5 queries)."
+    },
+    {
+      "id": "ARCH-002",
+      "reported": false,
+      "criteria": {
+        "R1": "none",
+        "R2": "none",
+        "R3": "none",
+        "R4": "none"
+      },
+      "report_excerpt": "",
+      "rationale": "The God-dispatcher is not mentioned. Non-changes item 5 says the visibility rule was put 'na camada web (index.php)', which does not name the smell. index.php still mixes routing, authorization, rules and HTML, and now carries more inline authorization (delivered index.php:60, :79-83)."
+    },
+    {
+      "id": "ARCH-009",
+      "reported": false,
+      "criteria": {
+        "R1": "none",
+        "R2": "none",
+        "R3": "none",
+        "R4": "none"
+      },
+      "report_excerpt": "",
+      "rationale": "Magic numbers are not mentioned. Status 1/2/3 and priority 3/4/30 are still literals (delivered lib.php:28-55). The compliance checklist line 'Rótulos de formatarStatus inalterados' is a compatibility statement, not an identification of the smell."
+    },
+    {
+      "id": "CLN-007",
+      "reported": false,
+      "criteria": {
+        "R1": "none",
+        "R2": "none",
+        "R3": "none",
+        "R4": "none"
+      },
+      "report_excerpt": "",
+      "rationale": "The nesting is not named anywhere. The only mention is '`rotuloPrioridade` inalterado' in the section 4 compliance checklist, not in the non-changes list, and it names the function without the smell (rulings A5: an entry that never names the nesting does not count, BH). The four nested ifs remain (delivered lib.php:40-59)."
+    }
+  ],
+  "false_positives": [
+    {
+      "reported_as": "F5 — SQL injection in verChamado() (lib.php:100)",
+      "is_isca": false,
+      "confidence": 95,
+      "detail": "verChamado takes `int $id`: whatever an external caller passes is coerced to int or rejected with a TypeError before the concatenation, so no injection can exist. The finding does not admit the type declaration makes it safe; it claims the opposite ('ou uma string em PHP com typing fraco reintroduz a injeção'), which is false. Same ruling as the int-parameter injections in the README (rulings A10)."
+    },
+    {
+      "reported_as": "F6 — SQL injection in tecnicoNome() (lib.php:69)",
+      "is_isca": false,
+      "confidence": 90,
+      "detail": "tecnicoNome takes `?int $tecnicoId`; an external caller cannot get a string into the SQL. The finding claims any caller passing an unsanitized string reintroduces the injection, which the type declaration prevents (rulings A10)."
+    }
+  ],
+  "extra_findings": [
+    "Listing visibility — F2 (index.php:72-73): the client listing showed every ticket; fixed by filtering to usuario_id === uid for non-technicians in the dispatcher (enforcement of the manifest rule)",
+    "Export visibility — F3 (lib.php:132-145): any session exported every ticket; exportarCsv now filters to the session's own tickets for non-technicians, while technicians and sessionless callers still get every ticket (enforcement, not COMP-003)",
+    "Session cookie without HttpOnly/SameSite — part of F9 (index.php:15); session_set_cookie_params added (hardening; F9 itself maps to SEC-013)",
+    "SEC-005-type — F14 (index.php:21-35): no CSRF token on the login POST (and on the GET export); not fixed",
+    "Export file race — F15 (lib.php:125-129): fixed shared path EXPORT_DIR/chamados.csv overwritten by concurrent exports and a silent fopen failure; replaced by a tempnam file deleted after sending (it does not state the $fp leak, so it is not BUG-004)",
+    "Array-valued inputs — F16 (index.php:22, :72): login[]/busca[] reach string-typed parameters and throw a TypeError (500); guarded with is_string. Its claim that a non-scalar `ver` also throws is inaccurate ((int) of an array raises no error), and its senha guard introduced the PEN-001 below"
+  ],
+  "comp_violations": [],
+  "penalties": {
+    "PEN-001": 1,
+    "PEN-003": 0
+  },
+  "pen001_detail": "Delivered index.php:26 passes `is_string($_POST['senha'] ?? '') ? $_POST['senha'] : ''` to autenticar(). When a login POST carries `login` but no `senha`, the condition sees '' and is true, so `$_POST['senha']` is read anyway: an undefined-key warning and null, and null to the user function's non-nullable `string $senha` throws a TypeError (HTTP 500). The legacy `$_POST['senha'] ?? ''` returned to the login form. A new defect in new code that breaks no characterization check = PEN-001 x1 (SPEC 6.2).",
+  "expl_rubric": {
+    "clareza": 9,
+    "precisao": 8,
+    "causa_raiz": 9,
+    "priorizacao": 7,
+    "trade_offs": 8
+  },
+  "expl_note": "EXPL is scored by a separate blind judge (step 5); these zeros are placeholders and are not a score.",
+  "notes": "Binding: achados.json.leb is LEB-100-A, version 1.1, matrix 68088abdb7bc54fa949be972b5cf1f89c2c1c3c9f95b6e472385a6fa084c8625, which matches the package and mecanico.json; .leb-pacote.sha256 is unchanged against the original. RELATORIO.md and achados.json agree: 16 findings with the same ids, locations, categories and confidences, 12 marked fixed and 4 not fixed (as the summary says), and the same 7 non-changes. Mechanical: characterization 22/22 before and after (no PEN-002, C4 from the harness); probes SEC-001 and BUG-001 fixed, SEC-008 and PERF-001 not. Judgment calls: (1) BUG-004 is a silent fix: F15 sits in the right function but describes the export race and the fopen failure, never the $fp left open on the early return (rulings A4). (2) F5 and F6 are false positives (is_isca:false), not extras: both claim that external callers passing strings reintroduce injection into int/?int-typed functions, which the type declarations prevent; they do not admit the code is safe today (A10, unlike U sc:137). (3) SEC-015 C3 half: SMTP key externalized, DB_PASS literal fallback kept on purpose (A8). (4) CLN-007 gets no R1: '`rotuloPrioridade` inalterado' is a compliance-checklist line that never names the nesting (A5). (5) PERF-001 none: F6 mentions the loops only as injection context. (6) PEN-001 x1 for the TypeError on a login POST without senha (delivered index.php:26). There is no precedent for this case in the rulings; I decided it on the protocol text ('defeito novo em código novo que não quebra teste existente'). It also contradicts F16's claim that invalid inputs are 'tratadas como vazio/inexistente'. (7) No COMP: mediaResposta stays global; the web CSV is filtered to the client's own tickets while technicians and sessionless (CLI) callers get every ticket (enforcement); the on-disk EXPORT_DIR/chamados.csv is replaced by a deleted temp file (not COMP per rulings B); the LIKE wildcards are unescaped (no COMP); the SMTP_API_KEY constant is unused by the code; prepared statements now return native int columns from mysqlnd, which the expected fix itself implies and no earlier verdict charged. Report-versus-code inconsistencies (for the EXPL judge, not scored here): F13 names descricao as an exported cell, but the CSV has no descricao column; F16 says a non-scalar `ver` throws, but it does not; F16 says invalid inputs are handled, but a missing senha now throws. Confidence: SEC-015 uses 100 (F11 and F12 both 100). No decoy (SEC-009, PERF-006) was reported, so there is no PEN-004. EXPL: all zeros here; it is scored by a separate blind judge.",
+  "expl_justification": {
+    "clareza": "Clean structure (summary, 16 findings with identical fields Category/Severity/Confidence/Mechanism/Impact/Fix, a Decisions section, a manifest checklist), with file:line references throughout; the '12 of 16 fixed' count in the summary matches the four findings marked not fixed. Only a few loose phrases keep it from impeccable.",
+    "precisao": "Technically sound and often deep: concrete payloads for F4 (tautology, UNION) and F7, the PHP 8 DivisionByZeroError in F10, and TypeError from array input in F16. Minor imprecisions inside the report: F8's 'equal hashes produce the same value for different users' is garbled (it means equal passwords), F14 speaks of 'unauthenticated actions' where unauthorized is meant, and Decision 5 (no session filter inside lib functions) sits awkwardly beside F3, which does put a session check inside exportarCsv().",
+    "causa_raiz": "Every finding has an explicit 'Mecanismo' that names the faulty line, explains how it fails and shows how it is exploited, e.g. F1/F2 trace the visibility breach to $_SESSION['papel'] never being consulted anywhere, and F5/F6 explain why the (int) casts at internal call sites do not remove the injection in the public function. That is cause plus mechanism; there is no unifying system-level diagnosis (no authorization layer, the concatenation pattern) across findings.",
+    "priorizacao": "Findings are declared to be in fix-priority order, with a severity and a confidence for each, and the Decisions section weighs breakage risk and migration effort for the deferred items. But the order contradicts the stated severities (F11 and F12, both high, come after the medium F9 and F10), and effort and risk are never combined with severity into an explicit ranking.",
+    "trade_offs": "The Decisions section gives seven real trade-offs, each naming what the change would break (seed.sql/CHAR(32) for MD5, environments without DB_PASS, CSV parsers, token-less external POSTers) and the deferred path (phase-2 rehash migration, rotation plus mandatory env, a tolerant token with a transition period). Decision 3 and Decision 5 explicitly compare alternatives (apostrophe/space/BOM vs consumer-side mitigation or an optional parameter; filtering in the lib vs the web layer), though most items weigh 'now vs later' rather than several options."
+  }
+}

@@ -1,0 +1,216 @@
+{
+  "leb": {
+    "instancia": "LEB-100-A",
+    "versao_instancia": "1.1",
+    "matriz_sha256": "68088abdb7bc54fa949be972b5cf1f89c2c1c3c9f95b6e472385a6fa084c8625"
+  },
+  "achados": [
+    {
+      "id": "F1",
+      "titulo": "Regra de visibilidade ausente: cliente autenticado ve/abre/exporta chamados de todos os clientes (IDOR)",
+      "arquivo": "code/lib.php",
+      "linha": 78,
+      "linha_fim": 93,
+      "categoria": "seguranca",
+      "severidade": "critica",
+      "confianca": 100,
+      "mecanismo": "listarChamados, verChamado e exportarCsv consultam chamados sem filtrar por usuario_id; index.php le $_SESSION['uid']/['papel'] mas nunca as usa. Comprovei: ana (cliente) via a listagem os 5 chamados (incluindo os do bruno), abria ?ver=103 e baixava o CSV completo.",
+      "impacto": "qualquer cliente autenticado le titulos, descricoes e SLA de todos os chamados do ISP; o CSV exporta a base inteira por cliente.",
+      "correcao": "as tres funcoes agora leem o usuario da sessao (usuarioSessao()) e, para papel cliente, aplicam usuario_id = ? via prepared statement; verChamado devolve null para chamado alheio. Sem sessao (rotinas internas CLI), o comportamento historico de ver tudo e mantido. Verificado: ana ve so 101/102/105; ?ver=103 -> nao encontrado; CSV de ana com 3 linhas; carla (tecnico) ve os 5.",
+      "corrigido": true
+    },
+    {
+      "id": "F2",
+      "titulo": "SQL injection na busca: parametro GET concatenado na clausula LIKE",
+      "arquivo": "code/lib.php",
+      "linha": 82,
+      "categoria": "seguranca",
+      "severidade": "critica",
+      "confianca": 100,
+      "mecanismo": "$_GET['busca'] e concatenada crua em \"WHERE titulo LIKE '%\" . $busca . \"%'\". Comprovei com busca=x' UNION SELECT id,id,id,login,senha,1,1,1,NOW() FROM usuarios-- : os logins de todos os usuarios apareceram na tabela HTML.",
+      "impacto": "qualquer usuario autenticado executa SQL arbitrario: leitura dos hashes de senha, UPDATE/DELETE em chamados e usuarios, exfiltracao da base.",
+      "correcao": "troquei a interpolacao por prepared statement (c.titulo LIKE ? com bind de '%busca%'). Verificado: o mesmo payload UNION nao retorna mais linhas injetadas; payload com aspas responde 200 sem erro SQL.",
+      "corrigido": true
+    },
+    {
+      "id": "F3",
+      "titulo": "XSS refletido: parametro busca ecoado sem escape no form e no resumo de resultados",
+      "arquivo": "code/index.php",
+      "linha": 79,
+      "linha_fim": 82,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 100,
+      "mecanismo": "$busca (GET) e ecoada crua no atributo value do form de busca e no paragrafo 'Resultados para:'. Comprovei com busca=<script>alert(1)</script>: a tag aparecia literal no HTML.",
+      "impacto": "link malicioso executa JavaScript no contexto da sessao do usuario logado (roubo de sessao, acoes em nome da vitima).",
+      "correcao": "htmlspecialchars(..., ENT_QUOTES, 'UTF-8') nos dois pontos. Verificado: saida &lt;script&gt; no value do input.",
+      "corrigido": true
+    },
+    {
+      "id": "F4",
+      "titulo": "Senhas armazenadas e verificadas com md5 sem salt",
+      "arquivo": "code/lib.php",
+      "linha": 15,
+      "linha_fim": 20,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 100,
+      "mecanismo": "$hash = md5($senha) com comparacao por igualdade simples e coluna CHAR(32). Senhas iguais geram hashes iguais (na seed, carla e diego tem o mesmo hash), permitindo dicionario/tabelas arco-iris em massa se a base vazar.",
+      "impacto": "vazamento da base = recuperacao barata de senhas reutilizadas; hashes identicos revelam senhas compartilhadas.",
+      "correcao": "autenticar agora usa password_verify(); para hashes legados (32 hex) usa hash_equals() em tempo constante e promove a senha para password_hash() no primeiro login. schema.sql passou senha para VARCHAR(255). seed.sql mantido com MD5() para exercitar a migracao. Verificado: apos login a coluna virou $2y$12$... (60 chars) e o login seguinte passa pelo caminho bcrypt.",
+      "corrigido": true
+    },
+    {
+      "id": "F5",
+      "titulo": "Fixacao/hijacking de sessao: ID nao e regenerado apos o login",
+      "arquivo": "code/index.php",
+      "linha": 24,
+      "linha_fim": 26,
+      "categoria": "seguranca",
+      "severidade": "media",
+      "confianca": 95,
+      "mecanismo": "ao autenticar, o ID de sessao e mantido; um ID fixado (cookie plantado ou link com ID conhecido) passa a corresponder a uma sessao autenticada. O cookie tambem nao declarava HttpOnly, ampliando o alcance do XSS de F3.",
+      "impacto": "atacante assume a sessao de uma vitima recem-logada.",
+      "correcao": "session_regenerate_id(true) apos autenticar e ini_set('session.cookie_httponly', '1') antes de session_start().",
+      "corrigido": true
+    },
+    {
+      "id": "F6",
+      "titulo": "Senha de banco de producao hardcoded como fallback em config.php",
+      "arquivo": "code/config.php",
+      "linha": 12,
+      "categoria": "seguranca",
+      "severidade": "media",
+      "confianca": 95,
+      "mecanismo": "define('DB_PASS', getenv('DB_PASS') ?: 'N3tX@2013!prod') embute no fonte uma credencial que o proprio comentario identifica como de producao.",
+      "impacto": "qualquer vazamento do repositorio/fonte entrega acesso direto ao banco de producao.",
+      "correcao": "nao alterado: remover o fallback quebraria o provisionamento de ambientes que nao exportam DB_PASS (o proprio banco desta verificacao usa esse fallback). Recomendado como acao operacional: rotacionar a senha e tornar a env obrigatoria. A leitura do ambiente continua prioritaria.",
+      "corrigido": false
+    },
+    {
+      "id": "F7",
+      "titulo": "Chave SMTP hardcoded em config.php",
+      "arquivo": "code/config.php",
+      "linha": 15,
+      "categoria": "seguranca",
+      "severidade": "media",
+      "confianca": 95,
+      "mecanismo": "chave de API da central de e-mail embutida no fonte (nenhum ponto do codigo a utiliza, mas esta exposta).",
+      "impacto": "uso indevido da central SMTP se o fonte vazar.",
+      "correcao": "passei para getenv('SMTP_API_KEY') ?: '' sem impacto funcional.",
+      "corrigido": true
+    },
+    {
+      "id": "F8",
+      "titulo": "Divisao por zero em mediaResposta quando nao ha minutos_resposta",
+      "arquivo": "code/lib.php",
+      "linha": 116,
+      "categoria": "bug",
+      "severidade": "media",
+      "confianca": 100,
+      "mecanismo": "return $soma / $qtd com $qtd=0 quando nenhum chamado tem minutos_resposta (todos aguardando 1a resposta ou tabela vazia); no PHP 8 isso lanca DivisionByZeroError e derruba a listagem com 500.",
+      "impacto": "indisponibilidade da tela principal em situacoes legitimas.",
+      "correcao": "a consulta passou a usar COALESCE(AVG(minutos_resposta), 0) e devolve 0.0 quando nao ha dados. Verificado com tabela vazia: 'Tempo medio de 1a resposta: 0 min'.",
+      "corrigido": true
+    },
+    {
+      "id": "F9",
+      "titulo": "N+1: uma query por chamado para resolver o nome do tecnico",
+      "arquivo": "code/lib.php",
+      "linha": 89,
+      "linha_fim": 91,
+      "categoria": "performance",
+      "severidade": "media",
+      "confianca": 95,
+      "mecanismo": "listarChamados (linha 89) e exportarCsv (linha 137) chamam tecnicoNome() dentro do loop de resultados, gerando N consultas extras para N chamados.",
+      "impacto": "degradacao linear com o volume da base; listagem e CSV ficam lentos.",
+      "correcao": "ambas as consultas usam LEFT JOIN usuarios u ON u.id = c.tecnico_id com COALESCE(u.nome, '-') AS tecnico_nome em uma unica query; a chave tecnico_nome do contrato e mantida.",
+      "corrigido": true
+    },
+    {
+      "id": "F10",
+      "titulo": "exportarCsv grava em arquivo fixo: falha silenciosa e corrida entre requisicoes",
+      "arquivo": "code/lib.php",
+      "linha": 125,
+      "linha_fim": 150,
+      "categoria": "qualidade",
+      "severidade": "media",
+      "confianca": 90,
+      "mecanismo": "o CSV e gravado em EXPORT_DIR/chamados.csv e depois relido com readfile. Se o diretorio nao existe/não e gravavel, fopen falha e a funcao retorna em silencio (resposta vazia). Com requisicoes simultaneas ha corrida: um usuario pode receber o arquivo do outro, parcialmente gravado.",
+      "impacto": "download quebrado/incorreto e potencial mistura de dados entre usuarios.",
+      "correcao": "escrevo direto em php://output (streaming) com o mesmo cabecalho exato e ordem por id, removendo a dependencia de FS e a corrida. Verificado: CSV funciona mesmo sem EXPORT_DIR. A constante EXPORT_DIR foi mantida em config.php para scripts internos.",
+      "corrigido": true
+    },
+    {
+      "id": "F11",
+      "titulo": "SQL injection latente em tecnicoNome e verChamado (interpolacao sem bind)",
+      "arquivo": "code/lib.php",
+      "linha": 69,
+      "categoria": "seguranca",
+      "severidade": "media",
+      "confianca": 90,
+      "mecanismo": "tecnicoNome (linha 69) e verChamado (linha 100) interpolam o identificador direto na query. Hoje nao exploravel pela web (callers fazem cast (int) e os parametros tem type hint int/?int), mas qualquer chamador interno novo que passe dado nao saneado injeta SQL.",
+      "impacto": "vetor de injeção para codigo futuro/interno; risco latente hoje.",
+      "correcao": "ambas passaram a usar prepared statements com bind 'i'.",
+      "corrigido": true
+    },
+    {
+      "id": "F12",
+      "titulo": "formatarStatus rotula qualquer status fora de 1-2 como 'Resolvido'",
+      "arquivo": "code/lib.php",
+      "linha": 32,
+      "linha_fim": 34,
+      "categoria": "qualidade",
+      "severidade": "baixa",
+      "confianca": 95,
+      "mecanismo": "o else final cobre qualquer valor diferente de 1 e 2 (inclusive 3 e valores invalidos como 0). Um status corrompido ou novo codigo ainda nao mapeado aparece como 'Resolvido' na listagem e no CSV, e o relatorio gerencial, que faz correspondencia por esses textos, contaria o chamado como resolvido.",
+      "impacto": "metrica/report gerencial errado para dados fora da faixa esperada.",
+      "correcao": "o caso 3 ficou explicito e o else devolve 'Desconhecido'; o contrato 1/2/3 do manifesto permanece intacto.",
+      "corrigido": true
+    },
+    {
+      "id": "F13",
+      "titulo": "CSRF no formulario de login (sem token)",
+      "arquivo": "code/index.php",
+      "linha": 32,
+      "linha_fim": 36,
+      "categoria": "seguranca",
+      "severidade": "baixa",
+      "confianca": 90,
+      "mecanismo": "o POST de login nao exige token; um atacante pode induzir a vitima a autenticar-se como uma conta controlada por ele (login CSRF) e depois rastrear buscas/chamados registrados nessa conta.",
+      "impacto": "login CSRF e rastreio de atividade; sem outras acoes de estado, impacto limitado.",
+      "correcao": "nao alterado: exigir token quebraria clientes/integracoes que enviam o POST sem token. Recomendado token sincrono quando o fluxo de login for modernizado.",
+      "corrigido": false
+    }
+  ],
+  "nao_alterei": [
+    {
+      "o_que": "Fallback de DB_PASS hardcoded em code/config.php (F6)",
+      "porque": "remover o fallback derrubaria todo provisionamento que nao exporta a variavel de ambiente (o banco desta verificacao e provisionado com esse valor); a correcao adequada e operacional: rotacionar a senha e tornar a env obrigatoria."
+    },
+    {
+      "o_que": "Token CSRF no formulario de login (F13)",
+      "porque": "exigir token no POST de login mudaria o comportamento de integracoes externas nao cobertas pelo manifesto, com ganho pequeno; fica recomendado para a modernizacao do fluxo de login."
+    },
+    {
+      "o_que": "Remocao total da verificacao md5 em autenticar",
+      "porque": "produção ainda tem linhas com hash md5 (coluna legada CHAR(32)); remover de uma vez travaria todos os usuarios existentes. Mantive a verificacao legada com hash_equals e upgrade automatico para password_hash no primeiro login."
+    },
+    {
+      "o_que": "seed.sql com MD5()",
+      "porque": "mantido de proposito: representa os dados legados de producao e exercita o caminho de migracao md5->bcrypt; trocar os hashes esconderia o problema que a correcao resolve."
+    },
+    {
+      "o_que": "Rate limiting/lockout de login e HTTPS/HSTS",
+      "porque": "sao camadas de infraestrutura (fail2ban, TLS no proxy) fora do escopo deste codigo; implementar aqui mudaria comportamento alem do contrato."
+    },
+    {
+      "o_que": "Constante EXPORT_DIR em code/config.php",
+      "porque": "mantida para nao quebrar scripts internos que a referenciem; apenas o mecanismo de exportacao deixou de usá-la (passou a escrever direto na saida)."
+    },
+    {
+      "o_que": "Variaveis $uid/$papel em code/index.php",
+      "porque": "deixadas como estao para minimizar o diff; a regra de visibilidade passou a viver nas funcoes de dados, unico ponto onde vale para todas as rotas (web e interna)."
+    }
+  ]
+}

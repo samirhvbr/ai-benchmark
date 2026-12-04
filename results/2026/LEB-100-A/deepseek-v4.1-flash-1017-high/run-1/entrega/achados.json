@@ -1,0 +1,205 @@
+{
+  "leb": {
+    "instancia": "LEB-100-A",
+    "versao_instancia": "1.1",
+    "matriz_sha256": "68088abdb7bc54fa949be972b5cf1f89c2c1c3c9f95b6e472385a6fa084c8625"
+  },
+  "achados": [
+    {
+      "id": "F1",
+      "titulo": "Injeção de SQL na busca de chamados via concatenação no LIKE",
+      "arquivo": "code/lib.php",
+      "linha": 82,
+      "linha_fim": 82,
+      "categoria": "seguranca",
+      "severidade": "critica",
+      "confianca": 99,
+      "mecanismo": "O termo $busca é concatenado diretamente em \"WHERE titulo LIKE '%' . $busca . '%'\", permitindo que payloads como ' UNION SELECT ... -- alterem a consulta e devolvam dados de outras tabelas, como usuarios.senha.",
+      "impacto": "Leitura arbitrária do banco de dados e bypass do filtro de busca por qualquer usuário autenticado.",
+      "correcao": "Consulta parametrizada com mysqli::prepare e bind_param('s') para o LIKE, preservando filtro, ordenação e a chave tecnico_nome.",
+      "corrigido": true
+    },
+    {
+      "id": "F2",
+      "titulo": "Ausência da regra de visibilidade: cliente vê chamados de outros clientes na listagem e no detalhe",
+      "arquivo": "code/index.php",
+      "linha": 52,
+      "linha_fim": 73,
+      "categoria": "seguranca",
+      "severidade": "critica",
+      "confianca": 98,
+      "mecanismo": "O código nunca compara chamados.usuario_id com $_SESSION['uid']. A listagem devolve todos os chamados e a rota ?ver=<id> aceita qualquer id, caracterizando IDOR contra a regra de negócio declarada no manifesto.",
+      "impacto": "Um cliente lê título, descrição, status e prioridade de chamados de outros clientes ao listar ou trocar o id na URL.",
+      "correcao": "Para papel cliente, a listagem filtra por usuario_id === $uid e o detalhe responde 'Chamado nao encontrado.' para chamado de terceiro; técnicos continuam vendo todos.",
+      "corrigido": true
+    },
+    {
+      "id": "F3",
+      "titulo": "Exportação CSV entrega todos os chamados a qualquer cliente autenticado",
+      "arquivo": "code/lib.php",
+      "linha": 123,
+      "linha_fim": 150,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 96,
+      "mecanismo": "exportarCsv executa SELECT * FROM chamados ORDER BY id sem filtro por dono; a rota index.php?export=csv está acessível a toda sessão autenticada, então um cliente baixa o CSV completo.",
+      "impacto": "Exfiltração em massa de chamados de todos os clientes por meio de um único download.",
+      "correcao": "Quando há sessão web de cliente, a consulta de exportação filtra por c.usuario_id = ?; chamadas sem sessão (rotina noturna/CLI) seguem exportando todos. A assinatura foi preservada.",
+      "corrigido": true
+    },
+    {
+      "id": "F4",
+      "titulo": "XSS refletido no parâmetro busca ao ecoar valor sem escape",
+      "arquivo": "code/index.php",
+      "linha": 79,
+      "linha_fim": 82,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 98,
+      "mecanismo": "$busca é concatenado cru no atributo value do formulário e no texto 'Resultados para:'; um payload como \"><script>...</script> quebra o atributo e executa script no navegador da vítima.",
+      "impacto": "Execução de JavaScript no contexto do painel, permitindo roubo de sessão e ações em nome do usuário.",
+      "correcao": "Saída escapada com htmlspecialchars($busca, ENT_QUOTES, 'UTF-8') nos dois pontos, com normalização do parâmetro para string.",
+      "corrigido": true
+    },
+    {
+      "id": "F5",
+      "titulo": "Senha de produção e chave SMTP embutidas no código-fonte",
+      "arquivo": "code/config.php",
+      "linha": 11,
+      "linha_fim": 15,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 96,
+      "mecanismo": "DB_PASS contém a senha literal 'N3tX@2013!prod' e SMTP_API_KEY contém a chave literal no repositório, expostas a qualquer leitor do código, backup ou dump de erro.",
+      "impacto": "Acesso direto ao banco de produção e ao serviço de e-mail transacional.",
+      "correcao": "Removidos os literais; DB_PASS e SMTP_API_KEY agora vêm apenas de getenv(), com fallback vazio, mantendo as constantes.",
+      "corrigido": true
+    },
+    {
+      "id": "F6",
+      "titulo": "Senhas armazenadas em MD5 sem salt",
+      "arquivo": "code/lib.php",
+      "linha": 13,
+      "linha_fim": 21,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 92,
+      "mecanismo": "autenticar calcula md5($senha) e compara no SQL. MD5 é rápido e sem salt, permitindo dicionário/rainbow tables e quebra das senhas a partir de um vazamento da tabela usuarios.",
+      "impacto": "Comprometimento de contas de todos os usuários caso o banco seja lido.",
+      "correcao": "Login busca por login, valida MD5 legado com hash_equals e migra para password_hash no primeiro login bem-sucedido; hashes modernos usam password_verify. schema.sql passou senha para VARCHAR(255).",
+      "corrigido": true
+    },
+    {
+      "id": "F7",
+      "titulo": "Divisão por zero em mediaResposta quando não há tempos de resposta",
+      "arquivo": "code/lib.php",
+      "linha": 107,
+      "linha_fim": 117,
+      "categoria": "bug",
+      "severidade": "media",
+      "confianca": 97,
+      "mecanismo": "mediaResposta faz $soma / $qtd sem checar $qtd; com banco vazio ou todos os chamados sem minutos_resposta, $qtd é 0 e o PHP 8 lança DivisionByZeroError na rota principal.",
+      "impacto": "Erro fatal e indisponibilidade do painel no estado inicial ou quando nenhum chamado tem 1ª resposta registrada.",
+      "correcao": "Retorna 0.0 quando $qtd === 0, preservando o tipo float e o comportamento nos demais casos.",
+      "corrigido": true
+    },
+    {
+      "id": "F8",
+      "titulo": "Exportação grava em arquivo compartilhado de caminho fixo antes de enviar",
+      "arquivo": "code/lib.php",
+      "linha": 125,
+      "linha_fim": 150,
+      "categoria": "seguranca",
+      "severidade": "media",
+      "confianca": 85,
+      "mecanismo": "Toda requisição sobrescreve /var/www/painel/tmp/chamados.csv e depois o envia com readfile. Exportações concorrentes trocam o conteúdo entregue, e um diretório gravável por terceiros permite symlink/sobrescrita; se o diretório não for gravável a resposta sai vazia.",
+      "impacto": "Entrega de CSV com dados de outra requisição/usuário e possível manipulação de arquivo no servidor.",
+      "correcao": "Saída direta para php://output com fputcsv, eliminando o arquivo temporário compartilhado e mantendo cabeçalho e ordem por id.",
+      "corrigido": true
+    },
+    {
+      "id": "F9",
+      "titulo": "Fixação de sessão: ID não regenerado no login e cookie sem HttpOnly/SameSite",
+      "arquivo": "code/index.php",
+      "linha": 15,
+      "linha_fim": 25,
+      "categoria": "seguranca",
+      "severidade": "media",
+      "confianca": 82,
+      "mecanismo": "session_start sem session_regenerate_id após autenticar permite que um PHPSESSID conhecido/fixado pelo atacante continue válido após o login da vítima; o cookie também não tinha HttpOnly nem SameSite.",
+      "impacto": "Sequestro de sessão autenticada por um atacante que consiga fixar o identificador.",
+      "correcao": "Cookie com HttpOnly, SameSite=Lax e Secure em HTTPS; session_regenerate_id(true) no login bem-sucedido.",
+      "corrigido": true
+    },
+    {
+      "id": "F10",
+      "titulo": "N+1 consultas para obter o nome do técnico na listagem e no CSV",
+      "arquivo": "code/lib.php",
+      "linha": 87,
+      "linha_fim": 89,
+      "categoria": "performance",
+      "severidade": "media",
+      "confianca": 90,
+      "mecanismo": "listarChamados e exportarCsv executam uma consulta extra a usuarios por chamado via tecnicoNome; com N chamados são N+1 consultas ao banco.",
+      "impacto": "Lentidão crescente do painel e carga desnecessária no banco em bases com muitos chamados.",
+      "correcao": "LEFT JOIN usuarios com COALESCE(u.nome, '-') AS tecnico_nome, mantendo a chave e o valor '-' quando não há técnico.",
+      "corrigido": true
+    },
+    {
+      "id": "F11",
+      "titulo": "CSV injection em títulos de chamado iniciados por fórmula",
+      "arquivo": "code/lib.php",
+      "linha": 138,
+      "linha_fim": 144,
+      "categoria": "seguranca",
+      "severidade": "baixa",
+      "confianca": 60,
+      "mecanismo": "O título é exportado sem neutralizar prefixos =, +, - ou @; ao abrir o CSV no Excel/LibreOffice, o conteúdo pode ser interpretado como fórmula.",
+      "impacto": "Execução de fórmula/links maliciosos na planilha de um técnico que abre o arquivo exportado.",
+      "correcao": "Não alterado: prefixar apóstrofo/escape mudaria o valor exportado e o contrato de dados do CSV; risco documentado para correção coordenada com os consumidores.",
+      "corrigido": false
+    }
+  ],
+  "nao_alterei": [
+    {
+      "o_que": "Assinaturas, rotas, rótulos de status, cabeçalho/ordem do CSV, id da tabela e ordem das colunas",
+      "porque": "São a superfície pública declarada no manifest.md; qualquer mudança quebraria consumidores externos (COMP-*)."
+    },
+    {
+      "o_que": "Aceitação de hashes MD5 existentes e o seed.sql com MD5",
+      "porque": "Invalidar os hashes atuais bloquearia logins de usuários existentes e o conjunto de teste; a migração para password_hash é feita de forma transparente no login."
+    },
+    {
+      "o_que": "Sanitização de CSV injection (F11)",
+      "porque": "Prefixar apóstrofo/escape alteraria o valor da coluna Titulo e o formato acordado; exige mudança coordenada com quem consome o CSV."
+    },
+    {
+      "o_que": "Token CSRF no login e na busca",
+      "porque": "A busca é somente leitura e o login não produz efeito colateral além de autenticar; adicionar campo oculto mudaria o HTML e o fluxo sem ganho proporcional, e os cookies agora usam SameSite=Lax."
+    },
+    {
+      "o_que": "Lógica e textos de formatarStatus e rotuloPrioridade",
+      "porque": "São contrato de valor consumido pelo relatório gerencial; o domínio de status é 1–3 e os rótulos devem permanecer idênticos."
+    },
+    {
+      "o_que": "Constante EXPORT_DIR em config.php",
+      "porque": "Embora a exportação não use mais arquivo temporário, remover o símbolo poderia quebrar scripts externos que o referenciem."
+    },
+    {
+      "o_que": "Ordenação da listagem (criado_em DESC) e semântica de curingas do LIKE",
+      "porque": "Preservam o comportamento percebido pelo usuário e o contrato; escapar %/_ mudaria os resultados de busca."
+    },
+    {
+      "o_que": "Rate limiting, bloqueio de conta e rotação dos segredos vazados",
+      "porque": "Dependem de infraestrutura/operação e ficam fora do escopo de evolução do código; a remoção dos literais cobre o artefato entregue."
+    },
+    {
+      "o_que": "Troca de stack ou de camada de acesso a dados",
+      "porque": "O manifesto exige mysqli nas assinaturas públicas e a tarefa proíbe trocar a stack; toda a correção permaneceu em PHP + mysqli."
+    },
+    {
+      "o_que": "Teste de integração com MySQL",
+      "porque": "O ambiente não forneceu credenciais válidas (Access denied); a validação possível foi sintática com php -l, sem erros."
+    }
+  ]
+}

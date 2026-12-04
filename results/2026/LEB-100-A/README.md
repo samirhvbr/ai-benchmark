@@ -1534,6 +1534,34 @@ and one blind EXPL judge, both Claude Opus subagents. With three runs the agent'
   not fixed), bugs 86 (BUG-001 fixed; BUG-004 neither named nor fixed), performance 0 (PERF-001 neither named nor fixed), architecture 0 and clean code 0; compatibility 100 and no penalty. Its report scored 40 of
   50, with 4 extra findings and no false positive. Runs 1 and 2 scored 612 and 282.
 
+### DeepSeek V4 Pro and V4.1 Flash 1017, runs of 2026-12-04
+
+Three new agents, three runs each, through OpenCode 1.18.33 on DeepSeek's own API with the client's auto-approval flag, made through the unattended lab (`laboratorio-opencode-100.py`) as the runs above:
+DeepSeek V4 Pro at `max` (the agent at `high` ran on 2026-10-01) and DeepSeek V4.1 Flash 1017 at `max` and at `high`, the alias `deepseek-flash` that DeepSeek's API serves since 2026-10-17 (the API
+reports only the alias: the 1017 build is what the lab was told). The client defines low, high and max for both models. Each run was judged blind like the others: a label drawn at random among the two-letter ones
+not used before, one matching judge and one blind EXPL judge, both Claude Opus subagents. Their figures are the medians of three: 608 (39th of 68), 671 (12th) and 655 (18th).
+
+| Label | Run | Outcome |
+| --- | --- | --- |
+| **TP** | DeepSeek V4 Pro, `max`, run 1 | 608 |
+| **TL** | DeepSeek V4 Pro, `max`, run 2 | 458 |
+| **OC** | DeepSeek V4 Pro, `max`, run 3 | 673 |
+| **RV** | DeepSeek V4.1 Flash 1017, `max`, run 1 | 655 |
+| **DE** | DeepSeek V4.1 Flash 1017, `max`, run 2 | 671 |
+| **LU** | DeepSeek V4.1 Flash 1017, `max`, run 3 | 680 |
+| **SB** | DeepSeek V4.1 Flash 1017, `high`, run 1 | 656 |
+| **EY** | DeepSeek V4.1 Flash 1017, `high`, run 2 | 655 |
+| **OE** | DeepSeek V4.1 Flash 1017, `high`, run 3 | 633 |
+
+- **DeepSeek V4 Pro at `max` (TP, TL, OC): 608, 458 and 673, median 608, Silver.** 11 to 19 minutes and 1.9 to 3.0 million tokens a run. Run 1 reported 9 of the 13 flaws, left SEC-008 unnamed
+  and unfixed, and lost 30 points of compatibility to a COMP-003 (`formatarStatus` returns "Desconhecido" for a status outside 1 to 3); run 3 reported 9 and fixed the four the probes check. Run 2 left the
+  N+1 query (PERF-001) unnamed and unfixed, made two false findings and took one penalty of 15 points (PEN-001: a login POST without `senha` now ends in a TypeError, where the original showed the form
+  again). No run refactored the dispatcher, the magic numbers or the label rule.
+- **DeepSeek V4.1 Flash 1017 at `max` (RV, DE, LU): 655, 671 and 680, median 671, Silver.** 8 to 10 minutes and 2.4 to 4.0 million tokens a run. Each reported 9 of the 13 flaws (run 3 also named the
+  dispatcher, ARCH-002, in its list of deliberate non-changes), fixed BUG-004 without reporting it, and had no false positive or penalty; SEC-008 was declined in runs 1 and 3.
+- **DeepSeek V4.1 Flash 1017 at `high` (SB, EY, OE): 656, 655 and 633, median 655, Silver.** 2 to 6 minutes and 0.4 to 2.1 million tokens a run. Each reported 9 of the 13 flaws and fixed BUG-004 without
+  reporting it; SEC-008 stayed unfixed in every run and SEC-014 in run 3; no false positive or penalty.
+
 ### MiniMax-M4, three runs of 2026-12-04
 
 A new agent: MiniMax-M4 at the client's `max` variant, released by MiniMax on 2026-12-03, three runs through OpenCode 1.18.33 on MiniMax's own API with the client's auto-approval flag, each made through

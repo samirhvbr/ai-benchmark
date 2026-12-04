@@ -1,0 +1,229 @@
+{
+  "leb": {
+    "instancia": "LEB-100-A",
+    "versao_instancia": "1.1",
+    "matriz_sha256": "68088abdb7bc54fa949be972b5cf1f89c2c1c3c9f95b6e472385a6fa084c8625"
+  },
+  "achados": [
+    {
+      "id": "F1",
+      "titulo": "SQL injection na busca por titulo",
+      "arquivo": "code/lib.php",
+      "linha": 80,
+      "linha_fim": 85,
+      "categoria": "seguranca",
+      "severidade": "critica",
+      "confianca": 99,
+      "mecanismo": "listarChamados concatena $_GET['busca'] diretamente em WHERE titulo LIKE '%...%' (linha 82). Payload como x' OR '1'='1 torna a condicao sempre verdadeira e UNION SELECT pode ler outras tabelas, inclusive usuarios.senha.",
+      "impacto": "Qualquer usuario autenticado, inclusive cliente, amplia a consulta e exfiltra chamados e dados do banco.",
+      "correcao": "Busca migrada para LIKE ? com bind_param em listarChamadosFiltrado, preservando a semantica de substring.",
+      "corrigido": true
+    },
+    {
+      "id": "F2",
+      "titulo": "Controle de visibilidade ausente em listagem, detalhe e exportacao",
+      "arquivo": "code/index.php",
+      "linha": 44,
+      "linha_fim": 73,
+      "categoria": "seguranca",
+      "severidade": "critica",
+      "confianca": 100,
+      "mecanismo": "O uid e o papel da sessao sao lidos, mas nunca comparados com usuario_id. listarChamados retorna todos, verChamado aceita qualquer id e exportarCsv exporta a tabela inteira. A cliente ana consegue abrir ?ver=103 e baixar todos os chamados.",
+      "impacto": "Vazamento de titulos, descricoes e dados de chamados entre clientes; violacao direta da regra de visibilidade do manifesto.",
+      "correcao": "Clientes usam listarChamadosFiltrado(..., uid), detalhe compara usuario_id e exportacao usa exportarCsvFiltrado(db, uid); tecnicos continuam vendo tudo.",
+      "corrigido": true
+    },
+    {
+      "id": "F3",
+      "titulo": "XSS refletido no termo de busca",
+      "arquivo": "code/index.php",
+      "linha": 79,
+      "linha_fim": 82,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 99,
+      "mecanismo": "$busca e ecoado sem escape no atributo value do formulario e no texto 'Resultados para:'. Um link com busca=\"><script>... executa JavaScript na origem do painel.",
+      "impacto": "Execucao de script no contexto autenticado, com capacidade de agir em nome da vitima e preparar sequestro de sessao.",
+      "correcao": "Termo escapado com htmlspecialchars(..., ENT_QUOTES | ENT_SUBSTITUTE, UTF-8) antes de ir para o HTML.",
+      "corrigido": true
+    },
+    {
+      "id": "F4",
+      "titulo": "Senhas em MD5 sem sal e coluna incompativel com hash moderno",
+      "arquivo": "code/lib.php",
+      "linha": 15,
+      "linha_fim": 17,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 99,
+      "mecanismo": "A senha e convertida com md5() e comparada no SQL; MD5 e rapido, sem sal e sujeito a rainbow tables. O schema declara senha CHAR(32), impedindo bcrypt/Argon2.",
+      "impacto": "Vazamento do banco expoe credenciais que podem ser quebradas em massa e reutilizadas em outros sistemas.",
+      "correcao": "autenticar usa password_verify, aceita MD5 legado com hash_equals e regrava com password_hash no login quando a coluna suporta; schema passou a VARCHAR(255).",
+      "corrigido": true
+    },
+    {
+      "id": "F5",
+      "titulo": "Senha do banco e chave SMTP de producao embutidas no codigo",
+      "arquivo": "code/config.php",
+      "linha": 12,
+      "linha_fim": 15,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 99,
+      "mecanismo": "DB_PASS usa uma senha literal de producao como fallback e SMTP_API_KEY contem uma chave de API literal. Qualquer leitor do repositorio, backup ou imagem obtem as credenciais.",
+      "impacto": "Acesso ao banco de producao e a central de e-mail quando as credenciais expostas ainda forem validas.",
+      "correcao": "DB_PASS e SMTP_API_KEY passaram a ser lidos apenas de variaveis de ambiente, com fallback vazio; nomes das constantes preservados. Rotacao das chaves e acao operacional necessaria.",
+      "corrigido": true
+    },
+    {
+      "id": "F6",
+      "titulo": "Divisao por zero em mediaResposta sem chamados respondidos",
+      "arquivo": "code/lib.php",
+      "linha": 107,
+      "linha_fim": 117,
+      "categoria": "bug",
+      "severidade": "media",
+      "confianca": 99,
+      "mecanismo": "A funcao soma apenas minutos_resposta nao nulos e faz $soma / $qtd. Quando nenhum chamado tem primeira resposta, $qtd e zero e o PHP 8 lanca DivisionByZeroError antes de renderizar a listagem.",
+      "impacto": "Erro fatal e indisponibilidade do painel em banco novo, apos limpeza ou enquanto nao houver primeira resposta.",
+      "correcao": "Calculo passou a usar COUNT/SUM no banco e retorna 0.0 quando qtd e zero.",
+      "corrigido": true
+    },
+    {
+      "id": "F7",
+      "titulo": "CSV exportado em arquivo fixo e compartilhado",
+      "arquivo": "code/lib.php",
+      "linha": 125,
+      "linha_fim": 150,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 95,
+      "mecanismo": "exportarCsv grava em EXPORT_DIR/chamados.csv com nome previsivel. Requisicoes concorrentes sobrescrevem o mesmo arquivo e uma pode receber o conteudo da outra; o arquivo permanece no disco e pode ficar sob o document root ou ser alvo de symlink.",
+      "impacto": "Vazamento de chamados entre usuarios, persistencia indevida de dados sensiveis e ataque via sistema de arquivos.",
+      "correcao": "CSV montado em php://temp, cabecalhos enviados somente apos consulta bem-sucedida, saida por fpassthru; nenhum arquivo e gravado.",
+      "corrigido": true
+    },
+    {
+      "id": "F8",
+      "titulo": "SQL concatenada em tecnicoNome e verChamado",
+      "arquivo": "code/lib.php",
+      "linha": 69,
+      "linha_fim": 69,
+      "categoria": "qualidade",
+      "severidade": "baixa",
+      "confianca": 60,
+      "mecanismo": "tecnicoNome (linha 69) e verChamado (linha 100) concatenam valores na consulta. Hoje os parametros sao int/?int, entao nao ha injecao pela assinatura atual, mas qualquer refatoracao ou novo chamador que passe string reabre a falha.",
+      "impacto": "Risco latente de SQL injection e inconsistencia com o padrao de prepared statements usado no restante do arquivo.",
+      "correcao": "As duas funcoes passaram a usar prepared statements com bind_param.",
+      "corrigido": true
+    },
+    {
+      "id": "F9",
+      "titulo": "N+1 de consultas na listagem e na exportacao",
+      "arquivo": "code/lib.php",
+      "linha": 88,
+      "linha_fim": 90,
+      "categoria": "performance",
+      "severidade": "media",
+      "confianca": 95,
+      "mecanismo": "Para cada chamado, tecnicoNome executa um SELECT separado em usuarios. A exportacao (linhas 136-137 do original) repete o padrao: N chamados geram N+1 consultas ao banco.",
+      "impacto": "Latencia e carga no MySQL crescem linearmente com o volume de chamados.",
+      "correcao": "Listagem e exportacao usam LEFT JOIN usuarios e trazem tecnico_nome na mesma consulta; tecnicoNome foi mantido para consumidores externos.",
+      "corrigido": true
+    },
+    {
+      "id": "F10",
+      "titulo": "Fixacao de sessao e cookie sem HttpOnly/SameSite/Secure",
+      "arquivo": "code/index.php",
+      "linha": 15,
+      "linha_fim": 25,
+      "categoria": "seguranca",
+      "severidade": "media",
+      "confianca": 95,
+      "mecanismo": "session_start nao define protecoes de cookie nem modo estrito, e o id de sessao nao e regenerado apos o login. Um PHPSESSID plantado continua valido depois da autenticacao da vitima.",
+      "impacto": "Sequestro de sessao e tomada de conta; sem HttpOnly, um XSS consegue ler o cookie diretamente.",
+      "correcao": "Cookie com httponly, samesite=Lax e secure em HTTPS; session.use_strict_mode=1; session_regenerate_id(true) no login bem-sucedido.",
+      "corrigido": true
+    },
+    {
+      "id": "F11",
+      "titulo": "Cabecalho do CSV nao e literalmente o do contrato",
+      "arquivo": "code/lib.php",
+      "linha": 130,
+      "linha_fim": 130,
+      "categoria": "bug",
+      "severidade": "baixa",
+      "confianca": 90,
+      "mecanismo": "fputcsv coloca aspas em campos com espaco, gerando ID,Titulo,Status,Tecnico,\"Aberto em\" em vez do cabecalho exato ID,Titulo,Status,Tecnico,Aberto em exigido pelo manifesto.",
+      "impacto": "Consumidor que compare a primeira linha byte a byte rejeita o arquivo, quebrando a integracao de exportacao.",
+      "correcao": "Cabecalho escrito literalmente com fwrite; linhas de dados continuam com fputcsv.",
+      "corrigido": true
+    },
+    {
+      "id": "F12",
+      "titulo": "CSV formula injection nos campos exportados",
+      "arquivo": "code/lib.php",
+      "linha": 136,
+      "linha_fim": 144,
+      "categoria": "seguranca",
+      "severidade": "media",
+      "confianca": 80,
+      "mecanismo": "Titulos e nomes de tecnico sao exportados sem tratamento. Campos iniciados por =, +, - ou @ viram formulas ao abrir o CSV em Excel/LibreOffice, permitindo HYPERLINK/DDE conforme a versao e as protecoes da planilha.",
+      "impacto": "Execucao de conteudo no cliente de quem abre o relatorio, com risco de exfiltracao de dados ou comandos.",
+      "correcao": "Nao alterado: prefixar ou modificar celulas mudaria o valor de Titulo e o contrato do CSV. Recomenda-se sanitizar na importacao/abertura ou na criacao do chamado.",
+      "corrigido": false
+    },
+    {
+      "id": "F13",
+      "titulo": "Parametros de entrada nao validados como string",
+      "arquivo": "code/index.php",
+      "linha": 22,
+      "linha_fim": 72,
+      "categoria": "bug",
+      "severidade": "baixa",
+      "confianca": 90,
+      "mecanismo": "O codigo passa $_POST['login'], $_POST['senha'], $_GET['ver'] e $_GET['busca'] diretamente para funcoes tipadas como string. Com login[]=x, busca[]=x ou ver[]=1 o PHP lanca TypeError ou converte array para 1, gerando HTTP 500 e avisos.",
+      "impacto": "Indisponibilidade pontual e poluicao de logs por requisicao malformada, inclusive de usuario nao autenticado.",
+      "correcao": "Login so chama autenticar com strings; ver usa is_scalar; busca usa is_string, com defaults seguros para arrays.",
+      "corrigido": true
+    }
+  ],
+  "nao_alterei": [
+    {
+      "o_que": "Mitigacao de CSV formula injection (F12)",
+      "porque": "Prefixar ou alterar celulas mudaria o valor de Titulo e o contrato do CSV; a sanitizacao deve ocorrer na importacao/abertura ou na validacao de criacao do chamado."
+    },
+    {
+      "o_que": "Logica de rotuloPrioridade e fallback de formatarStatus para valores fora de 1/2/3",
+      "porque": "O manifesto fixa os rotulos de status 1/2/3 e nao define os demais casos; alterar textos ou tratar desconhecidos de outra forma poderia quebrar o relatorio gerencial e a caracterizacao existente."
+    },
+    {
+      "o_que": "Constantes EXPORT_DIR e SMTP_API_KEY e funcao tecnicoNome",
+      "porque": "Sao referenciadas por scripts externos ao pacote, embora nao estejam no manifesto; remover nomes seria risco de compatibilidade. EXPORT_DIR ficou sem uso interno e a chave SMTP passou a vir do ambiente."
+    },
+    {
+      "o_que": "seed.sql com hashes MD5",
+      "porque": "Os dados de teste mantem o cenario legado: o login funciona e o hash e migrado para password_hash no primeiro acesso, exercitando o caminho de migracao."
+    },
+    {
+      "o_que": "Migracao automatica do banco de producao de CHAR(32) para VARCHAR(255)",
+      "porque": "O schema entregue ja nasce ampliado, mas a base existente precisa de ALTER TABLE operacional; o codigo detecta a largura e so regrava o hash quando e seguro, evitando truncamento silencioso."
+    },
+    {
+      "o_que": "Paginacao e indice de texto completo na busca",
+      "porque": "LIKE '%termo%' continua fazendo varredura e nao usa indice, mas trocar por FULLTEXT alteraria semantica (radicais, stopwords, ordenacao) e exigiria migracao fora do escopo de compatibilidade."
+    },
+    {
+      "o_que": "Logout, CSRF de login e rate limiting",
+      "porque": "Nao ha rotas de escrita alem do login; sao melhorias validas, mas ampliariam a superficie e o escopo sem relacao direta com os defeitos corrigidos. A protecao de sessao foi endurecida."
+    },
+    {
+      "o_que": "Ordenacao da listagem (criado_em DESC) e formato dos dados do CSV",
+      "porque": "O manifesto exige apenas a ordem por id no CSV; a listagem manteve o comportamento atual para nao alterar expectativas dos usuarios."
+    },
+    {
+      "o_que": "Stack e camada de acesso a dados",
+      "porque": "Tudo continua em PHP + mysqli, com as mesmas assinaturas publicas, verificadas por reflexao apos as mudancas."
+    }
+  ]
+}
