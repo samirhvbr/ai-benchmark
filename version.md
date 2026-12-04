@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.386`
+**Versão atual:** `0.2.387`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,15 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.387` — 2026-12-04 — LEB-S-300-A adds MiniMax-M4 at max: five runs, 938, Platinum, 24th of 42
+
+- `results/2026/LEB-S-300-A/aggregate.json`, `results/results.json` and `results/README.md`, written by the lab's `publish-s.py --write --only minimax-m4-max` (a row added to `archive-s-all.py` for
+  the new configuration). Only that entry is added (checked by agent against HEAD).
+- On the owner's word of 2026-12-04 ("vamos tentar rodar todas as runs do M4"). MiniMax-M4 (released 2026-12-03) at the client's `max` variant, through OpenCode 1.18.33 on MiniMax's own API: runs
+  942, 995, 995, 934 and 969. Runs 2, 3 and 5 reached the 90-minute budget and count in the expected score, not in the estimate, so the figure is 938 (interval 934 to 942), from runs 1 and 4.
+- The model's XXE reproduction read `/etc/hostname`, and in two runs the report quoted the lab VM's name; the judge preparation refuses a delivery that names the lab, so the judges got a copy with it
+  replaced by `<hostname>` (the delivery itself is untouched; the private map of each judge folder records the redaction). `instances/LEB-S-300-A/README.md` says so in its dated sentence.
 
 ### `0.2.386` — 2026-12-04 — LEB-100-A adds three DeepSeek agents run on 2026-12-04: V4 Pro at max 608, V4.1 Flash 1017 at max 671 and at high 655
 
