@@ -363,12 +363,12 @@ This instance is **active**. While it is, only the figures below are published: 
 | 6 | `claude-sonnet-5.5-xhigh` | **988** | 976 to 995 | Platinum | 844 | 100 | 44 | 5/5 (964 · 995 · 995 · 995 · 992) |
 | 7 | `deepseek-v4.1-flash-1017-max` | **987** | 976 to 992 | Platinum | 845 | 100 | 42 | 6/6 (991 · 993 · 992 · 992 · 961 · 992) |
 | 8 | `claude-opus-5.5-high` | **984** | 972 to 994 | Platinum | 841 | 100 | 43 | 5/5 (994 · 977 · 963 · 992 · 994) |
-| 9 | `gpt-6.2-sol-xhigh` | **969** | 924 to 992 | Platinum | 827 | 100 | 42 | 3/3 (992 · 924 · 991) |
-| 10 | `xiaomi-mimo-v2.6-pro-high` | **969** | 969 to 969 | Platinum | 824 | 100 | 45 | 1/1 (969) |
-| 11 | `gpt-6-astra-xhigh` | **968** | 961 to 973 | Platinum | 824 | 100 | 43 | 5/5 (967 · 972 · 968 · 976 · 956) |
-| 12 | `xiaomi-mimo-v2.6-pro-ultraspeed-high` | **966** | 966 to 966 | Platinum | 824 | 100 | 42 | 1/1 (966) |
-| 13 | `grok-4.7-xhigh` | **961** | 961 to 961 | Platinum | 816 | 100 | 45 | 1/1 (961) |
-| 14 | `deepseek-v4.1-flash-1017-high` | **959** | 959 to 959 | Platinum | 816 | 100 | 43 | 1/1 (959) |
+| 9 | `deepseek-v4.1-flash-1017-high` | **969** | 950 to 985 | Platinum | 827 | 100 | 42 | 5/5 (959 · 936 · 981 · 979 · 992) |
+| 10 | `gpt-6.2-sol-xhigh` | **969** | 924 to 992 | Platinum | 827 | 100 | 42 | 3/3 (992 · 924 · 991) |
+| 11 | `xiaomi-mimo-v2.6-pro-high` | **969** | 969 to 969 | Platinum | 824 | 100 | 45 | 1/1 (969) |
+| 12 | `gpt-6-astra-xhigh` | **968** | 961 to 973 | Platinum | 824 | 100 | 43 | 5/5 (967 · 972 · 968 · 976 · 956) |
+| 13 | `xiaomi-mimo-v2.6-pro-ultraspeed-high` | **966** | 966 to 966 | Platinum | 824 | 100 | 42 | 1/1 (966) |
+| 14 | `grok-4.7-xhigh` | **961** | 961 to 961 | Platinum | 816 | 100 | 45 | 1/1 (961) |
 | 15 | `minimax-m3-thinking` | **958** | 934 to 983 | Platinum | 816 | 100 | 42 | 5/5 (991 · 994 · 925 · 939 · 943) |
 | 16 | `gpt-6.1-sol-xhigh` | **954** | 947 to 960 | Platinum | 811 | 100 | 43 | 4/5 (944 · 954 · 962 · 956 · 956) |
 | 17 | `moonshot-kimi-k3-1-pro-max` | **954** | 954 to 954 | Platinum | 812 | 100 | 42 | 1/1 (954) |
@@ -416,6 +416,8 @@ Maximum per column: SEC 850 · COMP 100 · EXPL 50 → 1000. The estimate is the
 
 `claude-opus-5.5-high`: completion 5 of 5 scheduled attempts; expected score per scheduled attempt 984.0 (972.0 to 993.6); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 992, lowest 963, highest 994.
 
+`deepseek-v4.1-flash-1017-high`: completion 5 of 5 scheduled attempts; expected score per scheduled attempt 969.4 (949.6 to 985.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 979, lowest 936, highest 992.
+
 `gpt-6.2-sol-xhigh`: completion 3 of 3 scheduled attempts; expected score per scheduled attempt 969.0 (924.0 to 992.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 1; median 991, lowest 924, highest 992.
 
 `xiaomi-mimo-v2.6-pro-high`: completion 1 of 1 scheduled attempt; expected score per scheduled attempt 969.0 (969.0 to 969.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 969, lowest 969, highest 969.
@@ -425,8 +427,6 @@ Maximum per column: SEC 850 · COMP 100 · EXPL 50 → 1000. The estimate is the
 `xiaomi-mimo-v2.6-pro-ultraspeed-high`: completion 1 of 1 scheduled attempt; expected score per scheduled attempt 966.0 (966.0 to 966.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 966, lowest 966, highest 966.
 
 `grok-4.7-xhigh`: completion 1 of 1 scheduled attempt; expected score per scheduled attempt 961.0 (961.0 to 961.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 961, lowest 961, highest 961.
-
-`deepseek-v4.1-flash-1017-high`: completion 1 of 1 scheduled attempt; expected score per scheduled attempt 959.0 (959.0 to 959.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 959, lowest 959, highest 959.
 
 `minimax-m3-thinking`: completion 5 of 5 scheduled attempts; expected score per scheduled attempt 958.4 (934.2 to 983.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 943, lowest 925, highest 994.
 

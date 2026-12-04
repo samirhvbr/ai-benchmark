@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.380`
+**Versão atual:** `0.2.381`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,14 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.381` — 2026-12-04 — LEB-S-300-A's aggregate completes DeepSeek V4.1 Flash 1017 at high: five runs, mean 969, Platinum, 11th of 41
+
+- `results/2026/LEB-S-300-A/aggregate.json`, `results/results.json` and `results/README.md`, written by the lab's `publish-s.py --write --only deepseek-v4.1-flash-1017-high`. Only that entry changes
+  (checked by agent against HEAD).
+- On the owner's word of 2026-12-04. Runs 2 to 5 (936, 981, 979, 992) ran on 2026-12-04 through OpenCode 1.18.33 on DeepSeek's own API, the route of run 1 (959, 2026-10-29). Mean 969, 95% interval 950
+  to 985; the entry was 14th with one run. In run 2 the judges split on SEC-015.b, named only in the report's not-changed list: not reported, by the owner's ruling of 2026-10-15 on that class.
+- Its reading is hand-set (the five-run figures as generated, plus when the runs ran and why the entry is named 1017); `instances/LEB-S-300-A/README.md` gets one dated sentence.
 
 ### `0.2.380` — 2026-12-04 — LEB-100-A adds run 3 of DeepSeek V4 Flash at high: 416, and the agent's median of three, 416, becomes official, 51st of 64
 
