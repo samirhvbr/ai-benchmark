@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.381`
+**Versão atual:** `0.2.382`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,13 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.382` — 2026-12-04 — LEB-S-300-A's aggregate completes DeepSeek V4 Pro at max: five runs, mean 858, Gold, 31st of 41
+
+- `results/2026/LEB-S-300-A/aggregate.json`, `results/results.json` and `results/README.md`, written by the lab's `publish-s.py --write --only deepseek-v4-pro-max`. Only that entry changes
+  (checked by agent against HEAD).
+- On the owner's word of 2026-12-04. Runs 4 and 5 (813, 864) ran on 2026-12-04 through OpenCode 1.18.33 on DeepSeek's own API, the route of runs 1 to 3 (875, 907, 831). Mean 858 (871 with three
+  runs), 95% interval 830 to 890, still 31st of 41. The judges agreed on everything in both new runs; the reading is the generated one. `instances/LEB-S-300-A/README.md` gets one dated sentence.
 
 ### `0.2.381` — 2026-12-04 — LEB-S-300-A's aggregate completes DeepSeek V4.1 Flash 1017 at high: five runs, mean 969, Platinum, 11th of 41
 

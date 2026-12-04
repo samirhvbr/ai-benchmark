@@ -385,7 +385,7 @@ This instance is **active**. While it is, only the figures below are published: 
 | 28 | `gpt-5.6-luna-xhigh` | **891** | 819 to 934 | Gold | 757 | 100 | 40 | 3/3 (921 · 819 · 934) |
 | 29 | `gpt-5.6-terra-xhigh` | **888** | 873 to 897 | Gold | 746 | 100 | 41 | 3/3 (897 · 873 · 893) |
 | 30 | `moonshot-kimi-for-coding-default` | **875** | 875 to 875 | Gold | 731 | 100 | 44 | 1/1 (875) |
-| 31 | `deepseek-v4-pro-max` | **871** | 831 to 907 | Gold | 729 | 100 | 42 | 3/3 (875 · 907 · 831) |
+| 31 | `deepseek-v4-pro-max` | **858** | 830 to 890 | Gold | 716 | 100 | 42 | 5/5 (875 · 907 · 831 · 813 · 864) |
 | 32 | `moonshot-kimi-for-coding-highspeed-default` | **693** | 693 to 693 | Silver | 552 | 100 | 41 | 1/1 (693) |
 | 33 | `recursive-flint-v1.0-free-default` | **516** | 516 to 516 | Bronze | 378 | 100 | 38 | 1/1 (516) |
 | 34 | `nvidia-nemotron-3.5-super-vl-free-high` | **515** | 515 to 515 | Bronze | 374 | 100 | 41 | 1/1 (515) |
@@ -460,7 +460,7 @@ Maximum per column: SEC 850 · COMP 100 · EXPL 50 → 1000. The estimate is the
 
 `moonshot-kimi-for-coding-default`: completion 1 of 1 scheduled attempt; expected score per scheduled attempt 875.0 (875.0 to 875.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 875, lowest 875, highest 875.
 
-`deepseek-v4-pro-max`: completion 3 of 3 scheduled attempts; expected score per scheduled attempt 871.0 (831.0 to 907.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 875, lowest 831, highest 907.
+`deepseek-v4-pro-max`: completion 5 of 5 scheduled attempts; expected score per scheduled attempt 858.0 (830.4 to 889.8); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 864, lowest 813, highest 907.
 
 `moonshot-kimi-for-coding-highspeed-default`: completion 1 of 1 scheduled attempt; expected score per scheduled attempt 693.0 (693.0 to 693.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 693, lowest 693, highest 693.
 

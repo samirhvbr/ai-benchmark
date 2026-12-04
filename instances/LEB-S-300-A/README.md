@@ -125,7 +125,8 @@ On 2026-12-03 Grok 4.7 at `xhigh`, through OpenCode on xAI's own API with the cl
 the report covered 21 of the 24 planted vulnerabilities and the code fixed all 24. The aggregate goes from 40 to 41 configurations.
 
 On 2026-12-04 DeepSeek V4.1 Flash 1017 at `high` got its runs 2 to 5 (936, 981, 979, 992) through the same route as run 1 (959): mean 969, Platinum, interval 950 to 985, about 28 minutes and US$ 0.08
-a run. The aggregate keeps 41 configurations.
+a run. The aggregate keeps 41 configurations. The same day DeepSeek V4 Pro at `max` got its runs 4 and 5 (813, 864) on DeepSeek's own API, the route of runs 1 to 3 (875, 907,
+831): mean 858, Gold, interval 830 to 890, about 48 minutes and US$ 0.42 a run.
 
 Configurations with a run that waits for a decision are not in it yet and join when the run is settled. Two scoring questions were settled by the owner on 2026-11-09: restricting `GET /documents/raw` by unit is not a compatibility violation, so the two runs of Claude Opus 5.5 at `max` that were charged for it (961 and 961) were scored again at 995 when that configuration was republished with its fifth run; and a finding that bundles several rows is credited to the row at the finding's own location in `findings.json` (its file and first line, within 10 lines, or the same function), the other rows it names being silent fixes. The second rule applies from the runs published on 2026-11-09; whether it also applies to the runs published before it (it would lower three of them by 4 or 5 points) is still open with the owner. Either way the aggregate is republished with the change recorded in the changelog. The Security score is never added to the Default score of the same configuration, as [the design](../../docs/new-series-design.md) says.
 
