@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.375`
+**Versão atual:** `0.2.376`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,17 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.376` — 2026-12-04 — LEB-D-300-A's aggregate completes GPT-6.2-astra at high: five runs, mean 899, Gold, first of 62
+
+- `results/2026/LEB-D-300-A/aggregate.json`, `results/results.json` and `results/README.md`, written by `tools/export-results.py --publish-aggregate LEB-D-300-A` from the lab's private archive. Only
+  the `gpt-6.2-astra-high` entry changes (checked by agent against HEAD).
+- On the owner's word of 2026-12-04. `gpt-6.2-astra-high` goes from one run (921) to the five scheduled, all through Codex CLI 0.170.0: run 1 (921) on 2026-12-03 stays as published, runs 2 to 5
+  (916, 900, 873, 887) ran the same day. Mean 899, 95% interval 884 to 915: three Platinum runs and two Gold, and the mean falls just short of Platinum (900). It stays first of 62, six points over
+  `gpt-6.2-astra-xhigh` (893).
+- In runs 3 and 4 the judges split on ARCH-001.R3 (one half, one full): the delivery split the large service, but the class that floors a budget's shares still reaches the database, and the row's
+  expected fix keeps the money rules free of it. The owner settled both as half on 2026-12-04 (full would have given 912 and 885, mean 904). Run 2's two judges both gave full on the same row and
+  that agreement stands: the evaluator never reopens one (`tools/judge_review.py`).
 
 ### `0.2.375` — 2026-12-04 — LEB-D-300-A's aggregate completes GPT-6.2-sol at xhigh: five runs, mean 717, Silver, 13th of 62
 

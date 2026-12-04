@@ -155,7 +155,7 @@ This instance is **active**. While it is, only the figures below are published: 
 
 | # | Agent | Estimate | 95% interval | Grade | ARCH | BUG | PERF | CLN | COMP | EXPL | Runs |
 | ---: | --- | ---: | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| 1 | `gpt-6.2-astra-high` | **921** | 921 to 921 | Platinum | 247 | 209 | 208 | 121 | 100 | 41 | 1/1 (921) |
+| 1 | `gpt-6.2-astra-high` | **899** | 884 to 915 | Gold | 237 | 199 | 208 | 119 | 100 | 42 | 5/5 (921 · 916 · 900 · 873 · 887) |
 | 2 | `gpt-6.2-astra-xhigh` | **893** | 880 to 905 | Gold | 234 | 200 | 208 | 113 | 100 | 43 | 5/5 (910 · 904 · 869 · 883 · 899) |
 | 3 | `claude-fable-5.2-xhigh` | **858** | 841 to 874 | Gold | 192 | 194 | 192 | 96 | 100 | 36 | 4/5 (880 · 619 · 861 · 834 · 856) |
 | 4 | `claude-opus-5.5-xhigh` | **835** | 822 to 849 | Gold | 200 | 206 | 192 | 95 | 100 | 44 | 5/5 (831 · 847 · 813 · 858 · 827) |
@@ -221,7 +221,7 @@ This instance is **active**. While it is, only the figures below are published: 
 Maximum per column: ARCH 283 · BUG 213 · PERF 213 · CLN 141 · COMP 100 · EXPL 50 → 1000. The estimate is the mean of the completed runs and the interval is a 95% percentile bootstrap over systems and runs
 (design section 9); with one system it reflects the variation among that system's runs only. The category columns are the runs' means, rounded.
 
-`gpt-6.2-astra-high`: completion 1 of 1 scheduled attempt; expected score per scheduled attempt 921.0 (921.0 to 921.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 921, lowest 921, highest 921.
+`gpt-6.2-astra-high`: completion 5 of 5 scheduled attempts; expected score per scheduled attempt 899.4 (884.0 to 914.8); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 900, lowest 873, highest 921.
 
 `gpt-6.2-astra-xhigh`: completion 5 of 5 scheduled attempts; expected score per scheduled attempt 893.0 (880.0 to 905.4); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 899, lowest 869, highest 910.
 
