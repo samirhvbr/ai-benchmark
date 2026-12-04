@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.387`
+**Versão atual:** `0.2.388`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,17 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.388` — 2026-12-04 — LEB-D-300-A adds MiniMax-M4 at max: five runs, 696, Silver, 16th of 64
+
+- `results/2026/LEB-D-300-A/aggregate.json`, `results/results.json` and `results/README.md`, written by `tools/export-results.py --publish-aggregate LEB-D-300-A` from the lab's private archive. Only
+  the `minimax-m4-max` entry is added (checked by agent against HEAD).
+- On the owner's word of 2026-12-04. MiniMax-M4 at the client's `max` variant, through OpenCode 1.18.33 on MiniMax's own API: runs 677, 657, 699, 439 and 749. Run 4 reached the 90-minute budget
+  before it wrote its report and counts in the expected score, not in the estimate, so the figure is the mean of the other four, 696 (interval 667 to 731).
+- The lab's first attempt ended on the client's 32,000-token output limit before it delivered: not a run (design 6.2), not archived, and the next five attempts are filed as runs 1 to 5 with the lab's
+  own numbers in their run notes. The owner chose on 2026-12-04 to keep `max` and the client's limit for this model and to rerun any attempt that hits it.
+- Run 2's and run 4's disagreements fell under the owner's standing rules of 2026-10-16 and 2026-10-22 (R4/C5 of a row nobody fixed; a false positive written twice; a finding one judge calls false
+  and the other extra counts as extra).
 
 ### `0.2.387` — 2026-12-04 — LEB-S-300-A adds MiniMax-M4 at max: five runs, 938, Platinum, 24th of 42
 
