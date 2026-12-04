@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.384`
+**Versão atual:** `0.2.385`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,20 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.385` — 2026-12-04 — LEB-D-300-A splits the DeepSeek V4.1 Flash entries at the 1017 release: 1017 at high joins with five runs, 1017 at max grows to eight
+
+- `results/2026/LEB-D-300-A/aggregate.json`, `results/results.json` and `results/README.md`, written by `tools/export-results.py --publish-aggregate LEB-D-300-A` from the lab's private archive. Four
+  entries change, and no other (checked by agent against HEAD).
+- On the owner's word of 2026-12-04 ("ok separa"). DeepSeek V4.1 Flash at `high` and at `max` each mixed two runs of 2026-10-16 with three of 2026-10-18, after 2026-10-17, the release the 1017 name refers
+  to (DeepSeek's API serves both under the alias `deepseek-flash`). Split by date:
+  - `deepseek-v4.1-flash-high` keeps runs 1 and 2 (422, 483): mean 452, Bronze, 41st of 63 (was 519, 30th);
+  - `deepseek-v4.1-flash-max` keeps runs 1 and 2 (487, 512): mean 500, Bronze, 35th of 63 (was 549, 24th);
+  - `deepseek-v4.1-flash-1017-high` is new: the three runs of 2026-10-18 (547, 568, 575) and two run on 2026-12-04 (533, 509), mean 546, Bronze, 27th of 63;
+  - `deepseek-v4.1-flash-1017-max` gets the three runs of 2026-10-18 (555, 597, 596) as runs 6 to 8, all eight counted (`runs-decided.json`, design 6.3): mean 555, Bronze, 23rd of 63 (was 538, 28th).
+- The two pre-1017 entries cannot be completed: the alias now serves 1017. The moved runs keep their verdicts and totals; their scorecards were scored again under the 1017 name (totals unchanged), and
+  each run note says where the run came from. In run 5 of 1017 at high (the lab's run 7) the judges split on three rows named only in the report's not-changed list: not reported, by the owner's ruling of
+  2026-10-15 on that class. `docs/new-series-design.md` 6.3 names this second merge.
 
 ### `0.2.384` — 2026-12-04 — The aggregate schema allows a merged entry up to ten runs, the two five-run cases it joins
 

@@ -332,7 +332,8 @@ Five scheduled runs per case, all counted, with no early stop and no replacement
 The one exception is a merge. When two published entries turn out to be one model, the owner may have every run of both counted in
 one entry rather than drop any. The private archive then holds his decision (`runs-decided.json`: the count, who decided and why),
 the exporter refuses more runs than it names, and the entry's reading says so. DeepSeek V4.1 Flash 1017 at max on LEB-S-300-A has
-six runs this way (2026-11-26).
+six runs this way (2026-11-26), and on LEB-D-300-A eight (2026-12-04): there the owner split two entries that mixed runs from before
+and after the 1017 release by date, and the later runs of one joined the five of the other.
 
 ## 7. Traceability
 
