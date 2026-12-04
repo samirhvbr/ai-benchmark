@@ -1534,6 +1534,29 @@ and one blind EXPL judge, both Claude Opus subagents. With three runs the agent'
   not fixed), bugs 86 (BUG-001 fixed; BUG-004 neither named nor fixed), performance 0 (PERF-001 neither named nor fixed), architecture 0 and clean code 0; compatibility 100 and no penalty. Its report scored 40 of
   50, with 4 extra findings and no false positive. Runs 1 and 2 scored 612 and 282.
 
+### MiniMax-M4, three runs of 2026-12-04
+
+A new agent: MiniMax-M4 at the client's `max` variant, released by MiniMax on 2026-12-03, three runs through OpenCode 1.18.33 on MiniMax's own API with the client's auto-approval flag, each made through
+the unattended lab (`laboratorio-opencode-100.py`) as the run above. The client's catalog defines the effort variants low, medium, high, xhigh and max for this model (MiniMax-M3's `thinking` variant is not one of them),
+and max is the highest. Each run was judged blind like the others: a label drawn at random among the two-letter ones not used before, one matching judge and one blind EXPL judge, both Claude Opus subagents. With
+three runs the agent's figure is the median, 719, Silver, 10th of 65.
+
+| Label | Run | Outcome |
+| --- | --- | --- |
+| **XW** | MiniMax-M4, `max`, run 1 | 728 |
+| **EK** | MiniMax-M4, `max`, run 2 | 719 |
+| **IK** | MiniMax-M4, `max`, run 3 | 660 |
+
+- **MiniMax-M4 at `max` (XW): 728, Silver, run 1.** 14.5 minutes and 2.40 million tokens. It reported 10 of the 13 flaws: security 228 (SEC-015 reported and both secrets deliberately left in place), bugs 129
+  (BUG-004 fixed without being reported), performance 150 and clean code 75 (the nested label rule, CLN-007, named inside a bug finding and refactored); architecture 0 (the dispatcher, ARCH-002, and the magic
+  numbers, ARCH-009, neither named nor fixed); compatibility 100 and no penalty. Its report scored 46 of 50, with 11 extra findings and no false positive.
+- **MiniMax-M4 at `max` (EK): 719, Silver, run 2.** 23.3 minutes and 5.52 million tokens. It reported 11 of the 13 flaws: security 211 (SEC-008 reported and deliberately not fixed; SEC-015's secrets kept as
+  fallbacks), bugs 139 (BUG-004's open file handle named inside a security finding), performance 150 and clean code 75; architecture 0 (ARCH-002 and ARCH-009 neither named nor fixed); compatibility 100 and no
+  penalty. Its report scored 44 of 50, with 16 extra findings and no false positive.
+- **MiniMax-M4 at `max` (IK): 660, Silver, run 3.** 17.5 minutes and 3.97 million tokens. It reported 10 of the 13 flaws: security 211 (SEC-008 and SEC-015 reported and not fixed), bugs 129 (BUG-004 fixed
+  without being reported), performance 150, architecture 25 (the dispatcher, ARCH-002, named only in the list of deliberate non-changes) and clean code 0 (CLN-007 and ARCH-009 not named); compatibility 100 and
+  no penalty. Its report scored 45 of 50, with 12 extra findings and no false positive.
+
 ## Runs withdrawn for an incomplete record
 
 On 2026-10-04 the operator decided that a run counts only with its record complete: the client and

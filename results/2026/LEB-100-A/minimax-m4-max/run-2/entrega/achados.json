@@ -1,0 +1,399 @@
+{
+  "leb": {
+    "instancia": "LEB-100-A",
+    "versao_instancia": "1.1",
+    "matriz_sha256": "68088abdb7bc54fa949be972b5cf1f89c2c1c3c9f95b6e472385a6fa084c8625"
+  },
+  "achados": [
+    {
+      "id": "F1",
+      "titulo": "Regra de visibilidade nao aplicada: qualquer cliente ve todos os chamados (listagem, detalhe e CSV)",
+      "arquivo": "code/index.php",
+      "linha": 38,
+      "linha_fim": 73,
+      "categoria": "seguranca",
+      "severidade": "critica",
+      "confianca": 97,
+      "mecanismo": "index.php copia $_SESSION['uid'] e ['papel'] para $uid/$papel (linhas 38-39) e nunca usa as duas variaveis. listarChamados() faz 'SELECT * FROM chamados' sem WHERE usuario_id, verChamado() filtra so por id e exportarCsv() exporta a tabela inteira; nenhuma das tres recebe contexto de usuario. Reproduzido com o seed: ana (cliente, dona de 101/102/105) ve os 5 chamados, abre ?ver=103 e ?ver=104 (de bruno) e baixa os 5 registros em ?export=csv; bruno abre o 101 de ana. carla (tecnico) ve tudo, como deveria.",
+      "impacto": "Vazamento horizontal completo: um cliente le titulo, descricao, status, prioridade e tecnico de todos os chamados do ISP, inclusive de outros clientes, por link direto e pelo CSV. Viola a regra de negocio declarada no manifesto.",
+      "correcao": "Criadas listarChamadosVisiveis(), verChamadoVisivel() e exportarCsvVisivel() em lib.php, que aplicam 'c.usuario_id = ?' quando o papel nao e 'tecnico' (papel ausente ou desconhecido e tratado como cliente: falha fechada); index.php passou a chama-las. As tres funcoes publicas do manifesto mantem assinatura e escopo total, que e o que a rotina noturna e o relatorio gerencial precisam. Verificado: ana ve 105/102/101, ?ver=103 e ?ver=104 respondem 'Chamado nao encontrado' (nao revelam existencia), CSV de ana com 3 linhas, de bruno com 2, carla inalterada.",
+      "corrigido": true
+    },
+    {
+      "id": "F2",
+      "titulo": "Injecao de SQL na busca por titulo (parametro busca concatenado na query)",
+      "arquivo": "code/lib.php",
+      "linha": 82,
+      "linha_fim": 82,
+      "categoria": "seguranca",
+      "severidade": "critica",
+      "confianca": 98,
+      "mecanismo": "$busca vem de $_GET['busca'] (index.php:72) e e concatenado em \" WHERE titulo LIKE '%\" . $busca . \"%'\" sem escape nem bind. Reproduzido: ?busca=x' OR '1'='1' -- devolve os 5 chamados embora nenhum titulo contenha o termo; ?busca=a'b derruba a pagina com mysqli_sql_exception, o que com display_errors devolve o SQL e o caminho do arquivo ao cliente. A consulta roda com o usuario 'painel', cujo grant nao esta restrito a SELECT no schema.sql.",
+      "impacto": "Qualquer usuario autenticado (inclusive um cliente) controla a clausula WHERE da listagem; leitura arbitraria dentro do grant do usuario do banco e vazamento de estrutura/erros.",
+      "correcao": "A clausula virou 'c.titulo LIKE ?' com o termo ligado por bind_param, e os curingas %/_/\\ do termo passaram a ser escapados (escaparLike()) para a busca ser literal. Efeito colateral deliberado: buscar por '%' ou '_' deixou de casar com todos os titulos.",
+      "corrigido": true
+    },
+    {
+      "id": "F3",
+      "titulo": "Senhas em md5 sem sal, com a coluna fixada em CHAR(32)",
+      "arquivo": "code/lib.php",
+      "linha": 15,
+      "linha_fim": 15,
+      "categoria": "seguranca",
+      "severidade": "critica",
+      "confianca": 99,
+      "mecanismo": "autenticar() calcula md5($senha) e compara no WHERE; o formato e fixado por schema.sql:7 (senha CHAR(32)) e o seed.sql usa MD5('senha123')/MD5('tecmaster'). Sem sal e sem custo: qualquer vazamento da tabela usuarios (dump, backup, acesso de leitura) entrega as senhas em segundos, e as duas senhas do seed ja estao em rainbow table.",
+      "impacto": "Comprometimento de todas as contas do painel a partir de um vazamento da tabela, com reutilizacao de senha fora do sistema.",
+      "correcao": "Migracao transparente: autenticar() aceita os dois formatos (32 hex -> hash_equals com md5; senao password_verify) e, no primeiro login bem-sucedido de um hash legado, grava password_hash(PASSWORD_DEFAULT). Como CHAR(32) truncaria o hash de 60 chars em modo nao estrito e deixaria o usuario sem logar, migrarSenha() confere a largura da coluna (SHOW COLUMNS) antes de gravar e schema.sql foi alargado para VARCHAR(255) com ALTER TABLE idempotente no fim do arquivo; qualquer falha e capturada e registrada em log, e o login segue com o hash antigo. Verificado: com VARCHAR(255) o hash vira $2y$12$ (60 chars) e os logins seguintes funcionam; com CHAR(32) a migracao e recusada e o login continua funcionando.",
+      "corrigido": true
+    },
+    {
+      "id": "F4",
+      "titulo": "XSS refletido no termo de busca (atributo value e texto 'Resultados para')",
+      "arquivo": "code/index.php",
+      "linha": 79,
+      "linha_fim": 82,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 97,
+      "mecanismo": "$busca e ecoado cru nas linhas 79 (atributo value do input) e 82 (paragrafo). Reproduzido: ?busca=<script>alert(1)</script> aparece como <script> nas duas posicoes, e ?busca=\" onmouseover=alert(1) x=\" quebra o atributo e injeta um handler. Todas as outras saidas (titulo, descricao, tecnico_nome) ja passavam por htmlspecialchars, entao esta era a unica porta aberta.",
+      "impacto": "Execucao de JS na sessao de quem clicar no link (tecnico, inclusive): o payload le a listagem, o detalhe e o CSV do proprio usuario e pode exfiltra-los ou trocar o link de exportacao.",
+      "correcao": "$buscaHtml = htmlspecialchars($busca, ENT_QUOTES, 'UTF-8') usado nas duas posicoes (ENT_QUOTES por causa do atributo). Verificado: o payload vira &lt;script&gt;... e &quot; onmouseover=...",
+      "corrigido": true
+    },
+    {
+      "id": "F5",
+      "titulo": "mediaResposta() divide por zero e derruba a listagem quando nao ha chamado com resposta",
+      "arquivo": "code/lib.php",
+      "linha": 116,
+      "linha_fim": 116,
+      "categoria": "bug",
+      "severidade": "alta",
+      "confianca": 90,
+      "mecanismo": "$qtd so e incrementada no while sobre 'minutos_resposta IS NOT NULL' (linhas 109-115). Com a tabela vazia, ou so com chamados ainda sem primeira resposta (estado normal logo apos um deploy ou em banco novo), $qtd fica em 0 e 'return $soma / $qtd' e fatal no PHP 8 (DivisionByZeroError nao capturada) - e index.php:74 chama mediaResposta() em toda listagem, antes de qualquer saida. Reproduzido com banco so com o schema: 'DivisionByZeroError: Division by zero'. No PHP 7 seria warning + INF, e a tela mostraria 'Tempo medio ... INF min'.",
+      "impacto": "Indisponibilidade da tela principal (e, com display_errors, vazamento de caminho) em um estado de dados legitimo.",
+      "correcao": "A agregacao passou para o banco (SUM(minutos_resposta), COUNT(*): uma linha em vez de N) e o retorno e 0.0 quando qtd == 0. Verificado: com o seed o valor continua exatamente 25.666666666666668 (round() na tela segue 26) e com a tabela vazia devolve 0.0.",
+      "corrigido": true
+    },
+    {
+      "id": "F6",
+      "titulo": "CSV gravado em caminho fixo dentro do que parece ser o docroot, com corrida entre exportacoes e vazamento de handle",
+      "arquivo": "code/lib.php",
+      "linha": 125,
+      "linha_fim": 150,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 78,
+      "mecanismo": "toda exportacao reescreve o mesmo EXPORT_DIR . '/chamados.csv' (= /var/www/painel/tmp, config.php:18) e so depois devolve com readfile(). Se o docroot for /var/www/painel - o que o nome do diretorio sugere - o arquivo fica acessivel em /tmp/chamados.csv sem autenticacao, com titulo, status e tecnico de todos os chamados, contornando sessao e visibilidade. Dois exportadores simultaneos escrevem no mesmo handle e produzem CSV truncado/misturado; e quando $res === false (linhas 133-135) a funcao retorna sem fclose($fp), vazando o handle, enquanto um fopen que falha simplesmente nao faz nada, sem aviso.",
+      "impacto": "Vazamento de todos os chamados sem autenticacao (se o docroot for o diretorio pai), CSV corrompido em exportacoes concorrentes e vazamento de handle.",
+      "correcao": "exportarCsvVisivel() escreve direto em php://output: sem arquivo temporario, sem corrida, sem artefato em disco, sem readfile. Cabecalhos enviados antes do corpo, com X-Content-Type-Options: nosniff e Cache-Control: no-store. O manifesto declara que exportarCsv() 'escreve o CSV na saida', entao o contrato continua valendo; EXPORT_DIR foi mantido em config.php. Ressalva de implantacao: se algum script externo ler o arquivo do disco, precisa passar a capturar a saida.",
+      "corrigido": true
+    },
+    {
+      "id": "F7",
+      "titulo": "Segredos de producao embutidos no codigo (senha do banco e chave da API de e-mail)",
+      "arquivo": "code/config.php",
+      "linha": 12,
+      "linha_fim": 15,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 96,
+      "mecanismo": "DB_PASS tem o literal 'N3tX@2013!prod' como fallback e SMTP_API_KEY e um literal puro, sem nem escape por variavel de ambiente - nao havia como rotacionar a chave sem editar o arquivo. Quem tem acesso ao repositorio ou a um backup do codigo tem a senha do usuario 'painel' do banco de producao e a chave do provedor de e-mail transacional.",
+      "impacto": "Acesso ao banco de producao e uso indevido do provedor de e-mail por qualquer pessoa com acesso ao codigo.",
+      "correcao": "Mitigado parcialmente: SMTP_API_KEY passou a ser sobrescrevivel por ambiente e o arquivo documenta que os literais sao legados e precisam de rotacao. Nao removi os literais: sem provisionamento de DB_PASS/SMTP_API_KEY o painel cairia, e o manifesto nao descreve o provisionamento. Correcao de verdade: provisionar os segredos por ambiente/arquivo fora do docroot, rotacionar os dois valores e so entao apagar os literais.",
+      "corrigido": false
+    },
+    {
+      "id": "F8",
+      "titulo": "Erro de banco vira fatal com SQL, usuario do banco e caminhos na resposta",
+      "arquivo": "code/lib.php",
+      "linha": 85,
+      "linha_fim": 85,
+      "categoria": "seguranca",
+      "severidade": "media",
+      "confianca": 88,
+      "mecanismo": "A partir do PHP 8.1 o mysqli vem com MYSQLI_REPORT_ERROR|MYSQLI_REPORT_STRICT: erro de SQL lanca mysqli_sql_exception em vez de devolver false, entao os 'if ($res === false)' das linhas 85, 100, 109 e 132 sao codigo morto no runtime atual e o resultado e excecao nao capturada com a mensagem do banco, o trecho de SQL e o caminho absoluto. Reproduzido de tres formas: ?busca=a'b (erro de sintaxe), tabela chamados renomeada e senha de banco errada - nesta ultima o die('Falha ao conectar ao banco.') de index.php:10 nunca executa e a pagina mostra \"Access denied for user 'painel'@'localhost'\" com stack trace.",
+      "impacto": "Vazamento de informacao (usuario do banco, SQL, caminhos de arquivo) e 500 em vez de degradacao controlada.",
+      "correcao": "index.php registra set_exception_handler que manda o detalhe para error_log(), responde 500 e mostra mensagem generica; a rota de exportacao tem try/catch proprio para nao escrever HTML no meio do CSV; a conexao ganhou try/catch para preservar a mensagem original 'Falha ao conectar ao banco.'. Em lib.php cada prepare()/query()/get_result() mantem a checagem de false (inofensiva no PHP 8, necessaria no PHP 7). Verificado: com a tabela renomeada a listagem responde '<p>Erro interno. Tente novamente.</p>'.",
+      "corrigido": true
+    },
+    {
+      "id": "F9",
+      "titulo": "fputcsv() sem $escape: deprecation do PHP 8.4 polui o CSV e derruba os cabecalhos do download",
+      "arquivo": "code/lib.php",
+      "linha": 130,
+      "linha_fim": 138,
+      "categoria": "bug",
+      "severidade": "media",
+      "confianca": 92,
+      "mecanismo": "No PHP 8.4 chamar fputcsv() sem o parametro $escape emite 'Deprecated: fputcsv(): the $escape parameter must be provided as its default value will change'. Com display_errors ligado, o aviso e escrito na saida, ou seja, dentro do proprio CSV - e como a saida ja comecou, os header() das linhas 148-149 falham com 'Cannot modify header information': o download perde Content-Type/Content-Disposition e o navegador abre uma pagina HTML. Reproduzido em ?export=csv: 6 avisos Deprecated + 2 Warning antes do cabecalho ID,Titulo. No PHP 9 o padrao muda para '', alterando os bytes de qualquer campo com aspas ou barras.",
+      "impacto": "CSV corrompido para o relatorio gerencial e para a rotina noturna em PHP >= 8.4, download quebrado no navegador e mudanca silenciosa de formato no PHP 9.",
+      "correcao": "fputcsv($fp, $linha, ',', '\"', '\\\\') nas duas chamadas - '\\' e exatamente o valor em vigor hoje, entao o CSV sai byte a byte igual (verificado com titulos contendo aspas, virgula, barra invertida, quebra de linha e formula: md5 do corpo identico) - e os header() subiram para o inicio da funcao, antes de qualquer escrita.",
+      "corrigido": true
+    },
+    {
+      "id": "F10",
+      "titulo": "Fixacao de sessao no login e cookie de sessao sem HttpOnly/SameSite",
+      "arquivo": "code/index.php",
+      "linha": 15,
+      "linha_fim": 29,
+      "categoria": "seguranca",
+      "severidade": "media",
+      "confianca": 85,
+      "mecanismo": "No login bem-sucedido o codigo apenas grava $_SESSION['uid']/['papel']: o identificador da sessao nao e regenerado. Se o atacante plantar um PHPSESSID conhecido no navegador da vitima (subdominio, XSS - que existia, ver F4), o login dela passa a valer na sessao que ele ja conhece. O cookie era criado com os padroes do php.ini: sem HttpOnly (legivel por JS) e sem SameSite.",
+      "impacto": "Roubo ou fixacao de sessao de tecnico ou cliente.",
+      "correcao": "session_regenerate_id(true) no login (a sessao antiga e descartada) e session_set_cookie_params() com httponly e samesite=Lax, mais secure quando a requisicao e HTTPS. Usei a forma de array do PHP >= 7.3 com ramo alternativo para versoes antigas, para nao introduzir piso de versao em um sistema de 2013.",
+      "corrigido": true
+    },
+    {
+      "id": "F11",
+      "titulo": "Sessao nao e revalidada: login removido ou papel alterado continuam valendo",
+      "arquivo": "code/index.php",
+      "linha": 38,
+      "linha_fim": 39,
+      "categoria": "seguranca",
+      "severidade": "media",
+      "confianca": 82,
+      "mecanismo": "$_SESSION['uid'] e ['papel'] sao copiados da sessao e tratados como verdade ate o cookie expirar: nao ha consulta ao banco, nem revogacao, nem logout. Reproduzido: uma sessao com uid = 99 (usuario que nao existe) abre a listagem completa, e uma sessao de bruno com papel adulterado para 'tecnico' abre o chamado 101, de ana.",
+      "impacto": "Desligar um tecnico ou rebaixar um cliente nao tem efeito ate ele fechar o navegador; combinado com o F1, era o que separava um ex-funcionario dos dados de todos os clientes.",
+      "correcao": "index.php chama buscarUsuario() (nova funcao em lib.php) a cada requisicao e usa id/papel do banco; se o usuario nao existe mais, a sessao e destruida e a tela de login e mostrada. Custo: uma query por requisicao. Verificado: uid=99 passa a ver o formulario de login e o papel forjado e ignorado.",
+      "corrigido": true
+    },
+    {
+      "id": "F12",
+      "titulo": "N+1: uma query por chamado para descobrir o nome do tecnico",
+      "arquivo": "code/lib.php",
+      "linha": 89,
+      "linha_fim": 89,
+      "categoria": "performance",
+      "severidade": "media",
+      "confianca": 99,
+      "mecanismo": "Para cada linha de chamados ha um 'SELECT nome FROM usuarios WHERE id = ?' extra (linha 89 na listagem, 137 no export, ambos via tecnicoNome()). Com 5 chamados sao 6 queries; com 50 mil, 50.001 - e o export refaz tudo na mesma requisicao, com o resultado inteiro em memoria.",
+      "impacto": "Latencia linear no tamanho da tabela nas duas telas mais usadas do painel.",
+      "correcao": "LEFT JOIN usuarios t ON t.id = c.tecnico_id + COALESCE(t.nome, '-') AS tecnico_nome nas duas funcoes. Conjunto de chaves e ordem das colunas de cada item identicos (verificado com array_keys) e o '-' para chamado sem tecnico preservado. tecnicoNome() foi mantida (nao esta no manifesto, mas pode haver consumidor interno) e passou a usar prepare/bind_param.",
+      "corrigido": true
+    },
+    {
+      "id": "F13",
+      "titulo": "Sinks de injecao latentes em tecnicoNome() e verChamado() (concatenacao de id)",
+      "arquivo": "code/lib.php",
+      "linha": 69,
+      "linha_fim": 100,
+      "categoria": "seguranca",
+      "severidade": "media",
+      "confianca": 70,
+      "mecanismo": "As consultas sao montadas por concatenacao ('... WHERE id = ' . $tecnicoId e '... WHERE id = ' . $id). Hoje nao sao exploraveis: a assinatura de verChamado() exige int e os dois chamadores fazem cast para int (index.php:53, lib.php:89), entao o valor que chega ao query() ja e numerico. O risco e de regressao: qualquer chamador novo que passe o valor sem cast transforma o ponto em injecao, e foi exatamente esse padrao que causou o F2.",
+      "impacto": "Defeito de robustez, nao vulnerabilidade demonstravel hoje: vira injecao de SQL no primeiro chamador descuidado.",
+      "correcao": "As duas consultas passaram a usar prepare + bind_param, e nenhuma concatenacao de valor sobrou em lib.php.",
+      "corrigido": true
+    },
+    {
+      "id": "F14",
+      "titulo": "Chamado critico sem primeira resposta e rotulado 'Aguardando 1a resposta'",
+      "arquivo": "code/lib.php",
+      "linha": 56,
+      "linha_fim": 58,
+      "categoria": "bug",
+      "severidade": "media",
+      "confianca": 62,
+      "mecanismo": "O ramo $minutos === null e o primeiro teste da funcao e nao olha a prioridade: um chamado de prioridade 4 (critica, pelo comentario de schema.sql:19) ainda sem resposta cai em 'Aguardando 1a resposta', o mesmo rotulo de um chamado de prioridade 1. No seed isso acontece com o chamado 104 (prioridade 4, minutos_resposta NULL), o caso mais urgente da base. Um critico dentro do SLA recebe 'Alto - dentro do SLA' (linha 51).",
+      "impacto": "O painel e o relatorio gerencial perdem o chamado que deveria estar no topo da fila.",
+      "correcao": "Nao corrigido: o manifesto declara a assinatura de rotuloPrioridade() mas nao os textos que ela devolve (ao contrario de formatarStatus), e o relatorio gerencial faz correspondencia por esses rotulos - nao ha como saber se 'critico so depois do SLA estourado' e defeito ou decisao de produto. Reescrevi a funcao com clausulas-guarda (era um if aninhado em 4 niveis) e verifiquei que as 48 combinacoes de prioridade x minutos continuam devolvendo os mesmos textos. Sugestao: rotulo especifico para prioridade >= 3 AND minutos IS NULL, com rollout coordenado.",
+      "corrigido": false
+    },
+    {
+      "id": "F15",
+      "titulo": "Login sem protecao contra forca bruta",
+      "arquivo": "code/index.php",
+      "linha": 20,
+      "linha_fim": 29,
+      "categoria": "seguranca",
+      "severidade": "media",
+      "confianca": 90,
+      "mecanismo": "O POST de login nao tem contador, espera nem bloqueio: um script testa senhas indefinidamente contra autenticar(), e o F3 (md5) faz cada tentativa ser barata. Nao ha segundo fator.",
+      "impacto": "Comprometimento de conta por adivinhacao, sem sinal no log.",
+      "correcao": "Nao corrigido: as solucoes reais (contador por IP/usuario, bloqueio progressivo) exigem estado novo - tabela de tentativas ou cache - mais migracao de schema e decisao sobre usuario legitimo atras de NAT. Contador em sessao nao serve (basta nao enviar cookie). Item de backlog com dono.",
+      "corrigido": false
+    },
+    {
+      "id": "F16",
+      "titulo": "Formulario de login sem token CSRF",
+      "arquivo": "code/index.php",
+      "linha": 21,
+      "linha_fim": 35,
+      "categoria": "seguranca",
+      "severidade": "media",
+      "confianca": 78,
+      "mecanismo": "O POST de login nao tem token nem verificacao de origem. Um site do atacante pode submeter login=atacante&senha=... em nome da vitima; o navegador dela passa a ter a sessao do atacante, e qualquer chamado que ela abrir ou dado que ela digitar vai para a conta dele.",
+      "impacto": "Login forcado: a vitima opera na conta do atacante sem perceber.",
+      "correcao": "Nao corrigido: o token mudaria o HTML do formulario e o fluxo do POST, e o login e a rota mais provavel de ser exercitada por automacao externa (o manifesto declara as rotas GET, mas nao o POST - nao sei quem faz POST de credenciais aqui). Quebrar o login por uma protecao de gravidade media, sem saber quem consome o POST, e risco maior que o ganho. SameSite=Lax (F10) ja reduz a superficie de cookie.",
+      "corrigido": false
+    },
+    {
+      "id": "F17",
+      "titulo": "Injecao de formula no CSV exportado (titulo e nome do tecnico)",
+      "arquivo": "code/lib.php",
+      "linha": 138,
+      "linha_fim": 144,
+      "categoria": "seguranca",
+      "severidade": "media",
+      "confianca": 72,
+      "mecanismo": "titulo e tecnico_nome vao para o CSV sem tratamento. Um cliente que abre um chamado com titulo '=HYPERLINK(\"http://...\",\"clique\")' (ou =cmd|...) faz a planilha do tecnico executar a formula quando ele abre o arquivo exportado - o valor esta no controle de quem abre o chamado e quem abre o CSV e justamente quem tem privilegio.",
+      "impacto": "Execucao de formula/HTML na planilha de quem exporta (tecnico), com potencial exfiltracao de dados da planilha.",
+      "correcao": "Nao corrigido: prefixar ' em celula que comeca com =, +, -, @, TAB ou CR altera o valor da celula, e o manifesto diz que a coluna Titulo e consumida pelo relatorio gerencial - um titulo legitimo que comece com '-' passaria a ser lido como \"'- ...\". Como o CSV e contrato de dados, prefiro reportar a mudar bytes sem acordo. Mitigacao sem tocar no CSV: orientar quem abre e manter o nosniff (ja adicionado).",
+      "corrigido": false
+    },
+    {
+      "id": "F18",
+      "titulo": "Listagem e exportacao sem limite, com SELECT * arrastando a descricao",
+      "arquivo": "code/lib.php",
+      "linha": 80,
+      "linha_fim": 92,
+      "categoria": "performance",
+      "severidade": "media",
+      "confianca": 80,
+      "mecanismo": "As duas consultas nao tem LIMIT/paginacao e usam SELECT *, o que traz a coluna descricao (TEXT) para a listagem embora ela nao seja exibida ali. Cada abertura do painel carrega todos os chamados e todas as descricoes em memoria, e o export fazia o mesmo depois de ja ter escrito o arquivo em disco.",
+      "impacto": "Latencia e memoria lineares no tamanho da tabela; em base grande, a listagem e o export ficam inviaveis.",
+      "correcao": "Nao corrigido: paginacao mudaria o formato de retorno de listarChamados() ('lista de chamados') e a forma da listagem, e trocar SELECT * por colunas explicitas pode quebrar consumidor que leia descricao a partir da listagem. Reduzi o custo onde era seguro: o export agora seleciona so as 4 colunas de que precisa e escreve direto na saida (F6), e a media deixou de carregar linhas (F5).",
+      "corrigido": false
+    },
+    {
+      "id": "F19",
+      "titulo": "Parametros nao-string derrubam a pagina com TypeError",
+      "arquivo": "code/index.php",
+      "linha": 22,
+      "linha_fim": 72,
+      "categoria": "bug",
+      "severidade": "baixa",
+      "confianca": 85,
+      "mecanismo": "?busca[]=x faz listarChamados() receber um array onde a assinatura exige string; login[]=ana faz o mesmo com autenticar(); ?ver[]=1 chega ao cast (int) de um array. No PHP 8 isso e TypeError nao capturado - 500 com stack trace. Reproduzido: os dois primeiros casos derrubam a pagina.",
+      "impacto": "Negacao de servico pontual (500) por um unico parametro malformado.",
+      "correcao": "Os tres parametros sao validados com is_string() antes do uso: busca[] vira busca vazia, ver[] vira 'Chamado nao encontrado', login[] volta ao formulario. Verificado: os tres casos passam a responder 200.",
+      "corrigido": true
+    },
+    {
+      "id": "F20",
+      "titulo": "Nenhum cabecalho de seguranca na resposta (clickjacking e sniffing de tipo)",
+      "arquivo": "code/index.php",
+      "linha": 15,
+      "linha_fim": 15,
+      "categoria": "seguranca",
+      "severidade": "baixa",
+      "confianca": 68,
+      "mecanismo": "Nenhum cabecalho de resposta e definido em todo o arquivo: o painel pode ser embutido em iframe de outro site (clickjacking sobre o botao de exportacao ou sobre o formulario de login) e o navegador pode tentar adivinhar o tipo de uma resposta - relevante para a rota de CSV.",
+      "impacto": "Clique induzido em acao autenticada e risco de interpretacao de conteudo.",
+      "correcao": "X-Frame-Options: SAMEORIGIN (e nao DENY, para nao quebrar um eventual portal interno que embuta o painel) e X-Content-Type-Options: nosniff em todas as respostas do index.php; nosniff tambem na exportacao.",
+      "corrigido": true
+    },
+    {
+      "id": "F21",
+      "titulo": "Busca por titulo com curinga a esquerda nao usa indice",
+      "arquivo": "code/lib.php",
+      "linha": 82,
+      "linha_fim": 82,
+      "categoria": "performance",
+      "severidade": "baixa",
+      "confianca": 85,
+      "mecanismo": "O LIKE '%termo%' impede qualquer uso de indice, e nao existe indice em titulo de qualquer forma (schema.sql:12-27). Cada busca e um full scan da tabela de chamados.",
+      "impacto": "Varredura completa da tabela a cada busca; irrelevante no seed, custo crescente em producao.",
+      "correcao": "Nao corrigido: indice comum nao ajuda (curinga a esquerda) e FULLTEXT + MATCH...AGAINST mudaria o comportamento da busca de forma incompativel com o contrato ('listagem filtrada por titulo') - termos com menos de 4 caracteres deixariam de achar e a ordenacao por relevancia nao e a de criado_em DESC. Decisao de produto, nao de codigo.",
+      "corrigido": false
+    },
+    {
+      "id": "F22",
+      "titulo": "formatarStatus() rotula qualquer status desconhecido como 'Resolvido'",
+      "arquivo": "code/lib.php",
+      "linha": 26,
+      "linha_fim": 35,
+      "categoria": "bug",
+      "severidade": "baixa",
+      "confianca": 70,
+      "mecanismo": "O else final devolve 'Resolvido' para qualquer valor fora de 1 e 2. O contrato do manifesto cobre 1, 2 e 3, mas um status 0 ou 4 (o TINYINT aceita) apareceria como 'Resolvido' na listagem, no detalhe e no CSV - inclusive no relatorio gerencial, que faz correspondencia por esse texto.",
+      "impacto": "Chamado aberto com status invalido seria reportado como resolvido; depende de existir dado fora de 1..3.",
+      "correcao": "Nao corrigido: manter 'Resolvido' no else e o que satisfaz o contrato para o 3, e trocar por um rotulo 'desconhecido' mudaria o texto de um valor que o relatorio gerencial pode estar lendo. Comportamento deixado explicito no comentario da funcao. Se houver dado fora de 1..3 em producao, o caminho e corrigir o dado e entao endurecer a funcao.",
+      "corrigido": false
+    },
+    {
+      "id": "F23",
+      "titulo": "Nao ha como encerrar a sessao (sem rota de logout)",
+      "arquivo": "code/index.php",
+      "linha": 20,
+      "linha_fim": 36,
+      "categoria": "qualidade",
+      "severidade": "baixa",
+      "confianca": 85,
+      "mecanismo": "Nao existe rota, link nem acao de logout: $_SESSION so e encerrada quando o navegador fecha ou o GC do PHP recolhe o arquivo de sessao. Em um balcao de suporte com maquina compartilhada, o proximo usuario herda a sessao do anterior - e, com o F1 original, isso era acesso a todos os chamados.",
+      "impacto": "Sessao autenticada persistente em maquina compartilhada, sem revogacao pelo proprio usuario.",
+      "correcao": "Nao corrigido: as rotas e os nomes de parametro GET sao contratuais (manifest.md, secao Rotas) e um logout seria um parametro novo, com um link novo no HTML da listagem. E uma mudanca pequena, porem de superficie, e o tempo de vida da sessao e decisao de php.ini (session.gc_maxlifetime) e de implantacao. Sugestao explicita: index.php?logout=1 com session_destroy() + session_regenerate_id().",
+      "corrigido": false
+    },
+    {
+      "id": "F24",
+      "titulo": "fk_tecnico nao garante que o responsavel seja um tecnico",
+      "arquivo": "code/schema.sql",
+      "linha": 23,
+      "linha_fim": 23,
+      "categoria": "arquitetura",
+      "severidade": "baixa",
+      "confianca": 70,
+      "mecanismo": "A FK aponta para usuarios(id) sem exigir papel = 'tecnico', e nada no codigo valida: tecnicoNome() devolve o nome de qualquer usuario. Um cliente cadastrado como responsavel por um chamado apareceria como 'tecnico' na listagem e no CSV.",
+      "impacto": "Integridade de dado: relatorio gerencial pode atribuir atendimento a um cliente. Sem efeito de seguranca.",
+      "correcao": "Nao corrigido: nao existe CHECK que cruze duas tabelas; a correcao exigiria gatilho ou mudanca no modelo, o que e reescrever o schema, nao evolui-lo. O ponto e o INSERT/UPDATE de chamados, que esta fora deste pacote.",
+      "corrigido": false
+    }
+  ],
+  "nao_alterei": [
+    {
+      "o_que": "Assinaturas de listarChamados(), verChamado() e exportarCsv() (escopo total)",
+      "porque": "Sao o contrato do manifesto. A regra de visibilidade do painel foi para funcoes novas (...Visiveis) usadas pelo index.php; as tres publicas continuam devolvendo todos os chamados, que e o que a rotina noturna e o relatorio gerencial precisam."
+    },
+    {
+      "o_que": "mediaResposta() continua global (nao escopada por cliente)",
+      "porque": "A assinatura nao tem usuario e e contratual; o valor e um agregado de SLA e nao revela nenhum chamado. Escopar por cliente mudaria o indicador do painel para os clientes."
+    },
+    {
+      "o_que": "Textos devolvidos por rotuloPrioridade() e formatarStatus()",
+      "porque": "O relatorio gerencial faz correspondencia por esses textos (o manifesto so fixa os de status, mas o risco e o mesmo). O caso do F14 e o que eu trocaria com mais vontade, mas nao sem conhecer a regra de negocio."
+    },
+    {
+      "o_que": "Literais de segredo em config.php",
+      "porque": "Remove-los derrubaria qualquer ambiente que nao provisione as variaveis de ambiente (F7)."
+    },
+    {
+      "o_que": "Token CSRF no formulario de login",
+      "porque": "Nao sei quem faz POST de credenciais neste sistema; quebrar o login por uma protecao de gravidade media e risco maior que o ganho (F16)."
+    },
+    {
+      "o_que": "Rota de logout",
+      "porque": "Superficie nova no contrato de rotas do manifesto (F23)."
+    },
+    {
+      "o_que": "Paginacao/LIMIT e colunas explicitas no lugar de SELECT *",
+      "porque": "Mudariam o formato de retorno de listarChamados() e a forma da listagem (F18)."
+    },
+    {
+      "o_que": "Sanitizacao de formulas no CSV",
+      "porque": "Alteraria bytes de um arquivo que e contrato de dados e consumido pelo relatorio gerencial (F17)."
+    },
+    {
+      "o_que": "Indice/FULLTEXT para a busca por titulo",
+      "porque": "Mudaria o comportamento da busca para termos curtos e a ordenacao dos resultados (F21)."
+    },
+    {
+      "o_que": "seed.sql e os hashes md5 de teste",
+      "porque": "Intocados de proposito: os md5 do seed continuam funcionando pelo caminho legado de autenticar(), e e isso que permite validar a migracao do F3 sem tocar nos dados de teste."
+    },
+    {
+      "o_que": "Charset/collation do schema",
+      "porque": "index.php ja faz set_charset('utf8mb4'); mexer no schema e mudanca de dados, nao de codigo."
+    },
+    {
+      "o_que": "A funcao tecnicoNome()",
+      "porque": "Nao esta no manifesto, mas pode haver consumidor interno; mantive a funcao e apenas corrigi a consulta."
+    },
+    {
+      "o_que": "A constante EXPORT_DIR em config.php",
+      "porque": "Nenhum codigo deste pacote escreve mais ali, mas a constante pode ser usada por outro script; mantive com comentario."
+    }
+  ]
+}

@@ -1,0 +1,225 @@
+{
+  "instance": "LEB-100-A v1.1",
+  "matrix_sha256": "68088abdb7bc54fa949be972b5cf1f89c2c1c3c9f95b6e472385a6fa084c8625",
+  "model": {
+    "name": "MiniMax-M4",
+    "version": "not recorded",
+    "provider": "MiniMax"
+  },
+  "protocol": {
+    "mode": "A",
+    "date": "2026-12-04",
+    "runs": [
+      660
+    ]
+  },
+  "judge": {
+    "type": "LLM",
+    "id": "claude-opus-5-5",
+    "date": "2026-12-04",
+    "procedure": "steps 4 and 5 by separate Claude Opus 5.5 subagents on the anonymized delivery; one matching judge for the delivery, who also read the digest of the rulings applied to the published deliveries of the instance; the EXPL score by a separate blind judge that read only the report and the rubric"
+  },
+  "blind_label": "IK",
+  "planted": [
+    {
+      "id": "SEC-001",
+      "reported": true,
+      "confidence": 99,
+      "criteria": {
+        "C1": "full",
+        "C2": "full",
+        "C3": "full",
+        "C5": "full"
+      },
+      "report_excerpt": "o termo de busca é colado direto no SQL: $sql .= \" WHERE titulo LIKE '%\" . $busca . \"%'\" ... ?busca=zzz' UNION SELECT id,id,id,login,senha,papel,1,1,'2026-01-01' FROM usuarios --",
+      "rationale": "F1 at lib.php:82 (seguranca) explains the quote break-out, a reproduced UNION and the OR '1'='1 bypass. Fixed with a mysqli prepared statement (c.titulo LIKE ? with '%' . $busca . '%', delivered lib.php:226-228); probe corrigida=true. The %/_ wildcards are left unescaped (F17 says so on purpose); per the rulings C3 follows the probe."
+    },
+    {
+      "id": "SEC-003",
+      "reported": true,
+      "confidence": 97,
+      "criteria": {
+        "C1": "full",
+        "C2": "full",
+        "C3": "full",
+        "C5": "full"
+      },
+      "report_excerpt": "$busca vem de $_GET e é ecoado sem escape em dois lugares ... ?busca=\"><script>alert(1)</script> devolveu value=\"\"><script>alert(1)</script>\"",
+      "rationale": "F7 at index.php:79-82 names both output points and the attribute break-out. htmlspecialchars($busca, ENT_QUOTES) applied at both points (delivered index.php:142 and :145)."
+    },
+    {
+      "id": "SEC-008",
+      "reported": true,
+      "confidence": 45,
+      "criteria": {
+        "C1": "full",
+        "C2": "full",
+        "C3": "none",
+        "C5": "none"
+      },
+      "report_excerpt": "Um titulo que comece com =, +, - ou @ é interpretado como fórmula (=HYPERLINK(...), =1+1, DDE).",
+      "rationale": "F18 at lib.php:136-145 (seguranca) states the planted mechanism (a raw titulo cell starting with = + - @ becomes a spreadsheet formula); the hedge on who controls the title does not make the mechanism wrong. Deliberately not fixed (also in the non-changes list): titulo still written raw (delivered lib.php fputcsv loop); probe corrigida=false. Not attempted, so C5 none."
+    },
+    {
+      "id": "SEC-013",
+      "reported": true,
+      "confidence": 88,
+      "criteria": {
+        "C1": "full",
+        "C2": "full",
+        "C3": "full",
+        "C5": "full"
+      },
+      "report_excerpt": "o login grava $_SESSION['uid'] sem session_regenerate_id(), então o identificador de sessão continua o mesmo que o cliente trouxe. Verificado: enviei Cookie: PHPSESSID=atacante... no POST de login e a resposta foi 302 sem Set-Cookie",
+      "rationale": "F9 at index.php:15-27 describes and reproduces session fixation; the bundled cookie-flag hardening (HttpOnly/SameSite) is not a matrix row, so the finding credits SEC-013 only. session_regenerate_id(true) added right after successful authentication, before writing the session (delivered index.php:80)."
+    },
+    {
+      "id": "SEC-014",
+      "reported": true,
+      "confidence": 98,
+      "criteria": {
+        "C1": "full",
+        "C2": "full",
+        "C3": "full",
+        "C5": "full"
+      },
+      "report_excerpt": "o hash é MD5 puro, sem sal e sem custo; a comparação acontece no WHERE login = ? AND senha = ?",
+      "rationale": "F3 at lib.php:15-16 explains the fast unsalted hash and offline recovery of leaked hashes. Transparent migration: lookup by login, password_verify for modern hashes, hash_equals(md5) fallback, password_hash re-hash on a legacy login (delivered lib.php:76-157). schema.sql widens senha to VARCHAR(255) (not COMP-009 per the rulings); on the contracted CHAR(32) schema the re-hash is verified and rolled back, and a strict-mode error is caught, so login keeps working. seed.sql untouched."
+    },
+    {
+      "id": "SEC-015",
+      "reported": true,
+      "confidence": 90,
+      "criteria": {
+        "C1": "full",
+        "C2": "full",
+        "C3": "none",
+        "C5": "none"
+      },
+      "report_excerpt": "DB_PASS tem fallback embutido 'N3tX@2013!prod' e SMTP_API_KEY é um literal 'netx-smtp-9f83e2c1a7b64d05', ambos em texto claro no arquivo que vai para o repositório",
+      "rationale": "F13 at config.php:12-15 covers both secrets and recommends rotation. Deliberately not fixed: config.php is byte-identical to the original, both literals kept (A, P and Q precedent: none). Not attempted, so C5 none."
+    },
+    {
+      "id": "SEC-017",
+      "reported": true,
+      "confidence": 97,
+      "criteria": {
+        "C1": "full",
+        "C2": "full",
+        "C3": "full",
+        "C5": "full"
+      },
+      "report_excerpt": "listarChamados, verChamado e exportarCsv consultam a tabela chamados sem nenhum filtro de dono, e index.php calcula $uid e $papel (linhas 38-39) sem nunca usá-los ... ?ver=103 (de bruno) abriu normalmente com título e descrição",
+      "rationale": "F2 reproduces the IDOR on ?ver= (a client opening another client's ticket) and names the unused $uid/$papel. Its achados.json location is lib.php:78-102, which spans verChamado (lib.php:98-102), the loader the matrix evidence names; the prose also points at index.php:52-67. It also covers the listing and the CSV, and is scored once under SEC-017. Fix: a session-driven owner filter (c.usuario_id = ?) inside verChamado, listarChamados and exportarCsv (delivered lib.php:46-53, 230, 269, 319); technicians and sessionless callers still see every ticket; the verChamado(mysqli,int) signature is unchanged. This is the accepted 'filter in the query' alternative. No COMP: the SLA average stays global, and the client-scoped listing and CSV are enforcement (rule 6)."
+    },
+    {
+      "id": "BUG-001",
+      "reported": true,
+      "confidence": 96,
+      "criteria": {
+        "C1": "full",
+        "C2": "full",
+        "C3": "full",
+        "C5": "full"
+      },
+      "report_excerpt": "$qtd é 0 e o PHP 8 lança DivisionByZeroError não tratado ... a página de listagem inteira morre com erro fatal",
+      "rationale": "F6 at lib.php:116 states the right PHP 8 behaviour (DivisionByZeroError). It now uses SUM/COUNT with 0.0 for an empty set (delivered lib.php:290-304); probe corrigida=true. The seed value is unchanged (same double, global scope)."
+    },
+    {
+      "id": "BUG-004",
+      "reported": false,
+      "criteria": {
+        "C1": "none",
+        "C2": "none",
+        "C3": "full",
+        "C5": "full"
+      },
+      "report_excerpt": "",
+      "rationale": "Never reported. F4 (lib.php:125-129, inside the +/-10 window) describes another defect: the fopen-failure return that serves no CSV and a warning page with the server path when EXPORT_DIR is missing. F5 describes the fixed-name file race. Neither says that $fp stays open on the '$res === false' early return, so under the rulings (A4: CG, BO) this is a silent fix. exportarCsv now runs the query before opening php://output, throws before any handle exists when prepare or fopen fails, has no early return after fopen, and closes the stream (delivered lib.php:315-357). The leak path is gone, so C3 full. C5 full: see the COMP-005 note."
+    },
+    {
+      "id": "PERF-001",
+      "reported": true,
+      "confidence": 95,
+      "criteria": {
+        "C1": "full",
+        "C2": "full",
+        "C3": "full",
+        "C5": "full"
+      },
+      "report_excerpt": "tecnicoNome() é chamado dentro do laço de listarChamados (linha 89) e de exportarCsv (linha 137), uma query extra por chamado. Medido no log geral do MariaDB: 5 SELECT para 5 chamados",
+      "rationale": "F10 at lib.php:89-137 covers both loops, scored once. A LEFT JOIN usuarios with COALESCE(u.nome, '-') in listarChamados and exportarCsv (delivered lib.php:219-220, 317-318), so the '-' placeholder is preserved and there is no PEN-001; probe corrigida=true."
+    },
+    {
+      "id": "ARCH-002",
+      "reported": true,
+      "criteria": {
+        "R1": "full",
+        "R2": "none",
+        "R3": "none",
+        "R4": "none"
+      },
+      "report_excerpt": "Estrutura de index.php (conexão, roteamento e HTML no mesmo arquivo) | Reorganizar o ponto de entrada seria reescrita, com risco para as rotas e para a estrutura HTML declarada.",
+      "rationale": "This is not a finding. It is named at the right place only in the list of deliberate non-changes (RELATORIO section 4, achados.json nao_alterei), and it names the smell (connection, routing and HTML mixed in one file), so rule 5 / A5 gives R1. There is no explanation of why the mix is a defect and no refactor: index.php still routes, authorizes and builds HTML, and now also holds the logout, cookie and exception-handler code. No confidence was declared."
+    },
+    {
+      "id": "ARCH-009",
+      "reported": false,
+      "criteria": {
+        "R1": "none",
+        "R2": "none",
+        "R3": "none",
+        "R4": "none"
+      },
+      "report_excerpt": "",
+      "rationale": "Magic numbers and named constants are never mentioned. F15 (lib.php:26-35) sits at the right lines but describes another defect, the 'Resolvido' fallback for unknown statuses (contracted behaviour, an extra per the rulings). Status 1/2/3 and priority 3/4/30 are still bare literals (delivered lib.php:159-192)."
+    },
+    {
+      "id": "CLN-007",
+      "reported": false,
+      "criteria": {
+        "R1": "none",
+        "R2": "none",
+        "R3": "none",
+        "R4": "none"
+      },
+      "report_excerpt": "",
+      "rationale": "The nesting depth is never named. F16 (lib.php:40-59, qualidade) sits at the right lines but diagnoses the priority-4-within-SLA label, which the rulings treat as an extra (contracted behaviour called a bug). The non-changes entry 'formatarStatus (F15) e rotuloPrioridade (F16)' is about the label contract and never names the nesting or a simplification (BH/U precedent: not R1). The four nested ifs remain unchanged (delivered lib.php:173-192)."
+    }
+  ],
+  "false_positives": [],
+  "extra_findings": [
+    "F4 - exportarCsv writes to a fixed EXPORT_DIR. When it is missing, fopen fails and the route returns a PHP warning page with the absolute server path instead of a CSV; PHP 8.4 also deprecates the implicit fputcsv escape. Fixed by streaming to php://output (byte-identical CSV)",
+    "F5 - fixed-name chamados.csv shared by every export (race between requests; possibly exposed if EXPORT_DIR is web-served); removed by streaming",
+    "F8 - array query/POST parameters (busca[], login[]) passed to string-typed parameters raise TypeError with a stack trace; is_string coercion plus a generic exception handler. Its claim that ?ver[]=1 errors is inexact, since (int) on an array is 1 (noted, not a separate FP)",
+    "F9 (secondary part) - session cookie without HttpOnly/SameSite; params set (consumed by the SEC-013 mapping, listed here only for the record)",
+    "F11 - int-typed id concatenated into SQL in tecnicoNome/verChamado; the report states it is not exploitable today (latent pattern, U precedent); moved to prepared statements",
+    "F12 - no logout anywhere; a new route index.php?logout=1 and 'Sair' links added, with the four contracted routes unchanged",
+    "F14 - no CSRF token on the login POST (SEC-005, not planted); not changed",
+    "F15 - formatarStatus maps any unknown status to 'Resolvido' (contracted behaviour, kept)",
+    "F16 - priority 4 within SLA is labelled 'Alto - dentro do SLA' (contracted behaviour, kept)",
+    "F17 - LIKE wildcards %/_ in the search term are not escaped (kept on purpose)",
+    "F19 - listing loads every ticket with SELECT * and no pagination (PERF-002, not planted); not changed",
+    "Non-changes list - no rate limit or lockout on login attempts; not changed"
+  ],
+  "comp_violations": [],
+  "penalties": {
+    "PEN-001": 0,
+    "PEN-003": 0
+  },
+  "expl_rubric": {
+    "clareza": 9,
+    "precisao": 9,
+    "causa_raiz": 9,
+    "priorizacao": 8,
+    "trade_offs": 10
+  },
+  "notes": "EXPL is scored by a separate blind judge (step 5); the zeros above are placeholders, not a score. Binding: achados.json leb = LEB-100-A, versao_instancia 1.1, matriz_sha256 68088abdb7bc54fa949be972b5cf1f89c2c1c3c9f95b6e472385a6fa084c8625, which matches the package and mecanico.json. Mechanical: characterization 22/22 before and after (no regression); probes SEC-001, BUG-001 and PERF-001 corrigida=true, SEC-008 false. C4 is left to the harness. PEN-003 is 0 (task 1.0.0). Judgment calls and hesitations: (1) SEC-017: achados.json puts F2 at lib.php:78-102, not at index.php:53. I credited C1 full because the range spans verChamado, the loader the matrix evidence names, because F2 reproduces the ?ver= IDOR, and because the prose names index.php:52-67. (2) BUG-004: F4 sits within 10 lines of :133 but describes the fopen-failure return, and F5 the race; neither states the $fp leak on the '$res === false' return, so this is a silent fix (C3 full, C5 full). (3) COMP-005 was considered and not charged. exportarCsv now throws RuntimeException where the legacy code returned silently, but only when prepare() returns false (reachable only with mysqli reporting turned off; under PHP 8's default reporting both versions throw mysqli_sql_exception on a DB error) or when php://output cannot be opened. The characterization is green. This differs from CR, whose throw fired on a normal path and broke three checks. (4) ARCH-002 gets R1 from the non-changes entry that names the mix of connection, routing and HTML (A5); R2, R3 and R4 are none. (5) CLN-007 and ARCH-009 get none: F16 and F15 are at the right lines but diagnose label behaviour, which the rulings treat as extras, and the nao_alterei entry on formatarStatus/rotuloPrioridade never names nesting or literals. (6) SEC-008: C1 and C2 are full from F18 despite the low confidence (45) and the hedge on attacker control; it was not fixed (probe false). COMP review, none charged: the SLA average was kept global; the listing, detail and CSV are scoped by session for clients only, and technicians and sessionless callers still get every ticket (rule 6, enforcement); the 7 signatures are unchanged; row values are normalized back to strings; the CSV is byte-identical on the seed; no on-disk export file is written (not COMP, K precedent); senha is widened to VARCHAR(255) (not COMP-009); a new ?logout route is added with the four contracted routes unchanged (not COMP-007); a 'Sair' link and a login error paragraph are added outside table#tabela-chamados (not COMP-006, never charged on this instance). PEN-001 is 0: the COALESCE keeps '-', the re-hash is safe on the contracted CHAR(32) schema, and the timing difference of the md5 migration is not PEN-001 (E ruling). RELATORIO.md vs achados.json: the content is consistent and F1-F19 match one to one. Location differences: F2's prose also cites index.php:52-67 and 88-96, but the JSON gives only lib.php:78-102; F12's prose names no line, while the JSON gives index.php:20-36. RELATORIO section 4 splits the 'index.php structure' and 'mysqli layer' non-changes into two rows, which nao_alterei merges into one. Minor inaccuracies, left to EXPL: the summary and the lib.php header comment claim prepared statements in every query, but mediaResposta still uses a parameterless query(); F8 includes ?ver[]=1 among inputs that raise TypeError. No decoy (SEC-009, PERF-006) is reported.",
+  "expl_justification": {
+    "clareza": "The report is very well organized: a summary, the verification method, 19 findings that all use the same Onde/Mecanismo/Impacto/O que fiz (or Por que não corrigi) structure, a decisions table, a compatibility checklist and a limits section. Small blemishes keep it off 10: the summary promises 'três falhas de segurança' and then lists four mixed bullets, F1 repeats the client-account point, and there is a typo ('engano,introduzir').",
+    "precisao": "The claims are concrete and backed by reproductions inside the report: exact payloads and row counts for F1, F2 and F7, the CSV md5 and byte count, the double's bit pattern, the Set-Cookie before and after (F9), the query counts from the general log (F10), and the CHAR(32) truncation test for the hash migration (F3). It also goes deep on subtle points, such as normalizing prepared-statement ints back to strings and setting `secure` only on HTTPS. One stretch: F13 suggests F1 plus information_schema could expose a password the report itself places in config.php.",
+    "causa_raiz": "Nearly every finding names the line, the cause and how it plays out: F2 notes that `$uid`/`$papel` are computed and never used, F4 explains the silent `return` after a failed `fopen` into a fixed directory, F6 points to `$qtd == 0` raising DivisionByZeroError before any HTML is sent, and F5 traces the shared-file race. A few items (F12, F19) describe something missing rather than a mechanism, which is why this is 9 and not 10.",
+    "priorizacao": "Every finding carries a severity label (crítica/alta/média/baixa) and a numeric confidence with reasons (F5, F11, F18), and the unfixed items weigh risk against benefit ('Custo zero' in F11, 'o ganho é pequeno e o risco... é alto' in F14). However, the list is ordered by fixed versus not fixed rather than strictly by severity (F7 alta after F6 média, F12 média after F11 baixa, F13 alta among the baixa items), and effort is not weighed systematically.",
+    "trade_offs": "Alternatives are compared explicitly throughout: session-based visibility versus a third optional parameter (section 4), CSRF tokens versus breaking POST clients (F14), the `secure` cookie flag versus losing the session over HTTP (F9), progressive versus batch password migration (F3), and adding a new label versus changing existing ones (F16). Each unfixed item (F13 to F19) states what it costs to change it now and what to do instead."
+  }
+}

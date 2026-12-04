@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.382`
+**Versão atual:** `0.2.383`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,17 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.383` — 2026-12-04 — LEB-100-A adds MiniMax-M4 at max: three runs, 728, 719 and 660, median 719, Silver, 10th of 65
+
+- `results/2026/LEB-100-A/minimax-m4-max/run-1..3/` (delivery, run record, mechanical report, verdict, scorecard), copied by the lab's `publicar-100.py`; `tools/export-results.py` rewrote
+  `results/results.json`, `results/README.md`, `results/flaws.csv`, `results/runs.csv` and the runs' `scorecard.md`.
+- On the owner's word of 2026-12-04. A new agent: MiniMax-M4 (released 2026-12-03) at the client's `max` variant, through OpenCode 1.18.33 on MiniMax's own API with the auto-approval flag, labels XW, EK and IK.
+  The client defines low, medium, high, xhigh and max for it; MiniMax-M3's `thinking` is not a variant of M4 (a first attempt at it was stopped at the smoke). MiniMax publishes no training cutoff for M4: the
+  run records say so and take the release date as the bound.
+- With three runs the figure is the median, 719, official, 10th of 65. A section in `results/2026/LEB-100-A/README.md` and the agent's comment describe the runs.
+- `tests/test_saturacao.py` follows the data: agents 64 -> 65 and runs 146 -> 149, categories at their maximum PERF 46 -> 47 and COMP 37 -> 38, mean of the representative runs 561 -> 564, BUG-001
+  found/fixed 0.9219/0.9688 -> 0.9231/0.9692, ARCH-002 fixed 0.0156 -> 0.0154, SEC-014 fixed 41% -> 42%.
 
 ### `0.2.382` — 2026-12-04 — LEB-S-300-A's aggregate completes DeepSeek V4 Pro at max: five runs, mean 858, Gold, 31st of 41
 
