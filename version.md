@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.377`
+**Versão atual:** `0.2.378`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,17 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.378` — 2026-12-04 — LEB-D-300-A's aggregate completes DeepSeek V4 Flash 0731 at high: five runs, mean 318, Reprovada, 53rd of 62
+
+- `results/2026/LEB-D-300-A/aggregate.json`, `results/results.json` and `results/README.md`, written by `tools/export-results.py --publish-aggregate LEB-D-300-A` from the lab's private archive. Only
+  the `deepseek-v4-flash-0731-high` entry changes (checked by agent against HEAD).
+- On the owner's word of 2026-12-04. `deepseek-v4-flash-0731-high` goes from two runs (mean 372) to the five scheduled, all through OpenCode 1.18.33: runs 1 and 2 (357, 387) of 2026-10-17 stay as
+  published, runs 3 to 5 (319, 252, 274) ran on 2026-12-04. Mean 318, 95% interval 274 to 361.
+- Runs 3 to 5 went through OpenRouter pinned to DeepInfra (fp8), fallbacks off: that day Novita AI, the host of runs 1 and 2, returned the model's tool calls as plain text, so a session ended after
+  its first message. The model block's `served_by` names both hosts, and each new run's note says why.
+- Two disagreements went to the owner on 2026-12-04: in run 3, the COMP-003 of the ARCH-004 fix is not charged and its R4 follows (his rulings of 2026-10-21 and 2026-10-27 for the same class);
+  in run 4, PERF-012 is not reported (the finding describes another defect; zero points either way). The judges agreed on everything in run 5.
 
 ### `0.2.377` — 2026-12-04 — LEB-D-300-A's aggregate completes MiniMax M2.7 at its default effort: five runs, mean 480, Bronze, 36th of 62
 
