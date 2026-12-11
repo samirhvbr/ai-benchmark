@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.392`
+**Versão atual:** `0.2.393`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,17 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.393` — 2026-12-11 — LEB-100-A completes GPT-5.3-Codex and GPT-6.1-sol pro at three runs: medians 584 (46th of 69) and 654 (20th)
+
+- `results/2026/LEB-100-A/gpt-5.3-codex-xhigh/run-2..3` and `gpt-6.1-sol-pro-xhigh/run-2..3`, copied by `operador/publicar-100.py` from the lab's private archive; `results/README.md`, `results.json`,
+  `runs.csv` and `flaws.csv` rewritten by `tools/export-results.py`.
+- On the owner's word of 2026-12-11 (complete three runs of the OpenAI agents on LEB-100-A). Both at `xhigh`, through OpenCode 1.18.33 on OpenRouter with the auto-approval flag, made through the
+  unattended lab and judged blind by one matching and one blind EXPL Claude Opus judge each: GPT-5.3-Codex 598 and 584 (run 1, by hand through the Kilo Code gateway, scored 403), GPT-6.1-sol pro 739 and
+  648 (run 1, by hand through OpenRouter, scored 654). Both figures are now official medians of three.
+- `results/2026/LEB-100-A/README.md` (section for the four runs) and `comments.json` (both readings rewritten for three runs, EN/PT digit parity). `tests/test_saturacao.py` follows the data: 165 runs,
+  `at_max` PERF 52, total mean 573.
+- GPT-6.2-astra's and GPT-6.2-sol's third runs wait for the OpenAI credit to renew; GPT-6.2-astra's attempt of today ended on "Quota exceeded" after 9 seconds and was voided.
 
 ### `0.2.392` — 2026-12-11 — LEB-S-300-A adds GPT-6.3-astra at max: five runs, 993, Platinum, 3rd of 43
 

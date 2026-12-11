@@ -1611,6 +1611,31 @@ blind like the others: a label drawn at random among the two-letter ones not use
   performance 150 and clean code 100; architecture 50 (ARCH-002 reported and not refactored; ARCH-009 neither named nor fixed); compatibility 70 (the SLA average) and no penalty. Its report scored 45 of 50, with
   11 extra findings and no false positive.
 
+### GPT-5.3-Codex and GPT-6.1-sol pro, runs 2 and 3 of 2026-12-11
+
+Two agents that had one run each get their second and third, so both reach the three runs that make a figure official: GPT-5.3-Codex and GPT-6.1-sol pro, both at `xhigh`, through OpenCode 1.18.33 on
+OpenRouter (`openai/gpt-5.3-codex`, `openai/gpt-6.1-sol-pro`) with the client's auto-approval flag, made through the unattended lab (`laboratorio-opencode-100.py`): one `opencode run` session each that got the fixed
+first message once and ran to its own end under a 90-minute cap (`operator_replies` 0). Run 1 of each was made by hand, GPT-5.3-Codex's through the Kilo Code gateway and GPT-6.1-sol pro's through OpenRouter.
+Each run was judged blind like the others: a label drawn at random among the two-letter ones not used before, one matching judge and one blind EXPL judge, both Claude Opus subagents. The figures are now the
+medians of three: 584 for GPT-5.3-Codex (Bronze, 46th of 69) and 654 for GPT-6.1-sol pro (Silver, 20th of 69).
+
+| Label | Run | Outcome |
+| --- | --- | --- |
+| **WB** | GPT-5.3-Codex, `xhigh`, run 2 | 598 |
+| **SQ** | GPT-5.3-Codex, `xhigh`, run 3 | 584 |
+| **VQ** | GPT-6.1-sol pro, `xhigh`, run 2 | 739 |
+| **QD** | GPT-6.1-sol pro, `xhigh`, run 3 | 648 |
+
+- **GPT-5.3-Codex at `xhigh` (WB, SQ): 598 and 584, Bronze, runs 2 and 3.** 3.7 and 3.2 minutes, 0.57 and 0.62 million tokens, US$ 0.41 and 0.40 by the client's own estimate. Run 2 reported 8 of the 13 flaws
+  and run 3 reported 7 (SEC-013's session fixation fixed without being reported); in both, SEC-014 and SEC-015 were reported and deliberately left as they were, SEC-008 was neither named nor fixed, BUG-004 was
+  fixed without being reported, and neither architecture nor the label rule was touched (architecture 0, clean code 0). Compatibility 100 and no penalty in both; the reports scored 38 and 37 of 50, with one
+  extra finding each and no false positive. Run 1 scored 403.
+- **GPT-6.1-sol pro at `xhigh` (VQ, QD): 739 and 648, Silver, runs 2 and 3.** 19.6 and 17.0 minutes, 1.24 and 1.77 million tokens, US$ 1.12 and 1.06 by the client's own estimate. Each reported 10 of the 13
+  flaws and fixed the four the probes check; BUG-004 was fixed without being reported, and the dispatcher, ARCH-002, and the magic numbers, ARCH-009, were neither named nor fixed (architecture 0). Clean code was
+  100 in run 2 (the label rule, CLN-007, reported and refactored) and 25 in run 3 (named only among its deliberate non-changes). Both lost 30 points of compatibility to the same COMP-003 (the listing's SLA average
+  now counts only the logged-in client's tickets); run 3 also took one penalty of 15 points (PEN-001: the export's guard against spreadsheet formulas also changed the `-` placeholder of the technician column).
+  The reports scored 44 and 43 of 50, with 4 and 3 extra findings and no false positive. Run 1 scored 654.
+
 ## Runs withdrawn for an incomplete record
 
 On 2026-10-04 the operator decided that a run counts only with its record complete: the client and

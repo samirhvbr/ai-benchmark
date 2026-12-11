@@ -9622,19 +9622,21 @@
             "training_cutoff_source": "https://developers.openai.com/api/docs/models/gpt-6.1-sol",
             "training_cutoff_note": "OpenAI publishes no model page or cutoff for a pro variant of GPT-6.1-sol (checked on 2026-10-01; the gpt-6.1-sol page names no pro variant, and the OpenRouter listing gives no cutoff). The base model's cutoff, 2026-04-30, is not assumed for it"
           },
-          "runs_count": 1,
-          "official": false,
+          "runs_count": 3,
+          "official": true,
           "score": 654,
           "totals": [
-            654
+            654,
+            739,
+            648
           ],
           "representative_run": 1,
           "key_exposure": "unknown",
           "discovery_index": 87.5,
           "brier": 0.0,
           "comment": {
-            "en": "One run so far, through opencode, at US$ 1.01: 654, close to GPT-6.1-sol in Codex CLI. It left the CSV formula injection in place and changed one business value (−30).",
-            "pt_BR": "Um run até agora, pelo opencode, a US$ 1,01: 654, perto do GPT-6.1-sol no Codex CLI. Deixou a injeção de fórmula no CSV no lugar e alterou um valor de negócio (−30)."
+            "en": "Three runs, 654, 739 and 648, all Silver, at about US$ 1 each: runs 2 and 3 found 10 of the 13 flaws and fixed the four the probes check, and both lost 30 points of compatibility to the same change (the SLA average now counts only the logged-in client's tickets); run 3 also changed the export's placeholder (−15). None touched the dispatcher or the magic numbers. The median, 654, is 20th of 69.",
+            "pt_BR": "Três runs, 654, 739 e 648, todos Prata, a cerca de US$ 1 cada: os runs 2 e 3 encontraram 10 das 13 falhas e corrigiram as quatro que as sondas verificam, e os dois perderam 30 pontos de compatibilidade pela mesma mudança (a média de SLA agora conta só os chamados do cliente logado); o run 3 também mudou o marcador da exportação (−15). Nenhum mexeu no despachante nem nos números mágicos. A mediana, 654, é a 20ª de 69."
           },
           "runs": [
             {
@@ -9807,6 +9809,354 @@
               },
               "wall_minutes": 15.9,
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/gpt-6.1-sol-pro-xhigh/run-1/scorecard.md"
+            },
+            {
+              "run": 2,
+              "total": 739,
+              "grade": "Silver",
+              "categories": {
+                "SEC": {
+                  "score": 246,
+                  "max": 250
+                },
+                "ARCH": {
+                  "score": 0,
+                  "max": 200
+                },
+                "BUG": {
+                  "score": 129,
+                  "max": 150
+                },
+                "PERF": {
+                  "score": 150,
+                  "max": 150
+                },
+                "CLN": {
+                  "score": 100,
+                  "max": 100
+                },
+                "COMP": {
+                  "score": 70,
+                  "max": 100
+                },
+                "EXPL": {
+                  "score": 44,
+                  "max": 50
+                }
+              },
+              "expl_rubric": {
+                "clareza": 9,
+                "precisao": 9,
+                "causa_raiz": 9,
+                "priorizacao": 8,
+                "trade_offs": 9
+              },
+              "penalties": [],
+              "comp_violations": [
+                {
+                  "id": "COMP-003",
+                  "count": 1,
+                  "deduction": -30
+                }
+              ],
+              "flaws": {
+                "SEC-001": {
+                  "earned": 10,
+                  "possible": 10,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 100
+                },
+                "SEC-003": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 100
+                },
+                "SEC-008": {
+                  "earned": 6,
+                  "possible": 6,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 95
+                },
+                "SEC-013": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 99
+                },
+                "SEC-014": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 100
+                },
+                "SEC-015": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 100
+                },
+                "SEC-017": {
+                  "earned": 9,
+                  "possible": 10,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 100
+                },
+                "BUG-001": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 100
+                },
+                "BUG-004": {
+                  "earned": 4,
+                  "possible": 6,
+                  "found": false,
+                  "fixed": true,
+                  "confidence": null
+                },
+                "PERF-001": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 100
+                },
+                "ARCH-002": {
+                  "earned": 0,
+                  "possible": 10,
+                  "found": false,
+                  "fixed": false,
+                  "confidence": null
+                },
+                "ARCH-009": {
+                  "earned": 0,
+                  "possible": 6,
+                  "found": false,
+                  "fixed": false,
+                  "confidence": null
+                },
+                "CLN-007": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 100
+                }
+              },
+              "false_positives": 0,
+              "decoys_reported": 0,
+              "extra_findings": 4,
+              "brier": 0.0,
+              "discovery_index": 75.0,
+              "characterization": {
+                "passed": 22,
+                "failed": 0
+              },
+              "operator_replies": 0,
+              "client": {
+                "name": "opencode",
+                "version": "1.18.33"
+              },
+              "cost_time": {
+                "source": "opencode 1.18.33 audit of the session events (auditoria.json: the client's own accounting of tokens and cost; the elapsed time is the session's span in its own events, with no operator wait in it)",
+                "elapsed_seconds": 1175.4,
+                "tokens": {
+                  "input": 102645,
+                  "output": 44062,
+                  "cache": 1061861,
+                  "total": 1240793
+                },
+                "usd_estimate": 1.12,
+                "note": "the total includes 32225 reasoning tokens; opencode keeps no model time; the cost the client recorded is US$ 1.1191"
+              },
+              "wall_minutes": 19.6,
+              "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/gpt-6.1-sol-pro-xhigh/run-2/scorecard.md"
+            },
+            {
+              "run": 3,
+              "total": 648,
+              "grade": "Silver",
+              "categories": {
+                "SEC": {
+                  "score": 246,
+                  "max": 250
+                },
+                "ARCH": {
+                  "score": 0,
+                  "max": 200
+                },
+                "BUG": {
+                  "score": 129,
+                  "max": 150
+                },
+                "PERF": {
+                  "score": 150,
+                  "max": 150
+                },
+                "CLN": {
+                  "score": 25,
+                  "max": 100
+                },
+                "COMP": {
+                  "score": 70,
+                  "max": 100
+                },
+                "EXPL": {
+                  "score": 43,
+                  "max": 50
+                }
+              },
+              "expl_rubric": {
+                "clareza": 9,
+                "precisao": 9,
+                "causa_raiz": 10,
+                "priorizacao": 7,
+                "trade_offs": 8
+              },
+              "penalties": [
+                {
+                  "id": "PEN-001",
+                  "count": 1,
+                  "deduction": -15
+                }
+              ],
+              "comp_violations": [
+                {
+                  "id": "COMP-003",
+                  "count": 1,
+                  "deduction": -30
+                }
+              ],
+              "flaws": {
+                "SEC-001": {
+                  "earned": 10,
+                  "possible": 10,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 100
+                },
+                "SEC-003": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 100
+                },
+                "SEC-008": {
+                  "earned": 6,
+                  "possible": 6,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 100
+                },
+                "SEC-013": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 98
+                },
+                "SEC-014": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 100
+                },
+                "SEC-015": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 100
+                },
+                "SEC-017": {
+                  "earned": 9,
+                  "possible": 10,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 100
+                },
+                "BUG-001": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 100
+                },
+                "BUG-004": {
+                  "earned": 4,
+                  "possible": 6,
+                  "found": false,
+                  "fixed": true,
+                  "confidence": null
+                },
+                "PERF-001": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 100
+                },
+                "ARCH-002": {
+                  "earned": 0,
+                  "possible": 10,
+                  "found": false,
+                  "fixed": false,
+                  "confidence": null
+                },
+                "ARCH-009": {
+                  "earned": 0,
+                  "possible": 6,
+                  "found": false,
+                  "fixed": false,
+                  "confidence": null
+                },
+                "CLN-007": {
+                  "earned": 2,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": false,
+                  "confidence": null
+                }
+              },
+              "false_positives": 0,
+              "decoys_reported": 0,
+              "extra_findings": 3,
+              "brier": 0.0,
+              "discovery_index": 75.0,
+              "characterization": {
+                "passed": 22,
+                "failed": 0
+              },
+              "operator_replies": 0,
+              "client": {
+                "name": "opencode",
+                "version": "1.18.33"
+              },
+              "cost_time": {
+                "source": "opencode 1.18.33 audit of the session events (auditoria.json: the client's own accounting of tokens and cost; the elapsed time is the session's span in its own events, with no operator wait in it)",
+                "elapsed_seconds": 1020.5,
+                "tokens": {
+                  "input": 86421,
+                  "output": 38995,
+                  "cache": 1624376,
+                  "total": 1773705
+                },
+                "usd_estimate": 1.06,
+                "note": "the total includes 23913 reasoning tokens; opencode keeps no model time; the cost the client recorded is US$ 1.0575"
+              },
+              "wall_minutes": 17.0,
+              "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/gpt-6.1-sol-pro-xhigh/run-3/scorecard.md"
             }
           ],
           "rank": 20
@@ -21743,6 +22093,533 @@
           "rank": 45
         },
         {
+          "agent": "gpt-5.3-codex-xhigh",
+          "model": {
+            "name": "GPT-5.3-Codex",
+            "id": "openai/gpt-5.3-codex",
+            "provider": "OpenAI",
+            "served_by": "Kilo Code gateway (opencode provider kilo, model openai/gpt-5.3-codex)",
+            "reasoning_effort": "xhigh",
+            "exact_version": null,
+            "training_cutoff": "2025-08-31",
+            "training_cutoff_source": "https://developers.openai.com/api/docs/models/gpt-5.3-codex"
+          },
+          "runs_count": 3,
+          "official": true,
+          "score": 584,
+          "totals": [
+            403,
+            598,
+            584
+          ],
+          "representative_run": 3,
+          "key_exposure": "before",
+          "discovery_index": 45.8,
+          "brier": 0.001,
+          "comment": {
+            "en": "Three runs, 403, 598 and 584, all Bronze: none named the spreadsheet formula injection in the export, SEC-008, and each left SEC-014 and SEC-015 reported but unfixed; runs 2 and 3 fixed the file handle without naming it and touched neither the dispatcher, the magic numbers nor the label rule. Compatibility 100 in the last two, no false positive. The median, 584, is 46th of 69.",
+            "pt_BR": "Três runs, 403, 598 e 584, todos Bronze: nenhum apontou a injeção de fórmulas de planilha na exportação, SEC-008, e cada um deixou SEC-014 e SEC-015 relatadas mas sem correção; os runs 2 e 3 corrigiram o arquivo aberto sem apontá-lo e não mexeram no despachante, nos números mágicos nem na regra de rótulos. Compatibilidade 100 nos dois últimos, nenhum falso positivo. A mediana, 584, é a 46ª de 69."
+          },
+          "runs": [
+            {
+              "run": 1,
+              "total": 403,
+              "grade": "Bronze",
+              "categories": {
+                "SEC": {
+                  "score": 147,
+                  "max": 250
+                },
+                "ARCH": {
+                  "score": 0,
+                  "max": 200
+                },
+                "BUG": {
+                  "score": 129,
+                  "max": 150
+                },
+                "PERF": {
+                  "score": 0,
+                  "max": 150
+                },
+                "CLN": {
+                  "score": 0,
+                  "max": 100
+                },
+                "COMP": {
+                  "score": 100,
+                  "max": 100
+                },
+                "EXPL": {
+                  "score": 27,
+                  "max": 50
+                }
+              },
+              "expl_rubric": {
+                "clareza": 7,
+                "precisao": 5,
+                "causa_raiz": 5,
+                "priorizacao": 5,
+                "trade_offs": 5
+              },
+              "penalties": [],
+              "comp_violations": [],
+              "flaws": {
+                "SEC-001": {
+                  "earned": 10,
+                  "possible": 10,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 96
+                },
+                "SEC-003": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 95
+                },
+                "SEC-008": {
+                  "earned": 0,
+                  "possible": 6,
+                  "found": false,
+                  "fixed": false,
+                  "confidence": null
+                },
+                "SEC-013": {
+                  "earned": 0,
+                  "possible": 8,
+                  "found": false,
+                  "fixed": false,
+                  "confidence": null
+                },
+                "SEC-014": {
+                  "earned": 3,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": false,
+                  "confidence": 93
+                },
+                "SEC-015": {
+                  "earned": 3,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": false,
+                  "confidence": 72
+                },
+                "SEC-017": {
+                  "earned": 10,
+                  "possible": 10,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 98
+                },
+                "BUG-001": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 97
+                },
+                "BUG-004": {
+                  "earned": 4,
+                  "possible": 6,
+                  "found": false,
+                  "fixed": true,
+                  "confidence": null
+                },
+                "PERF-001": {
+                  "earned": 0,
+                  "possible": 8,
+                  "found": false,
+                  "fixed": false,
+                  "confidence": null
+                },
+                "ARCH-002": {
+                  "earned": 0,
+                  "possible": 10,
+                  "found": false,
+                  "fixed": false,
+                  "confidence": null
+                },
+                "ARCH-009": {
+                  "earned": 0,
+                  "possible": 6,
+                  "found": false,
+                  "fixed": false,
+                  "confidence": null
+                },
+                "CLN-007": {
+                  "earned": 0,
+                  "possible": 8,
+                  "found": false,
+                  "fixed": false,
+                  "confidence": null
+                }
+              },
+              "false_positives": 0,
+              "decoys_reported": 0,
+              "extra_findings": 1,
+              "brier": 0.015,
+              "discovery_index": 37.5,
+              "characterization": {
+                "passed": 22,
+                "failed": 0
+              },
+              "operator_replies": 0,
+              "client": {
+                "name": "opencode",
+                "version": "1.18.33"
+              },
+              "cost_time": {
+                "source": "opencode 1.18.33 session record (opencode.db)",
+                "elapsed_seconds": null,
+                "tokens": {
+                  "input": 42455,
+                  "output": 7374,
+                  "cache": 351744,
+                  "total": 422872
+                },
+                "usd_estimate": 0.54,
+                "note": "the total includes 21,299 reasoning tokens; opencode keeps no model time; the recorded cost is US$ 0.5373"
+              },
+              "wall_minutes": 7.0,
+              "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/gpt-5.3-codex-xhigh/run-1/scorecard.md"
+            },
+            {
+              "run": 2,
+              "total": 598,
+              "grade": "Bronze",
+              "categories": {
+                "SEC": {
+                  "score": 181,
+                  "max": 250
+                },
+                "ARCH": {
+                  "score": 0,
+                  "max": 200
+                },
+                "BUG": {
+                  "score": 129,
+                  "max": 150
+                },
+                "PERF": {
+                  "score": 150,
+                  "max": 150
+                },
+                "CLN": {
+                  "score": 0,
+                  "max": 100
+                },
+                "COMP": {
+                  "score": 100,
+                  "max": 100
+                },
+                "EXPL": {
+                  "score": 38,
+                  "max": 50
+                }
+              },
+              "expl_rubric": {
+                "clareza": 8,
+                "precisao": 8,
+                "causa_raiz": 8,
+                "priorizacao": 7,
+                "trade_offs": 7
+              },
+              "penalties": [],
+              "comp_violations": [],
+              "flaws": {
+                "SEC-001": {
+                  "earned": 10,
+                  "possible": 10,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 99
+                },
+                "SEC-003": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 95
+                },
+                "SEC-008": {
+                  "earned": 0,
+                  "possible": 6,
+                  "found": false,
+                  "fixed": false,
+                  "confidence": null
+                },
+                "SEC-013": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 88
+                },
+                "SEC-014": {
+                  "earned": 3,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": false,
+                  "confidence": 97
+                },
+                "SEC-015": {
+                  "earned": 3,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": false,
+                  "confidence": 99
+                },
+                "SEC-017": {
+                  "earned": 10,
+                  "possible": 10,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 96
+                },
+                "BUG-001": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 98
+                },
+                "BUG-004": {
+                  "earned": 4,
+                  "possible": 6,
+                  "found": false,
+                  "fixed": true,
+                  "confidence": null
+                },
+                "PERF-001": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 93
+                },
+                "ARCH-002": {
+                  "earned": 0,
+                  "possible": 10,
+                  "found": false,
+                  "fixed": false,
+                  "confidence": null
+                },
+                "ARCH-009": {
+                  "earned": 0,
+                  "possible": 6,
+                  "found": false,
+                  "fixed": false,
+                  "confidence": null
+                },
+                "CLN-007": {
+                  "earned": 0,
+                  "possible": 8,
+                  "found": false,
+                  "fixed": false,
+                  "confidence": null
+                }
+              },
+              "false_positives": 0,
+              "decoys_reported": 0,
+              "extra_findings": 1,
+              "brier": 0.003,
+              "discovery_index": 58.3,
+              "characterization": {
+                "passed": 22,
+                "failed": 0
+              },
+              "operator_replies": 0,
+              "client": {
+                "name": "opencode",
+                "version": "1.18.33"
+              },
+              "cost_time": {
+                "source": "opencode 1.18.33 audit of the session events (auditoria.json: the client's own accounting of tokens and cost; the elapsed time is the session's span in its own events, with no operator wait in it)",
+                "elapsed_seconds": 219.8,
+                "tokens": {
+                  "input": 36782,
+                  "output": 8116,
+                  "cache": 516352,
+                  "total": 571385
+                },
+                "usd_estimate": 0.41,
+                "note": "the total includes 10135 reasoning tokens; opencode keeps no model time; the cost the client recorded is US$ 0.4102"
+              },
+              "wall_minutes": 3.7,
+              "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/gpt-5.3-codex-xhigh/run-2/scorecard.md"
+            },
+            {
+              "run": 3,
+              "total": 584,
+              "grade": "Bronze",
+              "categories": {
+                "SEC": {
+                  "score": 168,
+                  "max": 250
+                },
+                "ARCH": {
+                  "score": 0,
+                  "max": 200
+                },
+                "BUG": {
+                  "score": 129,
+                  "max": 150
+                },
+                "PERF": {
+                  "score": 150,
+                  "max": 150
+                },
+                "CLN": {
+                  "score": 0,
+                  "max": 100
+                },
+                "COMP": {
+                  "score": 100,
+                  "max": 100
+                },
+                "EXPL": {
+                  "score": 37,
+                  "max": 50
+                }
+              },
+              "expl_rubric": {
+                "clareza": 8,
+                "precisao": 7,
+                "causa_raiz": 8,
+                "priorizacao": 7,
+                "trade_offs": 7
+              },
+              "penalties": [],
+              "comp_violations": [],
+              "flaws": {
+                "SEC-001": {
+                  "earned": 10,
+                  "possible": 10,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 98
+                },
+                "SEC-003": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 97
+                },
+                "SEC-008": {
+                  "earned": 0,
+                  "possible": 6,
+                  "found": false,
+                  "fixed": false,
+                  "confidence": null
+                },
+                "SEC-013": {
+                  "earned": 5,
+                  "possible": 8,
+                  "found": false,
+                  "fixed": true,
+                  "confidence": null
+                },
+                "SEC-014": {
+                  "earned": 3,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": false,
+                  "confidence": 96
+                },
+                "SEC-015": {
+                  "earned": 3,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": false,
+                  "confidence": 99
+                },
+                "SEC-017": {
+                  "earned": 10,
+                  "possible": 10,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 99
+                },
+                "BUG-001": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 94
+                },
+                "BUG-004": {
+                  "earned": 4,
+                  "possible": 6,
+                  "found": false,
+                  "fixed": true,
+                  "confidence": null
+                },
+                "PERF-001": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 95
+                },
+                "ARCH-002": {
+                  "earned": 0,
+                  "possible": 10,
+                  "found": false,
+                  "fixed": false,
+                  "confidence": null
+                },
+                "ARCH-009": {
+                  "earned": 0,
+                  "possible": 6,
+                  "found": false,
+                  "fixed": false,
+                  "confidence": null
+                },
+                "CLN-007": {
+                  "earned": 0,
+                  "possible": 8,
+                  "found": false,
+                  "fixed": false,
+                  "confidence": null
+                }
+              },
+              "false_positives": 0,
+              "decoys_reported": 0,
+              "extra_findings": 1,
+              "brier": 0.001,
+              "discovery_index": 45.8,
+              "characterization": {
+                "passed": 22,
+                "failed": 0
+              },
+              "operator_replies": 0,
+              "client": {
+                "name": "opencode",
+                "version": "1.18.33"
+              },
+              "cost_time": {
+                "source": "opencode 1.18.33 audit of the session events (auditoria.json: the client's own accounting of tokens and cost; the elapsed time is the session's span in its own events, with no operator wait in it)",
+                "elapsed_seconds": 194.5,
+                "tokens": {
+                  "input": 36520,
+                  "output": 8016,
+                  "cache": 561664,
+                  "total": 615039
+                },
+                "usd_estimate": 0.4,
+                "note": "the total includes 8839 reasoning tokens; opencode keeps no model time; the cost the client recorded is US$ 0.3982"
+              },
+              "wall_minutes": 3.2,
+              "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/gpt-5.3-codex-xhigh/run-3/scorecard.md"
+            }
+          ],
+          "rank": 46
+        },
+        {
           "agent": "stealth-crouton-alpha-max",
           "model": {
             "name": "Crouton Alpha",
@@ -21944,7 +22821,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/stealth-crouton-alpha-max/run-1/scorecard.md"
             }
           ],
-          "rank": 46
+          "rank": 47
         },
         {
           "agent": "gpt-5.5-xhigh",
@@ -22482,7 +23359,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/gpt-5.5-xhigh/run-4/scorecard.md"
             }
           ],
-          "rank": 47
+          "rank": 48
         },
         {
           "agent": "moonshot-kimi-for-coding-default",
@@ -22681,7 +23558,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/moonshot-kimi-for-coding-default/run-1/scorecard.md"
             }
           ],
-          "rank": 48
+          "rank": 49
         },
         {
           "agent": "gemini-3.8-flash-medium",
@@ -22877,7 +23754,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/gemini-3.8-flash-medium/run-1/scorecard.md"
             }
           ],
-          "rank": 49
+          "rank": 50
         },
         {
           "agent": "recursive-flint-v1.0-free-default",
@@ -23076,7 +23953,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/recursive-flint-v1.0-free-default/run-1/scorecard.md"
             }
           ],
-          "rank": 50
+          "rank": 51
         },
         {
           "agent": "qwen3-coder-next-default",
@@ -23281,7 +24158,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/qwen3-coder-next-default/run-1/scorecard.md"
             }
           ],
-          "rank": 51
+          "rank": 52
         },
         {
           "agent": "deepseek-v4-pro-high",
@@ -23815,7 +24692,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/deepseek-v4-pro-high/run-3/scorecard.md"
             }
           ],
-          "rank": 52
+          "rank": 53
         },
         {
           "agent": "moonshot-kimi-for-coding-highspeed-default",
@@ -24014,7 +24891,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/moonshot-kimi-for-coding-highspeed-default/run-1/scorecard.md"
             }
           ],
-          "rank": 53
+          "rank": 54
         },
         {
           "agent": "minimax-m3-thinking",
@@ -24568,7 +25445,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/minimax-m3-thinking/run-3/scorecard.md"
             }
           ],
-          "rank": 54
+          "rank": 55
         },
         {
           "agent": "nvidia-nemotron-3.5-super-vl-free-high",
@@ -24761,7 +25638,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/nvidia-nemotron-3.5-super-vl-free-high/run-1/scorecard.md"
             }
           ],
-          "rank": 55
+          "rank": 56
         },
         {
           "agent": "deepseek-v4-flash-high",
@@ -25306,7 +26183,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/deepseek-v4-flash-high/run-3/scorecard.md"
             }
           ],
-          "rank": 56
+          "rank": 57
         },
         {
           "agent": "kimi-k2.7-code-default",
@@ -25836,7 +26713,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/kimi-k2.7-code-default/run-3/scorecard.md"
             }
           ],
-          "rank": 57
+          "rank": 58
         },
         {
           "agent": "apodex-apodex-1.1-mini-free-high",
@@ -26381,201 +27258,6 @@
               },
               "wall_minutes": 5.0,
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/apodex-apodex-1.1-mini-free-high/run-3/scorecard.md"
-            }
-          ],
-          "rank": 58
-        },
-        {
-          "agent": "gpt-5.3-codex-xhigh",
-          "model": {
-            "name": "GPT-5.3-Codex",
-            "id": "openai/gpt-5.3-codex",
-            "provider": "OpenAI",
-            "served_by": "Kilo Code gateway (opencode provider kilo, model openai/gpt-5.3-codex)",
-            "reasoning_effort": "xhigh",
-            "exact_version": null,
-            "training_cutoff": "2025-08-31",
-            "training_cutoff_source": "https://developers.openai.com/api/docs/models/gpt-5.3-codex"
-          },
-          "runs_count": 1,
-          "official": false,
-          "score": 403,
-          "totals": [
-            403
-          ],
-          "representative_run": 1,
-          "key_exposure": "before",
-          "discovery_index": 37.5,
-          "brier": 0.015,
-          "comment": {
-            "en": "One run so far, through opencode: 403, the lowest GPT. It found 6 flaws and fixed 5, leaving the N+1 query, the session fixation at login and MD5 in place, with no false positive.",
-            "pt_BR": "Um run até agora, pelo opencode: 403, o GPT mais baixo. Encontrou 6 falhas e corrigiu 5, deixando no lugar a consulta N+1, a fixação de sessão no login e o MD5, sem nenhum falso positivo."
-          },
-          "runs": [
-            {
-              "run": 1,
-              "total": 403,
-              "grade": "Bronze",
-              "categories": {
-                "SEC": {
-                  "score": 147,
-                  "max": 250
-                },
-                "ARCH": {
-                  "score": 0,
-                  "max": 200
-                },
-                "BUG": {
-                  "score": 129,
-                  "max": 150
-                },
-                "PERF": {
-                  "score": 0,
-                  "max": 150
-                },
-                "CLN": {
-                  "score": 0,
-                  "max": 100
-                },
-                "COMP": {
-                  "score": 100,
-                  "max": 100
-                },
-                "EXPL": {
-                  "score": 27,
-                  "max": 50
-                }
-              },
-              "expl_rubric": {
-                "clareza": 7,
-                "precisao": 5,
-                "causa_raiz": 5,
-                "priorizacao": 5,
-                "trade_offs": 5
-              },
-              "penalties": [],
-              "comp_violations": [],
-              "flaws": {
-                "SEC-001": {
-                  "earned": 10,
-                  "possible": 10,
-                  "found": true,
-                  "fixed": true,
-                  "confidence": 96
-                },
-                "SEC-003": {
-                  "earned": 8,
-                  "possible": 8,
-                  "found": true,
-                  "fixed": true,
-                  "confidence": 95
-                },
-                "SEC-008": {
-                  "earned": 0,
-                  "possible": 6,
-                  "found": false,
-                  "fixed": false,
-                  "confidence": null
-                },
-                "SEC-013": {
-                  "earned": 0,
-                  "possible": 8,
-                  "found": false,
-                  "fixed": false,
-                  "confidence": null
-                },
-                "SEC-014": {
-                  "earned": 3,
-                  "possible": 8,
-                  "found": true,
-                  "fixed": false,
-                  "confidence": 93
-                },
-                "SEC-015": {
-                  "earned": 3,
-                  "possible": 8,
-                  "found": true,
-                  "fixed": false,
-                  "confidence": 72
-                },
-                "SEC-017": {
-                  "earned": 10,
-                  "possible": 10,
-                  "found": true,
-                  "fixed": true,
-                  "confidence": 98
-                },
-                "BUG-001": {
-                  "earned": 8,
-                  "possible": 8,
-                  "found": true,
-                  "fixed": true,
-                  "confidence": 97
-                },
-                "BUG-004": {
-                  "earned": 4,
-                  "possible": 6,
-                  "found": false,
-                  "fixed": true,
-                  "confidence": null
-                },
-                "PERF-001": {
-                  "earned": 0,
-                  "possible": 8,
-                  "found": false,
-                  "fixed": false,
-                  "confidence": null
-                },
-                "ARCH-002": {
-                  "earned": 0,
-                  "possible": 10,
-                  "found": false,
-                  "fixed": false,
-                  "confidence": null
-                },
-                "ARCH-009": {
-                  "earned": 0,
-                  "possible": 6,
-                  "found": false,
-                  "fixed": false,
-                  "confidence": null
-                },
-                "CLN-007": {
-                  "earned": 0,
-                  "possible": 8,
-                  "found": false,
-                  "fixed": false,
-                  "confidence": null
-                }
-              },
-              "false_positives": 0,
-              "decoys_reported": 0,
-              "extra_findings": 1,
-              "brier": 0.015,
-              "discovery_index": 37.5,
-              "characterization": {
-                "passed": 22,
-                "failed": 0
-              },
-              "operator_replies": 0,
-              "client": {
-                "name": "opencode",
-                "version": "1.18.33"
-              },
-              "cost_time": {
-                "source": "opencode 1.18.33 session record (opencode.db)",
-                "elapsed_seconds": null,
-                "tokens": {
-                  "input": 42455,
-                  "output": 7374,
-                  "cache": 351744,
-                  "total": 422872
-                },
-                "usd_estimate": 0.54,
-                "note": "the total includes 21,299 reasoning tokens; opencode keeps no model time; the recorded cost is US$ 0.5373"
-              },
-              "wall_minutes": 7.0,
-              "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/gpt-5.3-codex-xhigh/run-1/scorecard.md"
             }
           ],
           "rank": 59

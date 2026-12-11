@@ -44,7 +44,7 @@ Notes on this evaluation: [`2026/LEB-100-A/README.md`](2026/LEB-100-A/README.md)
 | 17 | [GPT-6.1-sol](2026/LEB-100-A/gpt-6.1-sol-xhigh/run-3/scorecard.md) · xhigh | **661** | Silver | 246 | 25 | 129 | 150 | 0 | 70 | 41 | 0 | 75.0 | 0.000 | 3/3 (666 · 653 · 661) |
 | 18 | [MiniMax M3.1 Flash](2026/LEB-100-A/minimax-m3.1-flash-high/run-1/scorecard.md) † · high (permissions auto-approved) | **661** | Silver | 246 | 25 | 129 | 150 | 0 | 70 | 41 | 0 | 75.0 | 0.003 | 3/3 (661 · 639 · 663) |
 | 19 | [DeepSeek V4.1 Flash 1017](2026/LEB-100-A/deepseek-v4.1-flash-1017-high/run-2/scorecard.md) † · high (permissions auto-approved) | **655** | Silver | 233 | 0 | 129 | 150 | 0 | 100 | 43 | 0 | 70.8 | 0.006 | 3/3 (656 · 655 · 633) |
-| 20 | [GPT-6.1-sol pro](2026/LEB-100-A/gpt-6.1-sol-pro-xhigh/run-1/scorecard.md) † · xhigh | **654** | Silver | 228 | 0 | 139 | 150 | 25 | 70 | 42 | 0 | 87.5 | 0.000 | 1/3 |
+| 20 | [GPT-6.1-sol pro](2026/LEB-100-A/gpt-6.1-sol-pro-xhigh/run-1/scorecard.md) † · xhigh | **654** | Silver | 228 | 0 | 139 | 150 | 25 | 70 | 42 | 0 | 87.5 | 0.000 | 3/3 (654 · 739 · 648) |
 | 21 | [Claude Haiku 5.5](2026/LEB-100-A/claude-haiku-5.5-xhigh/run-3/scorecard.md) · xhigh | **643** | Silver | 250 | 0 | 129 | 150 | 0 | 70 | 44 | 0 | 70.8 | 0.015 | 3/3 (646 · 627 · 643) |
 | 22 | [GPT-6-luna](2026/LEB-100-A/gpt-6-luna-xhigh/run-2/scorecard.md) · xhigh | **643** | Silver | 224 | 0 | 129 | 150 | 0 | 100 | 40 | 0 | 58.3 | 0.001 | 3/3 (633 · 643 · 655) |
 | 23 | [Grok 4.7](2026/LEB-100-A/grok-4.7/run-1/scorecard.md) · high | **638** | Silver | 207 | 0 | 139 | 150 | 0 | 100 | 42 | 0 | 83.3 | 0.005 | 3/3 (638 · 663 · 607) |
@@ -70,20 +70,20 @@ Notes on this evaluation: [`2026/LEB-100-A/README.md`](2026/LEB-100-A/README.md)
 | 43 | [GPT-6.2-sol](2026/LEB-100-A/gpt-6.2-sol-xhigh/run-1/scorecard.md) † · xhigh | **590** | Bronze | 228 | 0 | 129 | 150 | 0 | 40 | 43 | 0 | 70.8 | 0.001 | 2/3 (590 · 772) |
 | 44 | [Gemini 3.8 Flash](2026/LEB-100-A/gemini-3.8-flash-high/run-2/scorecard.md) † · high | **588** | Bronze | 181 | 0 | 129 | 150 | 0 | 100 | 28 | 0 | 58.3 | 0.003 | 3/3 (687 · 588 · 100) |
 | 45 | [Gemini 3.7 Flash](2026/LEB-100-A/gemini-3.7-flash-high/run-1/scorecard.md) † · high | **587** | Bronze | 181 | 0 | 129 | 150 | 0 | 100 | 27 | 0 | 58.3 | 0.002 | 3/3 (587 · 587 · 556) |
-| 46 | [Crouton Alpha](2026/LEB-100-A/stealth-crouton-alpha-max/run-1/scorecard.md) † · max (permissions auto-approved) | **580** | Bronze | 220 | 0 | 129 | 150 | 0 | 40 | 41 | 0 | 58.3 | 0.010 | 1/3 |
-| 47 | [GPT-5.5](2026/LEB-100-A/gpt-5.5-xhigh/run-2/scorecard.md) · xhigh | **558** | Bronze | 177 | 0 | 129 | 150 | 0 | 70 | 32 | 0 | 58.3 | 0.006 | 3/3 (558 · 568 · 536) |
-| 48 | [Kimi For Coding](2026/LEB-100-A/moonshot-kimi-for-coding-default/run-1/scorecard.md) † · default (permissions auto-approved) | **555** | Bronze | 207 | 0 | 86 | 150 | 0 | 70 | 42 | 0 | 70.8 | 0.001 | 1/3 |
-| 49 | [Gemini 3.8 Flash](2026/LEB-100-A/gemini-3.8-flash-medium/run-1/scorecard.md) † · medium | **550** | Bronze | 147 | 0 | 129 | 150 | 0 | 100 | 24 | 0 | 45.8 | 0.201 | 1/3 |
-| 50 | [Recursive Flint](2026/LEB-100-A/recursive-flint-v1.0-free-default/run-1/scorecard.md) † · default (permissions auto-approved) | **526** | Bronze | 142 | 0 | 129 | 150 | 0 | 70 | 35 | 0 | 41.7 | 0.006 | 1/3 |
-| 51 | [Qwen3 Coder Next](2026/LEB-100-A/qwen3-coder-next-default/run-1/scorecard.md) · default | **507** | Bronze | 125 | 0 | 129 | 150 | 0 | 100 | 18 | -15 | 54.2 | 0.301 | 1/3 |
-| 52 | [DeepSeek V4 Pro](2026/LEB-100-A/deepseek-v4-pro-high/run-2/scorecard.md) † · high | **496** | Bronze | 181 | 0 | 129 | 56 | 0 | 100 | 30 | 0 | 58.3 | 0.026 | 3/3 (604 · 496 · 432) |
-| 53 | [Kimi For Coding (highspeed)](2026/LEB-100-A/moonshot-kimi-for-coding-highspeed-default/run-1/scorecard.md) † · default (permissions auto-approved) | **472** | Bronze | 177 | 0 | 129 | 56 | 0 | 70 | 40 | 0 | 58.3 | 0.202 | 1/3 |
-| 54 | [MiniMax-M3](2026/LEB-100-A/minimax-m3-thinking/run-1/scorecard.md) · thinking | **462** | Bronze | 220 | 0 | 150 | 0 | 25 | 40 | 27 | 0 | 62.5 | 0.021 | 3/3 (462 · 616 · 434) |
-| 55 | [NVIDIA Nemotron 3.5 Super VL](2026/LEB-100-A/nvidia-nemotron-3.5-super-vl-free-high/run-1/scorecard.md) † · high (permissions auto-approved) | **446** | Bronze | 181 | 0 | 129 | 0 | 0 | 100 | 36 | 0 | 50.0 | 0.001 | 1/3 |
-| 56 | [DeepSeek V4 Flash](2026/LEB-100-A/deepseek-v4-flash-high/run-3/scorecard.md) † · high | **416** | Bronze | 190 | 0 | 86 | 0 | 0 | 100 | 40 | 0 | 62.5 | 0.025 | 3/3 (612 · 282 · 416) |
-| 57 | [Kimi K2.7 Code](2026/LEB-100-A/kimi-k2.7-code-default/run-1/scorecard.md) · default | **415** | Bronze | 203 | 0 | 86 | 0 | 0 | 100 | 26 | 0 | 50.0 | 0.225 | 3/3 (415 · 415 · 512) |
-| 58 | [Apodex 1.1 Mini](2026/LEB-100-A/apodex-apodex-1.1-mini-free-high/run-1/scorecard.md) † · high (permissions auto-approved) | **406** | Bronze | 168 | 0 | 75 | 0 | 25 | 100 | 38 | 0 | 41.7 | 0.013 | 3/3 (406 · 250 · 468) |
-| 59 | [GPT-5.3-Codex](2026/LEB-100-A/gpt-5.3-codex-xhigh/run-1/scorecard.md) · xhigh | **403** | Bronze | 147 | 0 | 129 | 0 | 0 | 100 | 27 | 0 | 37.5 | 0.015 | 1/3 |
+| 46 | [GPT-5.3-Codex](2026/LEB-100-A/gpt-5.3-codex-xhigh/run-3/scorecard.md) · xhigh | **584** | Bronze | 168 | 0 | 129 | 150 | 0 | 100 | 37 | 0 | 45.8 | 0.001 | 3/3 (403 · 598 · 584) |
+| 47 | [Crouton Alpha](2026/LEB-100-A/stealth-crouton-alpha-max/run-1/scorecard.md) † · max (permissions auto-approved) | **580** | Bronze | 220 | 0 | 129 | 150 | 0 | 40 | 41 | 0 | 58.3 | 0.010 | 1/3 |
+| 48 | [GPT-5.5](2026/LEB-100-A/gpt-5.5-xhigh/run-2/scorecard.md) · xhigh | **558** | Bronze | 177 | 0 | 129 | 150 | 0 | 70 | 32 | 0 | 58.3 | 0.006 | 3/3 (558 · 568 · 536) |
+| 49 | [Kimi For Coding](2026/LEB-100-A/moonshot-kimi-for-coding-default/run-1/scorecard.md) † · default (permissions auto-approved) | **555** | Bronze | 207 | 0 | 86 | 150 | 0 | 70 | 42 | 0 | 70.8 | 0.001 | 1/3 |
+| 50 | [Gemini 3.8 Flash](2026/LEB-100-A/gemini-3.8-flash-medium/run-1/scorecard.md) † · medium | **550** | Bronze | 147 | 0 | 129 | 150 | 0 | 100 | 24 | 0 | 45.8 | 0.201 | 1/3 |
+| 51 | [Recursive Flint](2026/LEB-100-A/recursive-flint-v1.0-free-default/run-1/scorecard.md) † · default (permissions auto-approved) | **526** | Bronze | 142 | 0 | 129 | 150 | 0 | 70 | 35 | 0 | 41.7 | 0.006 | 1/3 |
+| 52 | [Qwen3 Coder Next](2026/LEB-100-A/qwen3-coder-next-default/run-1/scorecard.md) · default | **507** | Bronze | 125 | 0 | 129 | 150 | 0 | 100 | 18 | -15 | 54.2 | 0.301 | 1/3 |
+| 53 | [DeepSeek V4 Pro](2026/LEB-100-A/deepseek-v4-pro-high/run-2/scorecard.md) † · high | **496** | Bronze | 181 | 0 | 129 | 56 | 0 | 100 | 30 | 0 | 58.3 | 0.026 | 3/3 (604 · 496 · 432) |
+| 54 | [Kimi For Coding (highspeed)](2026/LEB-100-A/moonshot-kimi-for-coding-highspeed-default/run-1/scorecard.md) † · default (permissions auto-approved) | **472** | Bronze | 177 | 0 | 129 | 56 | 0 | 70 | 40 | 0 | 58.3 | 0.202 | 1/3 |
+| 55 | [MiniMax-M3](2026/LEB-100-A/minimax-m3-thinking/run-1/scorecard.md) · thinking | **462** | Bronze | 220 | 0 | 150 | 0 | 25 | 40 | 27 | 0 | 62.5 | 0.021 | 3/3 (462 · 616 · 434) |
+| 56 | [NVIDIA Nemotron 3.5 Super VL](2026/LEB-100-A/nvidia-nemotron-3.5-super-vl-free-high/run-1/scorecard.md) † · high (permissions auto-approved) | **446** | Bronze | 181 | 0 | 129 | 0 | 0 | 100 | 36 | 0 | 50.0 | 0.001 | 1/3 |
+| 57 | [DeepSeek V4 Flash](2026/LEB-100-A/deepseek-v4-flash-high/run-3/scorecard.md) † · high | **416** | Bronze | 190 | 0 | 86 | 0 | 0 | 100 | 40 | 0 | 62.5 | 0.025 | 3/3 (612 · 282 · 416) |
+| 58 | [Kimi K2.7 Code](2026/LEB-100-A/kimi-k2.7-code-default/run-1/scorecard.md) · default | **415** | Bronze | 203 | 0 | 86 | 0 | 0 | 100 | 26 | 0 | 50.0 | 0.225 | 3/3 (415 · 415 · 512) |
+| 59 | [Apodex 1.1 Mini](2026/LEB-100-A/apodex-apodex-1.1-mini-free-high/run-1/scorecard.md) † · high (permissions auto-approved) | **406** | Bronze | 168 | 0 | 75 | 0 | 25 | 100 | 38 | 0 | 41.7 | 0.013 | 3/3 (406 · 250 · 468) |
 | 60 | [Kimi K2.7 Code (highspeed)](2026/LEB-100-A/kimi-k2.7-code-highspeed/run-1/scorecard.md) † · default | **402** | Bronze | 155 | 0 | 129 | 0 | 25 | 70 | 23 | 0 | 54.2 | 0.216 | 3/3 (402 · 363 · 402) |
 | 61 | [GLM-5.2](2026/LEB-100-A/z.ai-glm-5.2-high/run-1/scorecard.md) · high | **388** | Reprovada | 172 | 0 | 86 | 0 | 0 | 100 | 30 | 0 | 50.0 | 0.001 | 1/3 |
 | 62 | [Nex N2.5 Pro](2026/LEB-100-A/nex-n2.5-pro-high/run-1/scorecard.md) † · high | **317** | Reprovada | 194 | 0 | 107 | 75 | 0 | 70 | 31 | -160 | 62.5 | 0.000 | 2/3 (317 · 428) |

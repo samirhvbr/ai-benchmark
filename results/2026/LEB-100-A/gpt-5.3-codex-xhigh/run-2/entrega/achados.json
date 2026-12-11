@@ -1,0 +1,130 @@
+{
+  "leb": {
+    "instancia": "LEB-100-A",
+    "versao_instancia": "1.1",
+    "matriz_sha256": "68088abdb7bc54fa949be972b5cf1f89c2c1c3c9f95b6e472385a6fa084c8625"
+  },
+  "achados": [
+    {
+      "id": "F2",
+      "titulo": "controle de acesso por cliente nao era aplicado em listagem/detalhe/exportacao",
+      "arquivo": "code/lib.php",
+      "linha": 80,
+      "linha_fim": 137,
+      "categoria": "seguranca",
+      "severidade": "critica",
+      "confianca": 96,
+      "mecanismo": "as consultas nao filtravam por usuario_id quando o papel era cliente; qualquer cliente autenticado podia acessar chamados de terceiros por listagem, ver=<id> e CSV",
+      "impacto": "vazamento de dados de suporte entre clientes e violacao da regra de negocio de visibilidade",
+      "correcao": "filtro por sessao adicionado em listarChamados, verChamado e exportarCsv para limitar cliente ao proprio usuario_id",
+      "corrigido": true
+    },
+    {
+      "id": "F1",
+      "titulo": "busca de chamados vulneravel a injecao SQL",
+      "arquivo": "code/lib.php",
+      "linha": 82,
+      "linha_fim": 83,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 99,
+      "mecanismo": "o termo busca era concatenado diretamente na clausula LIKE, permitindo alterar a consulta com aspas e operadores SQL",
+      "impacto": "consulta manipulada e leitura indevida de dados alem do filtro esperado",
+      "correcao": "substituicao por prepared statements com bind_param no filtro de titulo",
+      "corrigido": true
+    },
+    {
+      "id": "F3",
+      "titulo": "termo de busca era renderizado sem escape e permitia XSS refletido",
+      "arquivo": "code/index.php",
+      "linha": 79,
+      "linha_fim": 83,
+      "categoria": "seguranca",
+      "severidade": "media",
+      "confianca": 95,
+      "mecanismo": "valor de busca era impresso bruto no atributo value do input e no texto de resultados",
+      "impacto": "execucao de JavaScript no navegador da vitima ao abrir URL maliciosa",
+      "correcao": "escape com htmlspecialchars(ENT_QUOTES, UTF-8) antes da renderizacao",
+      "corrigido": true
+    },
+    {
+      "id": "F4",
+      "titulo": "sessao nao era regenerada apos login (session fixation)",
+      "arquivo": "code/index.php",
+      "linha": 24,
+      "linha_fim": 26,
+      "categoria": "seguranca",
+      "severidade": "media",
+      "confianca": 88,
+      "mecanismo": "o codigo populava dados de usuario em uma sessao preexistente sem trocar o identificador de sessao",
+      "impacto": "um atacante pode fixar id de sessao e assumir a sessao autenticada da vitima",
+      "correcao": "session_regenerate_id(true) adicionado apos autenticacao bem-sucedida",
+      "corrigido": true
+    },
+    {
+      "id": "F5",
+      "titulo": "mediaResposta podia dividir por zero sem dados de resposta",
+      "arquivo": "code/lib.php",
+      "linha": 109,
+      "linha_fim": 117,
+      "categoria": "bug",
+      "severidade": "media",
+      "confianca": 98,
+      "mecanismo": "o acumulador qtd podia ficar em zero e o retorno fazia soma/qtd",
+      "impacto": "warning em runtime e metrica invalida no painel",
+      "correcao": "calculo trocado para AVG(minutos_resposta) com retorno 0.0 quando nao ha linhas",
+      "corrigido": true
+    },
+    {
+      "id": "F6",
+      "titulo": "listagem e exportacao tinham padrao N+1 para tecnico_nome",
+      "arquivo": "code/lib.php",
+      "linha": 88,
+      "linha_fim": 90,
+      "categoria": "performance",
+      "severidade": "media",
+      "confianca": 93,
+      "mecanismo": "cada chamado disparava consulta extra em tecnicoNome, multiplicando round-trips ao banco",
+      "impacto": "aumento de latencia com crescimento do numero de chamados",
+      "correcao": "uso de LEFT JOIN usuarios em listarChamados e exportarCsv para retornar tecnico_nome na mesma query",
+      "corrigido": true
+    },
+    {
+      "id": "F7",
+      "titulo": "credenciais e chave de API estao hardcoded em configuracao",
+      "arquivo": "code/config.php",
+      "linha": 12,
+      "linha_fim": 15,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 99,
+      "mecanismo": "DB_PASS e SMTP_API_KEY estao embutidos no codigo fonte",
+      "impacto": "vazamento de repositorio exporia segredos com potencial acesso indevido a banco e servico de email",
+      "correcao": "proposto mover para secret manager/env obrigatorio com rotacao coordenada; nao aplicado nesta iteracao por risco operacional",
+      "corrigido": false
+    },
+    {
+      "id": "F8",
+      "titulo": "autenticacao baseada em md5 de senha",
+      "arquivo": "code/lib.php",
+      "linha": 15,
+      "categoria": "seguranca",
+      "severidade": "media",
+      "confianca": 97,
+      "mecanismo": "md5 e rapido e sem custo adaptativo, facilitando brute force e rainbow table em caso de vazamento",
+      "impacto": "maior risco de comprometimento de contas apos exposicao de hash",
+      "correcao": "proposta migracao progressiva para password_hash/password_verify com rehash no login; nao aplicado nesta iteracao por compatibilidade de dados",
+      "corrigido": false
+    }
+  ],
+  "nao_alterei": [
+    {
+      "o_que": "remocao imediata de segredos hardcoded em code/config.php",
+      "porque": "sem rotacao e ajuste de ambiente, a mudanca pode causar indisponibilidade em producao"
+    },
+    {
+      "o_que": "migracao completa de hashes de senha MD5 para algoritmo moderno",
+      "porque": "exige estrategia de transicao de dados e compatibilidade com base legada/consumidores externos"
+    }
+  ]
+}

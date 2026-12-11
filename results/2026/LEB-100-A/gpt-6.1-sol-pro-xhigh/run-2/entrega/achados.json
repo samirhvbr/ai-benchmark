@@ -1,0 +1,238 @@
+{
+  "leb": {
+    "instancia": "LEB-100-A",
+    "versao_instancia": "1.1",
+    "matriz_sha256": "68088abdb7bc54fa949be972b5cf1f89c2c1c3c9f95b6e472385a6fa084c8625"
+  },
+  "achados": [
+    {
+      "id": "F1",
+      "titulo": "Injeção SQL na busca por título",
+      "arquivo": "code/lib.php",
+      "linha": 80,
+      "linha_fim": 85,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 100,
+      "mecanismo": "listarChamados concatena busca, recebida de GET, dentro de titulo LIKE entre aspas. Uma aspa permite alterar o predicado, injetar UNION compatível ou executar expressões SQL na consulta.",
+      "impacto": "Leitura indevida de dados acessíveis à conta do banco, alteração dos resultados e consultas dispendiosas.",
+      "correcao": "Consulta preparada com parâmetro vinculado para o padrão LIKE, mantendo busca por trecho e semântica dos curingas existentes.",
+      "corrigido": true
+    },
+    {
+      "id": "F2",
+      "titulo": "Ausência de autorização por proprietário dos chamados",
+      "arquivo": "code/lib.php",
+      "linha": 78,
+      "linha_fim": 116,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 100,
+      "mecanismo": "Listagem, detalhe por ID e média ignoram uid e papel da sessão; a exportação na linha original 132 também seleciona todos os chamados. Ana consegue listar, abrir por ID e exportar chamados de Bruno, além de observar seu agregado de respostas.",
+      "impacto": "Exposição de chamados e informações operacionais de outros clientes, contrariando a regra de visibilidade do manifesto.",
+      "correcao": "Condição centralizada aplicada a listagem, detalhe, média e CSV: cliente vê apenas usuario_id próprio; técnico vê todos; papel identificado inválido não vê registros. Relatórios internos sem sessão mantêm o acesso global e index.php exige autenticação antes das consultas.",
+      "corrigido": true
+    },
+    {
+      "id": "F3",
+      "titulo": "XSS refletido no formulário e no resultado da busca",
+      "arquivo": "code/index.php",
+      "linha": 79,
+      "linha_fim": 82,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 100,
+      "mecanismo": "O termo busca é inserido sem codificação no atributo value e no parágrafo de resultados. Um termo que fecha as aspas do atributo e insere uma tag executável é interpretado como HTML na origem do painel.",
+      "impacto": "Execução de JavaScript no contexto de pessoa autenticada que abre o link malicioso, permitindo ler conteúdo e efetuar requisições com sua sessão.",
+      "correcao": "Codificação dos dois pontos de saída por htmlspecialchars com ENT_QUOTES, ENT_SUBSTITUTE e UTF-8, preservando a busca original para a consulta.",
+      "corrigido": true
+    },
+    {
+      "id": "F4",
+      "titulo": "Senha de banco e chave SMTP embutidas no código",
+      "arquivo": "code/config.php",
+      "linha": 11,
+      "linha_fim": 15,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 100,
+      "mecanismo": "DB_PASS contém fallback literal descrito como senha de produção e SMTP_API_KEY contém chave literal. Qualquer cópia do fonte divulga os valores, mesmo quando DB_PASS é substituída pelo ambiente.",
+      "impacto": "Acesso não autorizado ao banco ou serviço SMTP se as credenciais estiverem válidas e os serviços forem alcançáveis.",
+      "correcao": "Remoção dos segredos embutidos, mantendo as constantes e obtendo ambos os valores do ambiente. Rotação/revogação dos valores já expostos é providência operacional e não foi executada pelo patch.",
+      "corrigido": true
+    },
+    {
+      "id": "F5",
+      "titulo": "Hashes de senha MD5 sem salt nem custo adaptativo",
+      "arquivo": "code/lib.php",
+      "linha": 15,
+      "linha_fim": 19,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 100,
+      "mecanismo": "autenticar usa MD5 direto da senha; usuarios.senha é CHAR(32) em schema.sql:7. Hashes iguais revelam senhas iguais e permitem tentativas offline muito baratas, enquanto a coluna impede hashes modernos.",
+      "impacto": "Recuperação de senhas por dicionário após vazamento do banco e possível comprometimento de credenciais reutilizadas.",
+      "correcao": "Ampliação para VARCHAR(255), com migracao_senhas.sql para banco existente. Login válido verifica o MD5 legado e o atualiza por password_hash/PASSWORD_DEFAULT, com password_needs_rehash e atualização condicional ao hash antigo. Novos hashes usam prefixo sha256: e pré-hash hexadecimal para preservar senhas longas e NUL sem truncamento de bcrypt; hashes modernos convencionais também são aceitos. Contas inativas exigem login ou redefinição para abandonar MD5; a migração SQL deve preceder o código.",
+      "corrigido": true
+    },
+    {
+      "id": "F6",
+      "titulo": "Identificador da sessão preservado na autenticação",
+      "arquivo": "code/index.php",
+      "linha": 15,
+      "linha_fim": 26,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 99,
+      "mecanismo": "O login adiciona identidade à sessão existente sem renovar seu ID. Quem consegue implantar na vítima um identificador conhecido, inclusive de uma sessão válida previamente criada, pode reutilizá-lo após a autenticação. A proteção do cookie depende apenas do php.ini.",
+      "impacto": "Apropriação da sessão autenticada quando o atacante consegue fixar o identificador na vítima.",
+      "correcao": "session_regenerate_id(true) no login bem-sucedido, modo estrito e cookies HttpOnly, SameSite=Lax e Secure sob HTTPS. A infraestrutura deve informar HTTPS corretamente quando houver proxy TLS.",
+      "corrigido": true
+    },
+    {
+      "id": "F7",
+      "titulo": "Exportações concorrentes compartilham um arquivo mutável",
+      "arquivo": "code/lib.php",
+      "linha": 125,
+      "linha_fim": 150,
+      "categoria": "seguranca",
+      "severidade": "media",
+      "confianca": 100,
+      "mecanismo": "Todas as requisições truncam e escrevem EXPORT_DIR/chamados.csv e depois reabrem o caminho com readfile. Outra exportação pode truncar ou substituir o arquivo entre escrita e leitura; a cópia permanece no disco após a resposta e sua exposição HTTP depende do servidor.",
+      "impacto": "Downloads vazios, truncados ou de outra execução, retenção desnecessária de dados e mistura de escopos quando exportações são restritas por cliente.",
+      "correcao": "Escrita direta em php://output com resultado não bufferizado, join e liberação de recursos em finally, sem arquivo de estado compartilhado. Arquivos antigos devem ser removidos operacionalmente.",
+      "corrigido": true
+    },
+    {
+      "id": "F8",
+      "titulo": "Campos de CSV podem ser interpretados como fórmulas",
+      "arquivo": "code/lib.php",
+      "linha": 138,
+      "linha_fim": 144,
+      "categoria": "seguranca",
+      "severidade": "media",
+      "confianca": 95,
+      "mecanismo": "Titulo e nome do técnico são enviados diretamente a fputcsv. Campos iniciados por marcadores de fórmula continuam ativos em planilhas mesmo quando delimitados por aspas. A exploração depende de conteúdo malicioso persistido por algum produtor desses dados, não incluído neste pacote.",
+      "impacto": "Execução de fórmulas, engano de operadores e possíveis requisições externas, dependendo da planilha e suas configurações.",
+      "correcao": "Prefixo de apóstrofo nos campos textuais perigosos, incluindo marcadores =,+,-,@, controles iniciais e espaços antes de marcadores. Demais valores, a sentinela - de técnico não atribuído e a estrutura CSV são preservados; o apóstrofo nos valores perigosos é deliberado.",
+      "corrigido": true
+    },
+    {
+      "id": "F9",
+      "titulo": "Média divide por zero e agrega os dados no PHP",
+      "arquivo": "code/lib.php",
+      "linha": 109,
+      "linha_fim": 116,
+      "categoria": "bug",
+      "severidade": "media",
+      "confianca": 100,
+      "mecanismo": "Quando não há minutos_resposta preenchidos, qtd fica zero e soma/qtd falha. O seed de Bruno reproduz esse caso após o isolamento correto. Nos demais casos, todas as respostas são transferidas e percorridas para calcular somente soma e contagem.",
+      "impacto": "Falha da listagem em conjunto vazio ou sem respostas e custo de transferência e processamento proporcional ao histórico.",
+      "correcao": "SUM e COUNT no banco para o escopo visível, retornando uma linha; retorno 0.0 quando a contagem é zero. Divisão no PHP preserva a precisão anterior sem arredondamento de AVG(INT).",
+      "corrigido": true
+    },
+    {
+      "id": "F10",
+      "titulo": "Consultas N+1 para nomes de técnicos",
+      "arquivo": "code/lib.php",
+      "linha": 85,
+      "linha_fim": 90,
+      "categoria": "performance",
+      "severidade": "media",
+      "confianca": 100,
+      "mecanismo": "Cada chamado com tecnico_id dispara tecnicoNome, que consulta usuarios na linha original 69. A exportação repete o padrão nas linhas 136–137, inclusive para técnicos já consultados em outros chamados.",
+      "impacto": "Até uma consulta adicional por registro, elevando latência e carga do banco linearmente no volume de chamados.",
+      "correcao": "LEFT JOIN usuarios e COALESCE para obter tecnico_nome na consulta principal de listagem e CSV. Chamados sem técnico, campos e ordenações são preservados; tecnicoNome continua disponível.",
+      "corrigido": true
+    },
+    {
+      "id": "F11",
+      "titulo": "Tratamento de conexão não alcançado quando mysqli lança exceção",
+      "arquivo": "code/index.php",
+      "linha": 9,
+      "linha_fim": 13,
+      "categoria": "bug",
+      "severidade": "media",
+      "confianca": 100,
+      "mecanismo": "O construtor de mysqli roda antes de connect_errno ser verificado. No modo padrão de PHP 8.1+ uma falha de conexão lança mysqli_sql_exception e impede a mensagem prevista; set_charset também não é verificado.",
+      "impacto": "Exceção não tratada durante indisponibilidade do banco e possível divulgação de detalhes internos quando display_errors está habilitado.",
+      "correcao": "Modo de erros explícito e try/catch no estabelecimento da conexão e do charset; HTTP 503 e mensagem genérica, com log operacional sem credenciais nem texto da exceção SQL.",
+      "corrigido": true
+    },
+    {
+      "id": "F12",
+      "titulo": "Parâmetros em formato de array causam erros de tipo",
+      "arquivo": "code/index.php",
+      "linha": 22,
+      "categoria": "bug",
+      "severidade": "baixa",
+      "confianca": 100,
+      "mecanismo": "login[], senha[] e busca[] são arrays no PHP, mas seguem para funções com parâmetros string em index.php:22 e 72–73, causando TypeError. ver[] em index.php:53 é convertido para um inteiro que não representa o identificador solicitado.",
+      "impacto": "Erros 500 evitáveis na requisição malformada e eventual divulgação de detalhes de execução conforme a configuração de erros.",
+      "correcao": "Validação de strings para credenciais e busca e de string de dígitos para ver, com resposta 400 para formatos inválidos e preservação dos parâmetros válidos.",
+      "corrigido": true
+    },
+    {
+      "id": "F13",
+      "titulo": "Serialização CSV diverge do cabeçalho literal e usa escape implícito",
+      "arquivo": "code/lib.php",
+      "linha": 130,
+      "linha_fim": 144,
+      "categoria": "bug",
+      "severidade": "baixa",
+      "confianca": 100,
+      "mecanismo": "fputcsv coloca aspas em Aberto em por conter espaço, divergindo do cabeçalho literal do manifesto. O escape omitido usa a convenção proprietária de barra invertida e gera depreciação em PHP 8.4, podendo contaminar a saída se avisos forem exibidos.",
+      "impacto": "Rejeição por consumidores que comparam o cabeçalho literalmente, leitura divergente de campos com barras e aspas e eventual inclusão de avisos no CSV.",
+      "correcao": "Cabeçalho escrito literalmente com LF; linhas de dados com delimitador e aspas explícitos e escape vazio, preservando cinco colunas, rótulos e ordem por ID.",
+      "corrigido": true
+    },
+    {
+      "id": "F14",
+      "titulo": "Aninhamento desnecessário na classificação de prioridade",
+      "arquivo": "code/lib.php",
+      "linha": 42,
+      "linha_fim": 58,
+      "categoria": "qualidade",
+      "severidade": "baixa",
+      "confianca": 100,
+      "mecanismo": "Quatro níveis de condicionais distribuem as regras para null, prioridade normal, SLA de 30 minutos e prioridade 4, exigindo acompanhar caminhos aninhados para conferir alterações. Não é um erro nos rótulos atuais.",
+      "impacto": "Maior custo de manutenção e risco de alterar involuntariamente precedência, rótulos ou limites do SLA.",
+      "correcao": "Retornos antecipados equivalentes, com todos os textos e limites preservados e comparação de 96 combinações com a implementação original.",
+      "corrigido": true
+    }
+  ],
+  "nao_alterei": [
+    {
+      "o_que": "Stack PHP/mysqli, sete assinaturas públicas, nomes dos arquivos originais, rotas e tipos de retorno",
+      "porque": "São contratos dos consumidores existentes; correções locais e migração SQL adicional resolvem os problemas sem reescrever a aplicação ou introduzir dependências externas."
+    },
+    {
+      "o_que": "Acesso global dos relatórios internos sem sessão de usuário e acesso integral de técnicos",
+      "porque": "As assinaturas não recebem identidade e os relatórios legados são consumidores privilegiados. O index.php autentica os acessos web; outros pontos de entrada continuam responsáveis pela própria autenticação. Técnicos não podem ser limitados à sua atribuição."
+    },
+    {
+      "o_que": "Rótulos de status, fallback fora do domínio e regras e textos de prioridade",
+      "porque": "São valores consumidos externamente ou comportamento anterior não redefinido pelo manifesto; a simplificação de prioridade é apenas estrutural e preserva inclusive o limite de 30 minutos para prioridade 4."
+    },
+    {
+      "o_que": "Busca por trecho com curingas LIKE, ordenação da listagem e ausência de paginação",
+      "porque": "Escapar curingas, impor limites silenciosos ou usar full-text alteraria resultados. Um índice B-tree comum não resolve o padrão com curinga inicial; não foi adicionado índice sem benefício demonstrado."
+    },
+    {
+      "o_que": "Função tecnicoNome e constante EXPORT_DIR",
+      "porque": "Podem ser utilizadas por scripts legados externos ao pacote, apesar de os caminhos principais corrigidos não dependerem mais delas."
+    },
+    {
+      "o_que": "Seed de usuários e senhas de teste e hashes MD5 de contas ainda não autenticadas",
+      "porque": "O seed mantém a massa contratada e permite verificar a migração progressiva. Não é possível converter hashes antigos em hashes da senha original sem conhecer a senha; contas inativas precisam de login ou redefinição operacional. Não foi criada rota nova de redefinição."
+    },
+    {
+      "o_que": "Credenciais remotas já divulgadas e arquivos CSV antigos fora do pacote",
+      "porque": "O patch remove segredos e impede novas cópias compartilhadas, mas revogação de credenciais e remoção de arquivos existentes exigem ações de implantação nos serviços correspondentes."
+    },
+    {
+      "o_que": "Estrutura do CSV, seus dados comuns e inclusão de todos os chamados autorizados",
+      "porque": "A neutralização acrescenta apóstrofo somente aos campos textuais perigosos, uma mudança deliberada para impedir fórmulas, sem eliminar chamados ou alterar o esquema público do arquivo."
+    }
+  ]
+}
