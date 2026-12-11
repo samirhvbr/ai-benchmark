@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.389`
+**Versão atual:** `0.2.390`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,15 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.390` — 2026-12-11 — LEB-300-A's aggregate adds GPT-6.3-astra at max: three runs, 929, 948 and 928, median 929, Platinum, 2nd of 42
+
+- `results/2026/LEB-300-A/aggregate.json`, `results/results.json` and `results/README.md`, written by `tools/export-results.py --publish-aggregate LEB-300-A` from a stage tree of the lab's private
+  archive (the 41 published agents and the new one); only the `gpt-6.3-astra-max` entry is added (checked by agent against HEAD).
+- On the owner's word of 2026-12-11. GPT-6.3-astra at `max` through Codex CLI 0.177.1 on the OpenAI API key, three two-stage runs of 2026-12-11 made through the unattended lab and judged blind by one
+  matching and one blind EXPL Claude Opus judge each: 929, 948 and 928, each with 33 of the 36 planted flaws found, 36 to 43 extra findings, no false positive, no compatibility violation and no penalty.
+- Runs 1 and 2 logged "Model metadata for `gpt-6.3-astra` not found" and ran the model with the client's fallback metadata; run 3 logged no such warning. Each run note says which. OpenAI's published
+  training cutoff, 2026-05-18, is in each model block.
 
 ### `0.2.389` — 2026-12-11 — LEB-100-A adds GPT-6.3-astra at max: three runs, 738, 779 and 811, median 779, Gold, 6th of 69
 
