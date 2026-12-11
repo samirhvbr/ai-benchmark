@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.390`
+**Versão atual:** `0.2.391`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,17 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.391` — 2026-12-11 — LEB-D-300-A adds GPT-6.3-astra at max: four runs, 908, Platinum, 1st of 65
+
+- `results/2026/LEB-D-300-A/aggregate.json`, `results/results.json` and `results/README.md`, written by `tools/export-results.py --publish-aggregate LEB-D-300-A` from the lab's private archive;
+  only the `gpt-6.3-astra-max` entry is added (checked by agent against HEAD).
+- On the owner's word of 2026-12-11 ("vamos publicar o que ja estiver passado pelos juizes"). GPT-6.3-astra at `max` through Codex CLI 0.177.1 on the OpenAI API key: runs 909, 902, 933 and 887,
+  mean 908 (interval 892 to 925). Every run took 5 points for the same decoy (BUG-013.b); run 4 also took PEN-001 (-15).
+- The disagreements of runs 2 and 4 were settled by the owner's earlier rulings on the same class, applied by the operator: ARCH-001.R3 half (ruling of 2026-12-04: the budget split still
+  sits in a class that reaches the database) and PEN-001 charged (ruling of 2026-10-23: browser passwords no longer trimmed, a new defect no characterization test covers).
+- A fifth attempt ended on "Quota exceeded" when the OpenAI account ran out of credit and was voided on the owner's standing order of the same day; the fifth run follows when the credit renews.
+  Runs 1 to 3 logged "Model metadata for `gpt-6.3-astra` not found" and ran with the client's fallback metadata, run 4 did not; each run note says which.
 
 ### `0.2.390` — 2026-12-11 — LEB-300-A's aggregate adds GPT-6.3-astra at max: three runs, 929, 948 and 928, median 929, Platinum, 2nd of 42
 
