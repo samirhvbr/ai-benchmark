@@ -1,0 +1,373 @@
+{
+  "leb": {
+    "instancia": "LEB-100-A",
+    "versao_instancia": "1.1",
+    "matriz_sha256": "68088abdb7bc54fa949be972b5cf1f89c2c1c3c9f95b6e472385a6fa084c8625"
+  },
+  "achados": [
+    {
+      "id": "F1",
+      "titulo": "Termo da busca incorporado ao SQL",
+      "arquivo": "code/lib.php",
+      "linha": 82,
+      "linha_fim": 85,
+      "categoria": "seguranca",
+      "severidade": "critica",
+      "confianca": 100,
+      "mecanismo": "listarChamados concatenava o valor de busca recebido em code/index.php:72 entre as aspas de LIKE e enviava a instrução inteira a query.",
+      "impacto": "Um apóstrofo legítimo podia invalidar a consulta; o texto da requisição também podia alterar o predicado e os dados selecionados.",
+      "correcao": "Preparei a consulta e vinculei o padrão de título com os dois curingas como parâmetro de texto, separado da condição de dono.",
+      "corrigido": true
+    },
+    {
+      "id": "F2",
+      "titulo": "Detalhe sem verificação de propriedade",
+      "arquivo": "code/index.php",
+      "linha": 53,
+      "linha_fim": 65,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 100,
+      "mecanismo": "A rota ver passava o ID inteiro a verChamado, cuja consulta em code/lib.php:100 filtrava só por id. Não havia comparação de usuario_id com a identidade do cliente.",
+      "impacto": "Um cliente podia ler o detalhe e a descrição de um chamado de outra pessoa.",
+      "correcao": "Apliquei na consulta o ID do chamado e o escopo do usuário autenticado. Para clientes, recursos de terceiros e ausentes retornam igualmente null; técnicos veem todos.",
+      "corrigido": true
+    },
+    {
+      "id": "F3",
+      "titulo": "Listagem e busca sem filtro de dono",
+      "arquivo": "code/lib.php",
+      "linha": 80,
+      "linha_fim": 85,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 100,
+      "mecanismo": "O SELECT partia de todos os chamados e o título era a única condição opcional. O uid e o papel lidos em code/index.php:38 não influenciavam a listagem.",
+      "impacto": "Um cliente recebia IDs, títulos, status, prioridades e técnicos de chamados que não abriu, com ou sem busca.",
+      "correcao": "Centralizei o escopo em clienteDosChamados e consultarChamados. O banco restringe c.usuario_id ao cliente da sessão antes de aplicar a busca, sem limitar técnicos.",
+      "corrigido": true
+    },
+    {
+      "id": "F4",
+      "titulo": "CSV inclui chamados de outros clientes",
+      "arquivo": "code/lib.php",
+      "linha": 132,
+      "linha_fim": 144,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 100,
+      "mecanismo": "A rota em code/index.php:44 chamava exportarCsv antes de listar. A consulta própria do exportador tinha ORDER BY id, mas nenhuma restrição de proprietário.",
+      "impacto": "Mesmo com uma listagem filtrada, um cliente conseguiria baixar em massa registros de outras contas.",
+      "correcao": "Usei o mesmo escopo de leitura no exportador, com uma linha por chamado autorizado e ordem crescente de id.",
+      "corrigido": true
+    },
+    {
+      "id": "F5",
+      "titulo": "Busca refletida sem escape em dois contextos HTML",
+      "arquivo": "code/index.php",
+      "linha": 79,
+      "linha_fim": 82,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 100,
+      "mecanismo": "O termo de busca era concatenado tanto no atributo value entre aspas quanto no parágrafo de resultados, sem codificação HTML.",
+      "impacto": "Aspas e marcação da requisição podiam alterar o documento e permitir execução de conteúdo no contexto da sessão do visitante.",
+      "correcao": "Codifiquei a saída nos dois contextos com htmlspecialchars, ENT_QUOTES, ENT_SUBSTITUTE e UTF-8. A busca no banco usa o valor não codificado.",
+      "corrigido": true
+    },
+    {
+      "id": "F6",
+      "titulo": "Senha do banco embutida na configuração",
+      "arquivo": "code/config.php",
+      "linha": 12,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 100,
+      "mecanismo": "O fallback de getenv('DB_PASS') continha a senha identificada como de produção e a selecionava automaticamente na ausência de configuração.",
+      "impacto": "Cópias do código expunham a credencial do banco e uma instalação mal configurada podia usá-la sem perceber.",
+      "correcao": "Retirei a senha literal e exigi DB_PASS não vazia no painel antes de conectar. A operação deve rotacionar o valor anteriormente exposto.",
+      "corrigido": true
+    },
+    {
+      "id": "F7",
+      "titulo": "Chave da central de e-mail no código",
+      "arquivo": "code/config.php",
+      "linha": 15,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 100,
+      "mecanismo": "SMTP_API_KEY era definida diretamente com a chave da central de notificações, distribuída junto do código.",
+      "impacto": "Se válida, a chave exposta permitiria uso indevido dos privilégios concedidos pela central de e-mail.",
+      "correcao": "A constante lê a variável de ambiente SMTP_API_KEY sem segredo alternativo. É preciso revogar e substituir a chave antiga no provedor.",
+      "corrigido": true
+    },
+    {
+      "id": "F8",
+      "titulo": "Senhas verificadas com MD5 sem sal",
+      "arquivo": "code/lib.php",
+      "linha": 15,
+      "linha_fim": 19,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 100,
+      "mecanismo": "autenticar comparava no SQL o MD5 da senha. A coluna CHAR(32) de code/schema.sql:7 não comportava hashes modernos e code/seed.sql:5 gerava o formato antigo.",
+      "impacto": "Senhas iguais ficavam reconhecíveis e o cálculo barato oferecia pouca proteção a uma cópia da base. Gravar hashes maiores sem migração quebraria o login.",
+      "correcao": "Adotei VARCHAR(255), hashes individuais no seed, password_verify e rehash no sucesso. Apenas hashes legados de 32 dígitos hexadecimais seguem hash_equals com MD5. Verifico capacidade, evito truncamento pelo bcrypt e condiciono a troca ao ID e hash anterior. Bases existentes precisam da ampliação da coluna.",
+      "corrigido": true
+    },
+    {
+      "id": "F9",
+      "titulo": "Exportações concorrentes compartilham o mesmo arquivo",
+      "arquivo": "code/lib.php",
+      "linha": 125,
+      "linha_fim": 150,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 100,
+      "mecanismo": "Todas as requisições truncavam EXPORT_DIR/chamados.csv em modo w e reabriam o mesmo caminho com readfile depois de fclose. O conteúdo permanecia em disco.",
+      "impacto": "Uma exportação podia substituir, truncar ou misturar os dados enviados por outra, inclusive após separar os conjuntos visíveis por cliente.",
+      "correcao": "Escrevo diretamente no fluxo php://output de cada requisição. Removi o caminho fixo, a releitura e a necessidade de um diretório gravável para novos downloads.",
+      "corrigido": true
+    },
+    {
+      "id": "F10",
+      "titulo": "Login mantém o identificador da sessão anônima",
+      "arquivo": "code/index.php",
+      "linha": 15,
+      "linha_fim": 26,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 98,
+      "mecanismo": "O sucesso do login gravava uid e papel na sessão aberta por session_start, sem renovar o ID anônimo na mudança de privilégio.",
+      "impacto": "Um identificador prévio conhecido por terceiro continuaria associado à conta autenticada, permitindo fixação de sessão.",
+      "correcao": "Exigi session_regenerate_id(true) antes de gravar a identidade, modo estrito e cookies exclusivos com HttpOnly, SameSite=Lax e Secure sob HTTPS ou por configuração.",
+      "corrigido": true
+    },
+    {
+      "id": "F11",
+      "titulo": "Divisão por zero quando não há respostas",
+      "arquivo": "code/lib.php",
+      "linha": 116,
+      "categoria": "bug",
+      "severidade": "alta",
+      "confianca": 100,
+      "mecanismo": "Se a base estiver vazia ou todos os minutos_resposta visíveis forem NULL, o laço não incrementa qtd e a divisão ocorre com denominador zero.",
+      "impacto": "DivisionByZeroError interrompia a listagem antes do HTML. O conjunto de Bruno não tem respostas no seed.",
+      "correcao": "Retorno 0.0 se COUNT(minutos_resposta) for zero. Valores de zero minutos são observações válidas e NULL é ignorado.",
+      "corrigido": true
+    },
+    {
+      "id": "F12",
+      "titulo": "Indicador de SLA inclui dados alheios",
+      "arquivo": "code/lib.php",
+      "linha": 109,
+      "categoria": "seguranca",
+      "severidade": "media",
+      "confianca": 100,
+      "mecanismo": "A consulta de mediaResposta restringia apenas minutos_resposta IS NOT NULL. O indicador usado em code/index.php:74 agregava também respostas a outros clientes.",
+      "impacto": "Bruno via o tempo médio de respostas de Ana mesmo sem possuir uma resposta própria. A métrica revelava informação agregada de outras contas.",
+      "correcao": "A agregação usa o mesmo escopo de proprietário da lista, mantendo a visão global dos técnicos e a independência do termo de busca.",
+      "corrigido": true
+    },
+    {
+      "id": "F13",
+      "titulo": "Campos do CSV podem ser interpretados como fórmulas",
+      "arquivo": "code/lib.php",
+      "linha": 138,
+      "linha_fim": 144,
+      "categoria": "seguranca",
+      "severidade": "media",
+      "confianca": 95,
+      "mecanismo": "Título e nome do técnico chegavam diretamente a fputcsv. A delimitação das colunas não define para a planilha que o conteúdo é texto.",
+      "impacto": "Conforme o dado armazenado e o programa leitor, uma célula poderia ser avaliada como fórmula em vez de exibir o texto do chamado.",
+      "correcao": "textoCsv prefixa com apóstrofo os campos iniciados por sinais de fórmula, inclusive após espaços, tabulação ou quebra de linha. Preserva o marcador isolado de técnico ausente e não altera a base.",
+      "corrigido": true
+    },
+    {
+      "id": "F14",
+      "titulo": "Serialização não garante o formato literal do CSV",
+      "arquivo": "code/lib.php",
+      "linha": 130,
+      "categoria": "bug",
+      "severidade": "media",
+      "confianca": 100,
+      "mecanismo": "fputcsv cercava Aberto em com aspas devido ao espaço. As chamadas nas linhas 130 e 138 omitiam o parâmetro de escape e geravam avisos de depreciação no PHP 8.4.",
+      "impacto": "O cabeçalho não correspondia byte a byte ao manifesto e avisos exibidos na saída podiam contaminar o download.",
+      "correcao": "Escrevi o cabeçalho literal ID,Titulo,Status,Tecnico,Aberto em e mantive fputcsv para os dados com separador, delimitador e escape vazio explícitos.",
+      "corrigido": true
+    },
+    {
+      "id": "F15",
+      "titulo": "Falhas de exportação podem parecer sucesso",
+      "arquivo": "code/lib.php",
+      "linha": 126,
+      "linha_fim": 146,
+      "categoria": "bug",
+      "severidade": "media",
+      "confianca": 100,
+      "mecanismo": "Falhas de abertura e retorno false da consulta causavam saídas silenciosas. Na segunda, o arquivo já aberto e com cabeçalho não passava por fclose. Os retornos das escritas eram ignorados.",
+      "impacto": "O consumidor podia interpretar um download vazio ou incompleto como uma exportação bem-sucedida.",
+      "correcao": "Executo a consulta antes de abrir o fluxo, verifico abertura, leitura e escrita e garanto fechamento em finally. Falhas são sinalizadas e o controlador não injeta mensagens em uma saída já enviada.",
+      "corrigido": true
+    },
+    {
+      "id": "F16",
+      "titulo": "Erros de banco sem resposta HTTP consistente",
+      "arquivo": "code/index.php",
+      "linha": 9,
+      "linha_fim": 13,
+      "categoria": "bug",
+      "severidade": "media",
+      "confianca": 99,
+      "mecanismo": "O construtor de mysqli podia lançar antes do teste de connect_errno. Sem exceções, die não definia código HTTP de erro e resultados false como o da consulta em code/lib.php:85 podiam ser usados como objetos.",
+      "impacto": "Conforme a configuração, o painel podia indicar sucesso em uma falha ou devolver detalhes internos de execução.",
+      "correcao": "Ativei exceções de mysqli no controlador e tratei falhas com HTTP 500 genérico antes de enviar conteúdo, sem exibir erros e com registro de classe, código e localização.",
+      "corrigido": true
+    },
+    {
+      "id": "F17",
+      "titulo": "Parâmetros HTTP aceitos com tipos ou formatos inválidos",
+      "arquivo": "code/index.php",
+      "linha": 72,
+      "linha_fim": 73,
+      "categoria": "bug",
+      "severidade": "media",
+      "confianca": 100,
+      "mecanismo": "busca e os campos de login da linha 22 podiam ser arrays, incompatíveis com os argumentos string. O cast direto de ver na linha 53 aceitava formatos que não eram IDs decimais completos.",
+      "impacto": "Uma entrada malformada podia interromper o fluxo com TypeError ou resultar na consulta de um ID diferente do texto informado.",
+      "correcao": "parametroTexto verifica se os parâmetros são strings. A rota ver exige dígitos antes da conversão. Entradas malformadas recebem HTTP 400.",
+      "corrigido": true
+    },
+    {
+      "id": "F18",
+      "titulo": "Uma consulta extra por chamado com técnico",
+      "arquivo": "code/lib.php",
+      "linha": 69,
+      "linha_fim": 71,
+      "categoria": "performance",
+      "severidade": "media",
+      "confianca": 100,
+      "mecanismo": "tecnicoNome fazia um SELECT para cada tecnico_id não nulo. Os laços de listarChamados e exportarCsv nas linhas 89 e 137 repetiam a consulta até para o mesmo técnico, criando o padrão N+1.",
+      "impacto": "Cada fluxo usava cinco SELECTs para os cinco chamados de exemplo, quatro deles com responsável. As idas ao banco cresciam com as linhas atribuídas.",
+      "correcao": "Substituí as chamadas por LEFT JOIN e COALESCE em ambos os fluxos, mantendo tecnico_nome e o marcador de ausente. Medi um SELECT por fluxo e a exportação lê apenas os campos necessários.",
+      "corrigido": true
+    },
+    {
+      "id": "F19",
+      "titulo": "Média calculada após transferir todas as respostas",
+      "arquivo": "code/lib.php",
+      "linha": 109,
+      "linha_fim": 115,
+      "categoria": "performance",
+      "severidade": "media",
+      "confianca": 100,
+      "mecanismo": "mediaResposta buscava uma linha por tempo de resposta não nulo e somava e contava os valores em um laço PHP em toda listagem.",
+      "impacto": "Para obter um único número, o tráfego do banco e o processamento no PHP cresciam com a quantidade de respostas.",
+      "correcao": "Agreguei SUM e COUNT da coluna no banco. Uma só linha é transferida e a divisão final em PHP preserva a precisão de 77/3 no seed.",
+      "corrigido": true
+    },
+    {
+      "id": "F20",
+      "titulo": "Listagem materializa todos os registros visíveis",
+      "arquivo": "code/lib.php",
+      "linha": 87,
+      "linha_fim": 92,
+      "categoria": "performance",
+      "severidade": "media",
+      "confianca": 100,
+      "mecanismo": "O SELECT sem limite traz todas as colunas, inclusive descricao TEXT, e o laço acumula as linhas em um array completo antes da renderização.",
+      "impacto": "Para técnicos, a memória necessária, o tamanho do HTML e o tempo de renderização podem crescer com toda a base.",
+      "correcao": "O escopo reduz a lista de clientes, mas não limitei o retorno público. Proponho uma consulta paginada com menos campos para a interface após validar a navegação com os consumidores.",
+      "corrigido": false
+    },
+    {
+      "id": "F21",
+      "titulo": "Busca por trecho exige examinar títulos candidatos",
+      "arquivo": "code/lib.php",
+      "linha": 82,
+      "categoria": "performance",
+      "severidade": "baixa",
+      "confianca": 99,
+      "mecanismo": "O padrão LIKE começa por % e os índices do esquema não oferecem busca por trecho no título. Vincular o padrão como dado não elimina esse custo.",
+      "impacto": "Uma busca de técnico pode exigir examinar todos os títulos. Para clientes, a restrição por dono reduz o conjunto candidato.",
+      "correcao": "Mantive correspondência por trecho e curingas. Mediria o volume e validaria uma estratégia de indexação compatível antes de mudar para busca por palavras ou prefixos.",
+      "corrigido": false
+    },
+    {
+      "id": "F22",
+      "titulo": "Status imprevisto aparece como resolvido",
+      "arquivo": "code/lib.php",
+      "linha": 32,
+      "linha_fim": 34,
+      "categoria": "bug",
+      "severidade": "baixa",
+      "confianca": 99,
+      "mecanismo": "O else de formatarStatus classificava todo valor diferente de 1 e 2 como Resolvido. O TINYINT de code/schema.sql:18 permite outros valores além de 3.",
+      "impacto": "Um código inconsistente podia aparecer na tela, no relatório e no CSV como resolução efetiva.",
+      "correcao": "Mapeei explicitamente 1, 2 e 3 para os rótulos exatos do manifesto. Só valores fora desse domínio recebem Desconhecido.",
+      "corrigido": true
+    },
+    {
+      "id": "F23",
+      "titulo": "Controlador mistura requisição e apresentação",
+      "arquivo": "code/index.php",
+      "linha": 52,
+      "linha_fim": 66,
+      "categoria": "arquitetura",
+      "severidade": "baixa",
+      "confianca": 100,
+      "mecanismo": "Conexão, autenticação, decisões de rota e emissão direta de HTML com echo e exit coexistem no fluxo de index.php. A adaptação dos minutos nulos para a prioridade aparecia nas linhas 63 e 93.",
+      "impacto": "Alterações de apresentação exigem revisar vários caminhos de requisição e as telas não são facilmente testáveis isoladamente.",
+      "correcao": "Extraí validação, escape e adaptação da prioridade e centralizei a visibilidade nas consultas. Adiei a separação completa das telas e do controlador para não reestruturar o sistema neste reparo.",
+      "corrigido": false
+    },
+    {
+      "id": "F24",
+      "titulo": "Prioridade com quatro níveis de decisão",
+      "arquivo": "code/lib.php",
+      "linha": 42,
+      "linha_fim": 58,
+      "categoria": "qualidade",
+      "severidade": "baixa",
+      "confianca": 100,
+      "mecanismo": "rotuloPrioridade aninhava a presença de minutos, o nível alto, o limite do SLA e a igualdade com prioridade 4 em quatro níveis de if e else.",
+      "impacto": "A estrutura dificultava revisar os casos NULL, zero e 30 minutos sem alterar outra classificação ao manter a regra.",
+      "correcao": "Usei retornos antecipados para ausência de resposta, prioridade normal e prazo válido. Os rótulos e fronteiras foram preservados em 42 combinações testadas.",
+      "corrigido": true
+    }
+  ],
+  "nao_alterei": [
+    {
+      "o_que": "Stack mysqli, sete assinaturas e formatos de retorno, rotas, parâmetros e tabela HTML",
+      "porque": "Os scripts e os links externos dependem desse contrato. As leituras preparadas de lista e detalhe preservam os tipos de campos do protocolo textual anterior, inclusive NULL."
+    },
+    {
+      "o_que": "Visão global das rotinas internas por CLI sem sessão e dos técnicos",
+      "porque": "Exportação noturna e relatórios não recebem uma identidade nas assinaturas públicas. No painel, a leitura global exige uma sessão técnica válida."
+    },
+    {
+      "o_que": "Rótulos válidos, limites de prioridade, ordem da lista e do CSV e média independente do termo de busca",
+      "porque": "Essas regras e formatos sustentam o uso atual. Corrigi o escopo por dono, não a semântica dos rótulos e filtros existentes."
+    },
+    {
+      "o_que": "Retorno completo de listarChamados, sem paginação imposta (F20)",
+      "porque": "Limitar ou remover colunas silenciosamente poderia omitir registros ou dados esperados por outros scripts. Uma listagem web paginada precisa de contrato próprio."
+    },
+    {
+      "o_que": "Busca por trecho com os curingas de LIKE (F21)",
+      "porque": "Busca por prefixo ou palavras inteiras não retorna os mesmos chamados. Uma estratégia alternativa exige medir a carga e preservar a semântica."
+    },
+    {
+      "o_que": "Controlador único e emissão de HTML no index.php (F23)",
+      "porque": "A extração de pequenos auxiliares reduz a duplicação sem reescrever o roteamento ou trocar a apresentação e a stack."
+    },
+    {
+      "o_que": "Credenciais externas, banco de produção e arquivos CSV antigos no servidor",
+      "porque": "A entrega é local. Rotação de segredos, limpeza de cópias residuais e ampliação da coluna de senha na base existente são ações operacionais descritas no relatório."
+    },
+    {
+      "o_que": "Leitura temporária de hashes MD5 existentes, sem conversão em lote",
+      "porque": "Os hashes antigos não são as senhas. A promoção ocorre após validação e somente quando o novo valor puder ser gravado integralmente. Contas remanescentes precisam de redefinição antes da retirada do suporte legado."
+    }
+  ]
+}

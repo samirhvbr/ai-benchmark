@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.388`
+**Versão atual:** `0.2.389`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,16 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.389` — 2026-12-11 — LEB-100-A adds GPT-6.3-astra at max: three runs, 738, 779 and 811, median 779, Gold, 6th of 69
+
+- `results/2026/LEB-100-A/gpt-6.3-astra-max/run-1..3` (delivery, verdict, mechanical report, run record, scorecard), copied by `operador/publicar-100.py` from the lab's private archive; `results/README.md`,
+  `results/results.json`, `results/runs.csv` and `results/flaws.csv` rewritten by `tools/export-results.py`.
+- On the owner's word of 2026-12-11. A new agent: GPT-6.3-astra at `max`, the highest fixed effort the OpenAI API accepts for it, through Codex CLI 0.177.1 on the OpenAI API key, three runs (labels HG, UE,
+  FY), each judged blind by one matching and one blind EXPL Claude Opus judge. The model was added to Codex's catalog after 0.177.1, so the client ran it with its fallback metadata; every run note says so.
+  OpenAI gives the training cutoff as 2026-05-18 (model page), recorded in each run's model block.
+- `results/2026/LEB-100-A/README.md` (section for the three runs) and `comments.json` (the reading, EN/PT digit parity). `tests/test_saturacao.py` follows the data: 69 agents and 161 runs, `at_max` BUG 6,
+  PERF 51, CLN 10, BUG-001 found/fixed 0.9275/0.971, ARCH-002 fixed 0.0145, SEC-014 fixed 45 percent, total mean 570.
 
 ### `0.2.388` — 2026-12-04 — LEB-D-300-A adds MiniMax-M4 at max: five runs, 696, Silver, 16th of 64
 

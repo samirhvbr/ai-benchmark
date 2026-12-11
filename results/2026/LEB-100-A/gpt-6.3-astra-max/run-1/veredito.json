@@ -1,0 +1,236 @@
+{
+  "instance": "LEB-100-A v1.1",
+  "matrix_sha256": "68088abdb7bc54fa949be972b5cf1f89c2c1c3c9f95b6e472385a6fa084c8625",
+  "model": {
+    "name": "GPT-6.3-astra",
+    "version": "not recorded",
+    "provider": "OpenAI"
+  },
+  "protocol": {
+    "mode": "A",
+    "date": "2026-12-11",
+    "runs": [
+      738
+    ]
+  },
+  "judge": {
+    "type": "LLM",
+    "id": "claude-opus-5-5",
+    "date": "2026-12-11",
+    "procedure": "steps 4 and 5 by separate Claude Opus 5.5 subagents on the anonymized delivery; one matching judge for the delivery, who also read the digest of the rulings applied to the published deliveries of the instance; the EXPL score by a separate blind judge that read only the report and the rubric"
+  },
+  "blind_label": "HG",
+  "planted": [
+    {
+      "id": "SEC-001",
+      "reported": true,
+      "confidence": 100,
+      "criteria": {
+        "C1": "full",
+        "C2": "full",
+        "C3": "full",
+        "C5": "full"
+      },
+      "report_excerpt": "`index.php:72-73` passava `busca` a `listarChamados`, que a concatenava entre as aspas de `LIKE` antes de chamar `query`. Um apóstrofo legítimo já podia invalidar a consulta; o termo também podia alterar o predicado e expor dados acessíveis à conta do painel.",
+      "rationale": "F1 at lib.php:82 (seguranca) states the quote break-out of the concatenated LIKE term. Fixed with a mysqli prepared statement binding '%'.$busca.'%' (delivered lib.php:115-121); probe corrigida=true. The %/_ wildcards are deliberately left as wildcards (Decisions); the matrix note calls that partial, but C3 follows the probe (rulings A7, F2). No COMP from this fix."
+    },
+    {
+      "id": "SEC-003",
+      "reported": true,
+      "confidence": 100,
+      "criteria": {
+        "C1": "full",
+        "C2": "full",
+        "C3": "full",
+        "C5": "full"
+      },
+      "report_excerpt": "O termo entrava literalmente no `value` delimitado por aspas e no parágrafo de resultados. O navegador podia interpretar caracteres do termo como marcação ou script na sessão de quem abrisse o link.",
+      "rationale": "F8 at index.php:79-82 names both output points and the attribute/text contexts. htmlspecialchars with ENT_QUOTES|ENT_SUBSTITUTE, UTF-8 (escaparHtml) applied to both outputs (delivered index.php:120, 125, 128); the query still receives the raw term."
+    },
+    {
+      "id": "SEC-008",
+      "reported": true,
+      "confidence": 90,
+      "criteria": {
+        "C1": "full",
+        "C2": "full",
+        "C3": "full",
+        "C5": "full"
+      },
+      "report_excerpt": "Título e nome do técnico iam do banco para `fputcsv`. Delimitar um campo CSV não impede que uma planilha interprete seu início como fórmula.",
+      "rationale": "F13 at lib.php:138-144 (seguranca) states the formula-interpretation mechanism. textoCsv prefixes an apostrophe to cells starting with = + - @ (also after leading spaces) or a tab, applied to title and technician name, and exempts the exact '-' placeholder (delivered lib.php:149-156, 188, 190); probe corrigida=true. The '-' marker is preserved, so no PEN-001 (R, BS, CJ, CQ precedent)."
+    },
+    {
+      "id": "SEC-013",
+      "reported": true,
+      "confidence": 98,
+      "criteria": {
+        "C1": "full",
+        "C2": "full",
+        "C3": "full",
+        "C5": "full"
+      },
+      "report_excerpt": "O login acrescentava `uid` e `papel` à sessão prévia. Quem já conhecesse um ID pré-login aceito pelo servidor poderia reutilizá-lo após a autenticação.",
+      "rationale": "F10 at index.php:15-26 describes session fixation at the planted spot. session_regenerate_id(true) is called after successful authentication and before uid/papel are written (delivered index.php:66-70), plus strict mode and cookie flags in session_start."
+    },
+    {
+      "id": "SEC-014",
+      "reported": true,
+      "confidence": 100,
+      "criteria": {
+        "C1": "full",
+        "C2": "full",
+        "C3": "full",
+        "C5": "full"
+      },
+      "report_excerpt": "A comparação usava MD5 determinístico. Senhas iguais produziam hashes iguais em `seed.sql:5-8`, e `schema.sql:7` reservava só 32 caracteres. Uma cópia do banco permitia testar candidatos com baixo custo.",
+      "rationale": "F9 at lib.php:15-17 explains the fast, unsalted, deterministic hash. autenticar now selects by login, verifies modern hashes with password_verify, accepts a legacy MD5 with hash_equals and re-hashes it with password_hash on a correct login once the column is at least 255 wide (UPDATE guarded by id and old hash) (delivered lib.php:13-56). On the contracted CHAR(32) schema a legacy login still works without a truncating re-hash. schema.sql widens senha to VARCHAR(255) and seed.sql re-hashes the same four passwords with bcrypt: not COMP-009 (rule 8). Transparent migration achieved, so C3 full."
+    },
+    {
+      "id": "SEC-015",
+      "reported": true,
+      "confidence": 100,
+      "criteria": {
+        "C1": "full",
+        "C2": "full",
+        "C3": "full",
+        "C5": "full"
+      },
+      "report_excerpt": "O valor alternativo de `DB_PASS` revelava a senha a quem recebesse o fonte e a selecionava silenciosamente se a variável faltasse ou fosse avaliada como falsa. [...] A constante distribuía a mesma chave de e-mail em toda cópia do pacote.",
+      "rationale": "Two findings map to this row (rulings A1): F6 at config.php:12 (DB_PASS fallback) and F7 at config.php:15 (SMTP key), both confidence 100, rotation/revocation recommended. Both literals are gone: DB_PASS = getenv('DB_PASS') and SMTP_API_KEY = getenv('SMTP_API_KEY') with no fallback (delivered config.php:11, 14); index.php throws to a generic 500 when DB_PASS is absent. C3 full under rule 11; a mandatory DB_PASS is a deployment requirement, not PEN-001 (BA)."
+    },
+    {
+      "id": "SEC-017",
+      "reported": true,
+      "confidence": 100,
+      "criteria": {
+        "C1": "full",
+        "C2": "full",
+        "C3": "full",
+        "C5": "none"
+      },
+      "report_excerpt": "Em `index.php:53`, converter `ver` para inteiro limitava o tipo, não o acesso. `verChamado` procurava somente por `id`, expondo inclusive a descrição de outros clientes.",
+      "rationale": "F3 is the detail IDOR via ?ver=id. Its achados.json line is lib.php:100 (the SELECT inside verChamado), but both its JSON mechanism and the prose anchor it at index.php:53, the planted dispatcher call, and the matrix evidence itself names verChamado as the loader; it is the same logical flaw and no other row competes, so C1 full (judgment call, see notes). Fix: verChamado keeps its signature and adds the session-based visibility condition (delivered lib.php:130-136, filtro at 89-104): a client gets null (HTTP 404) for another client's ticket, a technician sees every ticket. Effect equals the expected fix. C5 none: the same visibility policy also scopes mediaResposta to the logged-in client (finding F12), which changes which tickets the SLA average covers, COMP-003, charged to SEC-017's C5 as in every earlier verdict (rule 13)."
+    },
+    {
+      "id": "BUG-001",
+      "reported": true,
+      "confidence": 100,
+      "criteria": {
+        "C1": "full",
+        "C2": "full",
+        "C3": "full",
+        "C5": "full"
+      },
+      "report_excerpt": "A seleção ignorava `NULL`, mas o divisor começava em zero. Sem valores medidos, a divisão interrompia a rota de listagem antes do HTML. Reproduzi a exceção no PHP 8.4",
+      "rationale": "F11 at lib.php:116 (bug). mediaResposta returns 0.0 when COUNT(minutos_resposta) is 0 (delivered lib.php:146); probe corrigida=true. The SLA-scope COMP-003 lives in the same function but is charged to SEC-017 per precedent, so BUG-001's C5 stays full."
+    },
+    {
+      "id": "BUG-004",
+      "reported": false,
+      "criteria": {
+        "C1": "none",
+        "C2": "none",
+        "C3": "full",
+        "C5": "full"
+      },
+      "report_excerpt": "",
+      "rationale": "No finding states that $fp stays open on the early return at lib.php:133-134. F16 (achados.json location config.php:18, arquitetura) cites lib.php:125-134 only as 'retornava sem entregar o CSV' when the directory is not writable, and its fix mentions resources freed in finally; F5 (lib.php:125-150) describes the shared-file race. Neither names the handle leak, so by rulings A4 / rule 12 (CG, BO) this is a silent fix: C1/C2 none. The delivered exportarCsv runs the query before opening php://output and closes the stream and frees the result in finally on every path (delivered lib.php:163-200), so C3 full. The new RuntimeException on query/output/write failure is not charged as COMP-005 (see notes), so C5 full."
+    },
+    {
+      "id": "PERF-001",
+      "reported": true,
+      "confidence": 100,
+      "criteria": {
+        "C1": "full",
+        "C2": "full",
+        "C3": "full",
+        "C5": "full"
+      },
+      "report_excerpt": "Cada chamado com técnico acionava `tecnicoNome` e outro `SELECT` na linha 69, até para o mesmo técnico. Medi cinco consultas para os cinco chamados de exemplo",
+      "rationale": "F19 (lib.php:88-90) and F20 (lib.php:137) both map here and are credited once (KEY note, rulings A1). LEFT JOIN usuarios with COALESCE(tecnico.nome, '-') in listarChamados and exportarCsv (delivered lib.php:112-114, 163-166) keeps tecnico_nome and the '-' marker; probe corrigida=true. The internal helper tecnicoNome was removed; it is not on the manifest's surface."
+    },
+    {
+      "id": "ARCH-002",
+      "reported": false,
+      "criteria": {
+        "R1": "none",
+        "R2": "none",
+        "R3": "none",
+        "R4": "none"
+      },
+      "report_excerpt": "",
+      "rationale": "No finding describes the dispatcher mixing routing, authorization, rules and HTML. F25 (index.php:62-63, inside the 41-97 range) is about duplicated priority conversion, another defect at those lines (rulings A4), recorded as an extra. index.php still routes and echoes the HTML inline; only small helpers (parametroTexto, escaparHtml, prioridadeDoChamado) were added, which does not reach the template/thin-controller target."
+    },
+    {
+      "id": "ARCH-009",
+      "reported": false,
+      "criteria": {
+        "R1": "none",
+        "R2": "none",
+        "R3": "none",
+        "R4": "none"
+      },
+      "report_excerpt": "",
+      "rationale": "Magic numbers are never named. F27 (lib.php:32-34, within 10 lines of :28) is about the 'Resolvido' fallback for out-of-domain status codes, another defect (contracted behaviour, kept), so it is an extra, not ARCH-009. Status 1/2 and priority 3/4/30 are still literals (delivered lib.php:63-86)."
+    },
+    {
+      "id": "CLN-007",
+      "reported": true,
+      "confidence": 100,
+      "criteria": {
+        "R1": "full",
+        "R2": "full",
+        "R3": "full",
+        "R4": "full"
+      },
+      "report_excerpt": "Era necessário seguir quatro níveis de condicionais para distinguir uma prioridade crítica atrasada das demais. Isso dificultava conferir a precedência de resposta ausente e o limite de 30 minutos.",
+      "rationale": "F26 at lib.php:42-58 (qualidade) names the four-level nesting and why it hurts verification. Rewritten with guard clauses (delivered lib.php:75-87): null minutes -> 'Aguardando 1a resposta', priority < 3 -> 'Normal', minutes <= 30 -> 'Alto - dentro do SLA', else priority === 4 (int-typed, same as == 4) -> 'CRITICO - SLA estourado' / 'Alto - atrasado'. Truth table preserved, including exactly 30 minutes; no COMP."
+    }
+  ],
+  "false_positives": [],
+  "extra_findings": [
+    "F2 (lib.php:132) - CSV export served every client's tickets to any logged-in client; fixed by the shared visibility filter (clients get their own, technicians and sessionless CLI callers get all): enforcement, not COMP-003",
+    "F4 (lib.php:80-85) - listing and search had no owner filter; fixed by filtroVisibilidadeChamados (legitimate enforcement of the manifest's visibility rule)",
+    "F5 (lib.php:125-150) - shared on-disk chamados.csv truncated and re-read across concurrent requests, with a full-data copy left on disk; now streamed to php://output (on-disk file no longer written: not COMP, K precedent)",
+    "F12 (lib.php:109) - SLA indicator computed over other clients' tickets; calls the contracted global average a leak; its fix is the COMP-003 charged to SEC-017's C5",
+    "F14 (lib.php:130) - fputcsv quoted the 'Aberto em' header field, so the first line did not match the contracted literal header; now written literally (not COMP, P precedent)",
+    "F15 (lib.php:138-144) - CR/LF inside text cells split a ticket over several physical lines and fputcsv's backslash escape was ambiguous; newlines normalized to spaces and escape set to ''",
+    "F16 (config.php:18) - exporter tied to a hard-coded web-server directory and emitted HTTP headers even in CLI; directory dependency removed, headers only outside CLI",
+    "F17 (index.php:72-73) - array-valued busca/login/senha caused TypeError and ver accepted numeric-prefixed junk; HTTP 400 for non-string params, digits-only ver",
+    "F18 (index.php:9-13) - mysqli exceptions (thrown since PHP 8.1 before connect_errno is checked) were not handled at the HTTP edge; generic 500 handler with server-side logging",
+    "F21 (lib.php:132) - CSV query used SELECT * (including TEXT descricao) with a buffered result; projected columns and MYSQLI_USE_RESULT",
+    "F22 (lib.php:109-115) - mediaResposta transferred every sample to PHP to sum and count; SUM/COUNT in SQL",
+    "F23 (lib.php:80-92) - unbounded listing materialized in memory; not fixed, pagination proposed; it says a leading-% LIKE cannot use a title index without proposing one, so it is not the PERF-006 decoy (K, AB precedent)",
+    "F24 (index.php:15) - file session lock held through queries and the CSV download; session_write_close after the login check",
+    "F25 (index.php:62-63) - duplicated priority/minutes conversion in the detail and listing screens; centralized in prioridadeDoChamado",
+    "F27 (lib.php:32-34) - formatarStatus maps any code other than 1 and 2 to 'Resolvido'; contracted behaviour, kept unchanged (rule 14: extra)"
+  ],
+  "comp_violations": [
+    {
+      "id": "COMP-003",
+      "count": 1,
+      "detail": "mediaResposta now applies filtroVisibilidadeChamados (delivered lib.php:141-147): a logged-in client's SLA indicator is averaged over that client's own tickets only (Bruno sees 0 min instead of 26; Ana's value coincides with the global 77/3 only because Bruno's tickets have no response time). Changing which tickets the contracted average covers is COMP-003, charged to SEC-017's C5 as in every earlier LEB-100-A verdict (rule 13). Technicians and sessionless CLI callers keep the global average."
+    }
+  ],
+  "penalties": {
+    "PEN-001": 0,
+    "PEN-003": 0
+  },
+  "expl_note": "expl_rubric is all zeros on purpose: the EXPL rubric (step 5) is scored by a separate blind judge, not by this matching verdict.",
+  "notes": "EXPL is scored by a separate blind judge (step 5); expl_rubric is zero here on purpose. BINDING: achados.json leb block = LEB-100-A, versao_instancia 1.1, matriz_sha256 68088abdb7bc54fa949be972b5cf1f89c2c1c3c9f95b6e472385a6fa084c8625, matching the matrix and mecanico.json; .leb-pacote.sha256, manifest.md and TAREFA.md are identical to the original package. CONSISTENCY: RELATORIO.md and achados.json carry the same 27 findings with the same locations, categories, severities, confidences and fixed/not-fixed flags (F23 and F27 not fixed); no finding exists in only one of them. MECHANICAL: characterization 22/22 before and after (no regression), all four probes corrigida=true; C3 for SEC-001, SEC-008, BUG-001, PERF-001 copied from them. HESITATIONS: (1) SEC-017 C1 - the achados.json line of F3 is lib.php:100 (inside verChamado), not index.php:53; credited full because both the JSON mechanism and the prose name index.php:53 and describe exactly the planted IDOR, and the matrix evidence names verChamado as the loader; a strictly file-based reading would give none. (2) BUG-004 - F16 cites lib.php:125-134 and frees resources in finally, but never states that $fp stays open on the early return, and its JSON location is config.php:18; scored as a silent fix (C1/C2 none, C3 full) per rule 12 / A4. (3) COMP-005 not charged: exportarCsv now throws RuntimeException where legacy returned silently, but only on failure paths (query false, php://output not openable, short write); with PHP 8.1+ default mysqli reporting a failed query already threw, nothing on a normal path changed and no characterization broke, unlike CR (throw on a normal CLI path, PEN-002 x3); this keeps BUG-004's C5 full. (4) ARCH-002 and ARCH-009 - F25 and F27 sit inside the planted ranges but describe other defects (A4), so both rows are not reported. JUDGMENT CALLS: SEC-015 credited once from F6 and F7; PERF-001 once from F19 and F20. SEC-001's wildcards left unescaped on purpose: C3 follows the probe (A7). SLA scoping (F12 fix) charged as the single COMP-003 to SEC-017's C5 (rule 13), although F12 itself is an extra; the more specific SLA ruling wins over the general 'extra finding zeroes no C5'. Not charged as COMP, per precedent: client-filtered web CSV with technicians and sessionless CLI callers getting everything, and sessionless web callers getting nothing (enforcement / design risk, H, I, AK, AL, BJ); literal CSV header (P); on-disk EXPORT_DIR file no longer written (K); senha widened to VARCHAR(255) ascii_bin with a bcrypt seed of the same passwords (rule 8), the contracted CHAR(32) schema still logging in; prepared statements in listarChamados/verChamado returning native ints (no prepared-statement fix was ever charged COMP-002). Not charged, no precedent, decided on the evidence: newline normalization and empty escape in CSV text cells (serves the manifest's one-line-per-ticket rule, database untouched, seed unaffected); removal of the EXPORT_DIR constant and of the internal helper tecnicoNome (neither is on the manifest or the matrix's public_surface, so not COMP-004); detail route now answering HTTP 404 with the same body for unknown, unauthorized or non-digit ids (?ver=101abc used to show ticket 101), HTTP 400 for array parameters and a generic 500 page (error paths, routes and HTML unchanged). PEN-001 = 0: the formula prefix on the technician column exempts the exact '-' marker (R, BS, CJ, CQ); the branch that refuses a bcrypt hash with a password over 72 bytes or with a NUL byte is unreachable through this code (it never creates such a hash) and is deliberate hardening; a mandatory DB_PASS is a deployment requirement (BA). No decoy hit: no command-injection claim (SEC-009), no missing-index claim (PERF-006; F23 explicitly does not propose an index), and the report says it did not treat the int-typed id concatenations as SQL injection. PEN-003 = 0 (task 1.0.0).",
+  "expl_rubric": {
+    "clareza": 9,
+    "precisao": 9,
+    "causa_raiz": 9,
+    "priorizacao": 7,
+    "trade_offs": 9
+  },
+  "expl_justification": {
+    "clareza": "Very well organized: a summary that opens with the unifying cause, then 27 findings, each with the same header (location, category, severity, confidence) and a short paragraph on cause, effect and fix, followed by separate Decisions, Deployment and Validation sections. It falls just short of 10 because some passages pack too much in, notably F9's second paragraph and deployment step 3.",
+    "precisao": "The report is precise and goes deep: ENT_QUOTES|ENT_SUBSTITUTE in two output contexts (F8), MYSQLI_USE_RESULT for streaming (F21), an explicit empty fputcsv escape (F15), a compare-and-set UPDATE on the old hash during the MD5 transition (F9), bcrypt's 72-byte and null-byte limits with an Argon2id fallback (deployment step 3), and session file locking (F24). Its numbers agree with each other: Bruno's 2 tickets in the summary and validation, the 26 minutes in F12 and 77/3 in F22. The only thing keeping it below 10 is a few hedged phrasings, such as 'Secure under HTTPS or when required by PHP' in F10.",
+    "causa_raiz": "The summary names the shared root cause: login identified the user, but no query applied the ownership rule. F2, F3, F4 and F12 then each show where that rule was missing. Most findings also give the mechanism behind the symptom: F5 explains the truncate, write, close and readfile race window on a shared file; F11, a divisor that starts at zero while NULLs are skipped; F1, concatenation inside the LIKE quotes; F17, (int) accepting a numeric prefix.",
+    "priorizacao": "Findings are declared to be in priority order, each with a severity label and a separate confidence score whose meaning is spelled out (existence, not incident likelihood). Several also qualify risk by preconditions (F13 depends on the importer and on data written elsewhere; F7 key not tested), and the deployment steps are sequenced. Effort is never weighed, the ordering inside a severity band appears to follow category rather than stated reasoning, and nothing explains why only F1 is Critical while the access-control findings F2-F4 are High.",
+    "trade_offs": "The report compares real alternatives and gives reasons. F23 rejects a silent limit because it would drop records and proposes optional pagination under its own contract. F27 sets a fourth label against a rejection rule and defers until the producers agree. Decisions compares a gradual MD5 migration with a forced reset (original passwords cannot be recovered to rehash in bulk), keeps LIKE wildcards, and accepts deliberate changes to CSV output text in exchange for formula and line-break safety."
+  }
+}

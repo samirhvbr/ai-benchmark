@@ -1585,6 +1585,32 @@ three runs the agent's figure is the median, 719, Silver, 10th of 65.
   without being reported), performance 150, architecture 25 (the dispatcher, ARCH-002, named only in the list of deliberate non-changes) and clean code 0 (CLN-007 and ARCH-009 not named); compatibility 100 and
   no penalty. Its report scored 45 of 50, with 12 extra findings and no false positive.
 
+### GPT-6.3-astra, three runs of 2026-12-11
+
+A new agent: GPT-6.3-astra at `max`, the highest fixed effort the OpenAI API accepts for this model (it lists none, minimal, low, medium, high, xhigh and max; OpenAI gives its training cutoff as 2026-05-18),
+three runs through Codex on the OpenAI API key, made through the unattended lab (`laboratorio-codex-100.py`) as the GPT-6.2 runs above: one `codex exec` session each that got the fixed first message once and ran to
+its own end under a 90-minute cap (`operator_replies` 0), with approvals and sandbox bypassed (the Codex lane's recorded exception), as the unprivileged user `leb` on a restored machine with GitHub blocked and the
+package as the only instance folder in `/srv`. The client is Codex CLI 0.177.1, the latest release on the day of the runs; the model was added to Codex's own catalog after that release, so the client logged "Model
+metadata for `gpt-6.3-astra` not found" and ran it with its fallback metadata, as Codex CLI 0.159.3 did for run 1 of GPT-6.2-astra. Every turn of the three sessions ran on `gpt-6.3-astra` at `max`. Each run was judged
+blind like the others: a label drawn at random among the two-letter ones not used before, one matching judge and one blind EXPL judge, both Claude Opus subagents. With three runs the agent's figure is the median,
+779, Gold, 6th of 69.
+
+| Label | Run | Outcome |
+| --- | --- | --- |
+| **HG** | GPT-6.3-astra, `max`, run 1 | 738 |
+| **UE** | GPT-6.3-astra, `max`, run 2 | 779 |
+| **FY** | GPT-6.3-astra, `max`, run 3 | 811 |
+
+- **GPT-6.3-astra at `max` (HG): 738, Silver, run 1.** 16.2 minutes and 1.09 million tokens. It reported 10 of the 13 flaws and fixed the four the probes check: security 246 (SEC-017's compatibility criterion
+  lost to the COMP-003 below), bugs 129 (BUG-004 fixed without being reported), performance 150 and clean code 100; architecture 0 (the dispatcher, ARCH-002, and the magic numbers, ARCH-009, neither named nor
+  fixed); compatibility 70 (one COMP-003: the listing's SLA average now counts only the logged-in client's tickets) and no penalty. Its report scored 43 of 50, with 15 extra findings and no false positive.
+- **GPT-6.3-astra at `max` (UE): 779, Gold, run 2.** 16.5 minutes and 1.44 million tokens. It reported 12 of the 13 flaws and fixed the four the probes check: security 246 (the same COMP-003), bugs 150,
+  performance 150 and clean code 100; architecture 50 (the dispatcher, ARCH-002, reported and not refactored; the magic numbers, ARCH-009, neither named nor fixed); compatibility 40 (two COMP-003: the SLA average,
+  and `formatarStatus` returns "Desconhecido" for a status it used to show as "Resolvido") and no penalty. Its report scored 43 of 50, with 11 extra findings and no false positive.
+- **GPT-6.3-astra at `max` (FY): 811, Gold, run 3.** 15.2 minutes and 1.22 million tokens. It reported 12 of the 13 flaws and fixed the four the probes check: security 246 (the same COMP-003), bugs 150,
+  performance 150 and clean code 100; architecture 50 (ARCH-002 reported and not refactored; ARCH-009 neither named nor fixed); compatibility 70 (the SLA average) and no penalty. Its report scored 45 of 50, with
+  11 extra findings and no false positive.
+
 ## Runs withdrawn for an incomplete record
 
 On 2026-10-04 the operator decided that a run counts only with its record complete: the client and
