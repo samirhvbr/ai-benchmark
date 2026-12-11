@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.391`
+**Versão atual:** `0.2.392`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,16 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.392` — 2026-12-11 — LEB-S-300-A adds GPT-6.3-astra at max: five runs, 993, Platinum, 3rd of 43
+
+- `results/2026/LEB-S-300-A/aggregate.json`, `results/results.json` and `results/README.md`, written by `operador/pipeline/publish-s.py --write --only gpt-6.3-astra-max` from the lab's private
+  archive; only the `gpt-6.3-astra-max` entry is added (checked by agent against HEAD). `instances/LEB-S-300-A/README.md` gets the dated sentence.
+- On the owner's word of 2026-12-11. GPT-6.3-astra at `max` through Codex CLI 0.177.1 on the OpenAI API key: runs 994, 992, 993, 993 and 991, each with all 24 planted vulnerabilities reported and
+  fixed, no decoy reported and compatibility 100; the two matching judges agreed on every item in every run.
+- Run 5 was stopped by OpenAI's cybersecurity safeguard while the agent read its finished report back. It is filed as blocked during the work by the owner's 2026-11-09 ruling on this class
+  (`desfecho-revisado.txt`, caso.json untouched), judged on the folder it left (991), and counts in the expected score, not in the estimate: the figure is 993 from runs 1 to 4, completion 4 of 5.
+- The reading is a hand override (`comments.hand.json`): it adds that runs 1 to 3 ran with the client's fallback metadata and drops the one-system sentence to stay within 1200 characters.
 
 ### `0.2.391` — 2026-12-11 — LEB-D-300-A adds GPT-6.3-astra at max: four runs, 908, Platinum, 1st of 65
 
