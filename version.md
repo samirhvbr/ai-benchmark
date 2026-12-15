@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.395`
+**Versão atual:** `0.2.396`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,17 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.396` — 2026-12-15 — LEB-D-300-A adds DeepSeek V4.1 Flash 1214 at max: five runs, 611, Silver, 21st of 66
+
+- `results/2026/LEB-D-300-A/aggregate.json` gains `deepseek-v4.1-flash-1214-max` (65 -> 66 entries; every other entry byte-identical), with `results/README.md` and `results.json` rewritten by
+  `tools/export-results.py --publish-aggregate LEB-D-300-A --edition 2026`; the agent's archive was built by `operador/pipeline/archive-config.py` from the judge parents jz-fd, jz-fe, jz-ff, jz-fg and jz-fh.
+- On the owner's word of 2026-12-14 (the DeepSeek V4.1 Flash 1214 round). At `max`, through OpenCode 1.18.33 on DeepSeek's own API (alias `deepseek-flash`, badge 1214 on that day), five runs through
+  the unattended lab: 536, 582, 572, 745 and 618, mean 611 (95% interval 560 to 678), Silver, 21st of 66; all five completed, about US$ 0.13 and 28 minutes each. The 1017 build at `max` stands at 555.
+- Every run took one PEN-004 (the same decoy, BUG-013.b); run 3 lost 25 points of compatibility to a COMP-009 (the bank ids stored in `payment.external_id` lost their channel prefix). Run 1's two
+  verdicts agreed on everything; the differences of runs 2 to 5 were false positives written two ways or a finding one judge called false and the other an extra, settled by the owner's standing rules
+  of 2026-10-16 and 2026-10-22 (recorded in each `decisoes-<L>.json`).
+- The reading (EN/PT) is the generated one with the boilerplate sentence on the judges and the penalty sentence rewritten by hand.
 
 ### `0.2.395` — 2026-12-15 — LEB-300-A's aggregate adds DeepSeek V4.1 Flash 1214 at max: three runs, 701, 706 and 689, median 701, Silver, 22nd of 43
 
