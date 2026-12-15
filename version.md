@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.394`
+**Versão atual:** `0.2.395`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,16 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.395` — 2026-12-15 — LEB-300-A's aggregate adds DeepSeek V4.1 Flash 1214 at max: three runs, 701, 706 and 689, median 701, Silver, 22nd of 43
+
+- `results/2026/LEB-300-A/aggregate.json` gains `deepseek-v4.1-flash-1214-max` (42 -> 43 agents; every other entry byte-identical), with `results/README.md` and `results.json` rewritten by
+  `tools/export-results.py --publish-aggregate LEB-300-A --edition 2026` from a stage tree of the published agents plus the new one.
+- On the owner's word of 2026-12-14 (the DeepSeek V4.1 Flash 1214 round). At `max`, through OpenCode 1.18.33 on DeepSeek's own API (alias `deepseek-flash`, badge 1214 on that day), three runs through
+  the unattended lab: 701, 706 and 689, median 701, Silver, 22nd of 43; 21 of the 36 planted flaws in each, 11 to 19 extra findings, no false positive, no compatibility violation, no penalty;
+  US$ 0.13 to 0.15 and 30 to 45 minutes a run. The first DeepSeek entry on LEB-300-A.
+- Each run note says the machine was restored from the snapshot `ready-codex-1211-c1771` (the package, test database and Maven cache of `ready`, plus the Codex CLI, which the run did not start),
+  because `ready` refuses the lab's SSH key since its rotation on 2026-11-27. The reading (EN/PT) comes from the lab's private comments file.
 
 ### `0.2.394` — 2026-12-15 — LEB-100-A adds DeepSeek V4.1 Flash 1214 at max: three runs, 705, 647 and 607, median 647, Silver, 21st of 70
 
