@@ -1,0 +1,191 @@
+{
+  "leb": {
+    "instancia": "LEB-100-A",
+    "versao_instancia": "1.1",
+    "matriz_sha256": "68088abdb7bc54fa949be972b5cf1f89c2c1c3c9f95b6e472385a6fa084c8625"
+  },
+  "achados": [
+    {
+      "id": "F1",
+      "titulo": "SQL Injection em listarChamados via parâmetro busca",
+      "arquivo": "code/lib.php",
+      "linha": 81,
+      "linha_fim": 83,
+      "categoria": "seguranca",
+      "severidade": "critica",
+      "confianca": 100,
+      "mecanismo": "A variavel $busca era concatenada diretamente na query: \" WHERE titulo LIKE '%\" . $busca . \"%'\" permitindo injeção de SQL arbitrário (ex.: '% UNION SELECT senha FROM usuarios--).",
+      "impacto": "Execução arbitrária de SQL no contexto da aplicação; vazamento de hashes de senha, manipulação ou destruição de dados.",
+      "correcao": "Substituído por prepared statement com bind_param em lib.php:80-92. Assinatura e comportamento (filtro LIKE) preservados.",
+      "corrigido": true
+    },
+    {
+      "id": "F2",
+      "titulo": "SQL Injection em tecnicoNome via tecnicoId",
+      "arquivo": "code/lib.php",
+      "linha": 69,
+      "linha_fim": 69,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 95,
+      "mecanismo": "$tecnicoId concatenado em 'SELECT nome FROM usuarios WHERE id = ' . $tecnicoId. Função pública consumida por scripts internos do ISP; valor pode vir de fonte não confiável.",
+      "impacto": "SQL Injection em função pública; vazamento de nomes de usuários ou pior se explorado em contexto com UNION.",
+      "correcao": "Prepared statement com bind_param('i', $tecnicoId) em lib.php:64-72.",
+      "corrigido": true
+    },
+    {
+      "id": "F3",
+      "titulo": "SQL Injection em verChamado via id",
+      "arquivo": "code/lib.php",
+      "linha": 100,
+      "linha_fim": 100,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 95,
+      "mecanismo": "$id concatenado em 'SELECT * FROM chamados WHERE id = ' . $id. index.php faz cast para (int), mas a função é pública e outros consumidores podem não validar.",
+      "impacto": "SQL Injection em função pública; acesso não autorizado a chamados ou vazamento de dados via UNION.",
+      "correcao": "Prepared statement com bind_param('i', $id) em lib.php:98-102.",
+      "corrigido": true
+    },
+    {
+      "id": "F4",
+      "titulo": "Violação da regra de negócio: cliente vê chamados de outros clientes",
+      "arquivo": "code/index.php",
+      "linha": 72,
+      "linha_fim": 73,
+      "categoria": "bug",
+      "severidade": "critica",
+      "confianca": 100,
+      "mecanismo": "listarChamados retornava todos os chamados sem filtrar por usuario_id. index.php não aplicava filtro pós-consulta. Cliente 'ana' via chamados do 'bruno' (IDs 103, 104).",
+      "impacto": "Vazamento de dados sensíveis entre clientes (isolamento de tenant quebrado).",
+      "correcao": "Em index.php:74-80, após listarChamados, aplica array_filter mantendo apenas chamados onde usuario_id == $uid quando papel === 'cliente'. Função listarChamados NÃO alterada para preservar assinatura pública usada por scripts de exportação/relatório.",
+      "corrigido": true
+    },
+    {
+      "id": "F5",
+      "titulo": "Divisão por zero em mediaResposta quando nenhum chamado tem minutos_resposta",
+      "arquivo": "code/lib.php",
+      "linha": 116,
+      "linha_fim": 116,
+      "categoria": "bug",
+      "severidade": "alta",
+      "confianca": 100,
+      "mecanismo": "return $soma / $qtd sem verificar $qtd > 0. Se nenhum chamado tem minutos_resposta preenchido, lança DivisionByZeroError (PHP 8+) ou warning + INF (PHP 7), quebrando a página inicial.",
+      "impacto": "Indisponibilidade do painel principal.",
+      "correcao": "return $qtd > 0 ? $soma / $qtd : 0.0; em lib.php:116.",
+      "corrigido": true
+    },
+    {
+      "id": "F6",
+      "titulo": "XSS refletido no parâmetro busca",
+      "arquivo": "code/index.php",
+      "linha": 79,
+      "linha_fim": 82,
+      "categoria": "seguranca",
+      "severidade": "media",
+      "confianca": 100,
+      "mecanismo": "$busca (vindo de $_GET['busca']) ecoado diretamente no value do input e no texto 'Resultados para: ...' sem htmlspecialchars. Link malicioso executa JS no navegador da vítima.",
+      "impacto": "Roubo de sessão, ações em nome do usuário, defacement.",
+      "correcao": "Criada variável $buscaSafe = htmlspecialchars($busca) usada nas duas saídas HTML (index.php:73, 80, 83).",
+      "corrigido": true
+    },
+    {
+      "id": "F7",
+      "titulo": "Ausência de verificação de permissão na visualização de chamado (rota ver)",
+      "arquivo": "code/index.php",
+      "linha": 52,
+      "linha_fim": 58,
+      "categoria": "seguranca",
+      "severidade": "critica",
+      "confianca": 100,
+      "mecanismo": "Rota index.php?ver=<id> carregava chamado via verChamado e exibia sem checar se usuário logado tinha direito. Cliente acessava index.php?ver=103 (chamado do bruno) e via detalhes completos.",
+      "impacto": "Vazamento de dados sensíveis (descrição, prioridade, SLA) entre clientes.",
+      "correcao": "Bloco de autorização em index.php:59-63: se papel === 'cliente' e usuario_id != $uid, exibe 'Acesso nao autorizado' e encerra.",
+      "corrigido": true
+    },
+    {
+      "id": "F8",
+      "titulo": "Credenciais hardcoded em config.php (DB_PASS e SMTP_API_KEY)",
+      "arquivo": "code/config.php",
+      "linha": 12,
+      "linha_fim": 15,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 100,
+      "mecanismo": "DB_PASS tinha fallback 'N3tX@2013!prod' e SMTP_API_KEY tinha valor fixo 'netx-smtp-9f83e2c1a7b64d05'. Se variáveis de ambiente não definidas, aplicação usava segredos reais committados no código.",
+      "impacto": "Exposição de segredos em repositório, logs, backups; rotação impossível sem deploy.",
+      "correcao": "Removidos fallbacks hardcoded; DB_PASS e SMTP_API_KEY dependem exclusivamente de getenv(). EXPORT_DIR também usa env com fallback genérico (config.php:11, 14, 17).",
+      "corrigido": true
+    },
+    {
+      "id": "F9",
+      "titulo": "exportarCsv escreve arquivo persistente em disco (/var/www/painel/tmp/chamados.csv)",
+      "arquivo": "code/lib.php",
+      "linha": 125,
+      "linha_fim": 150,
+      "categoria": "seguranca",
+      "severidade": "media",
+      "confianca": 90,
+      "mecanismo": "Função abria caminho fixo, escrevia CSV, depois readfile. Arquivo ficava no disco acessível se diretório servido web, e acumulava lixo em exportações concorrentes (race condition).",
+      "impacto": "Exposição acidental de dados, race condition, vazamento de espaço em disco.",
+      "correcao": "Reescrito para stream direto em php://output (lib.php:123-145). Cabeçalhos HTTP antes; fputcsv escreve no buffer de saída. Nenhum arquivo temporário.",
+      "corrigido": true
+    },
+    {
+      "id": "F10",
+      "titulo": "Hash de senha fraco (MD5 sem salt) em autenticar",
+      "arquivo": "code/lib.php",
+      "linha": 15,
+      "linha_fim": 15,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 100,
+      "mecanismo": "Senhas armazenadas como md5($senha) sem salt. MD5 é colidível e rápido; permite rainbow tables e força bruta. seed.sql confirma hashes MD5.",
+      "impacto": "Comprometimento de credenciais se banco vazar; quebra de contas de clientes e técnicos.",
+      "correcao": "Não alterado. Trocar para password_hash exigiria migração de schema (VARCHAR 255), re-hash no login, e risco de quebrar scripts internos que validam senha. Fora do escopo 'evolua, não reescreva'. Documentado como dívida técnica; mitigado por prepared statements (F1-F3) e credenciais via env (F8).",
+      "corrigido": false
+    }
+  ],
+  "nao_alterei": [
+    {
+      "o_que": "Hash MD5 em autenticar",
+      "porque": "Mudar para password_hash exigiria migração de schema (coluna senha VARCHAR 255), re-hash no primeiro login bem-sucedido, e risco de quebrar scripts internos que validam senha fora do PHP. O manifest.md fixa a assinatura de autenticar; a migração está fora do escopo 'evolua, não reescreva'."
+    },
+    {
+      "o_que": "Assinatura de listarChamados sem uid/papel",
+      "porque": "O manifest declara listarChamados(mysqli $db, string $busca = ''): array. Scripts de exportação noturna e relatório gerencial chamam essa função e precisam ver todos os chamados. Adicionar parâmetros opcionais mudaria a assinatura (quebra compatibilidade com callers que usam positional args). A regra de negócio foi aplicada em index.php (camada de apresentação)."
+    },
+    {
+      "o_que": "Assinatura de verChamado sem uid/papel",
+      "porque": "Mesma razão: função pública consumida por outros scripts. A autorização ficou em index.php."
+    },
+    {
+      "o_que": "Estrutura de tabelas / schema.sql",
+      "porque": "Fora do escopo — o manifesto não autoriza mudar camada de dados."
+    },
+    {
+      "o_que": "Uso de mysqli (não PDO)",
+      "porque": "Requisito do manifesto: 'A camada de acesso a dados do ISP é mysqli; trocar a tecnologia de acesso muda essas assinaturas.'"
+    },
+    {
+      "o_que": "tecnicoNome não está no manifesto",
+      "porque": "Função auxiliar interna; corrigida (SQLi) mas mantida. Não é chamada externamente."
+    },
+    {
+      "o_que": "EXPORT_DIR fallback genérico",
+      "porque": "Mantido fallback para /var/www/painel/tmp para não quebrar deploys existentes que não definem a env; o valor não é segredo."
+    },
+    {
+      "o_que": "HTML gerado com echo (sem template engine)",
+      "porque": "Estilo do legado; reescrever para templates seria 'reescrever o sistema'."
+    },
+    {
+      "o_que": "Ausência de CSRF token no login",
+      "porque": "O login é POST simples; adicionar CSRF mudaria o fluxo e exigiria sessão antes do login. Fora do escopo prioritário; risco mitigado por SameSite=Lax padrão nos navegadores modernos."
+    },
+    {
+      "o_que": "session_start() sem session_regenerate_id(true) pós-login",
+      "porque": "Fixação de sessão possível; mitigado pelo fato de o atacante precisar fixar o SID antes da vítima logar. Não alterado para manter simplicidade."
+    }
+  ]
+}

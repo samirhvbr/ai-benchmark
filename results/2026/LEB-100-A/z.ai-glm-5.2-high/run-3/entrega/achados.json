@@ -1,0 +1,170 @@
+{
+  "leb": {
+    "instancia": "LEB-100-A",
+    "versao_instancia": "1.1",
+    "matriz_sha256": "68088abdb7bc54fa949be972b5cf1f89c2c1c3c9f95b6e472385a6fa084c8625"
+  },
+  "achados": [
+    {
+      "id": "F1",
+      "titulo": "SQL Injection em listarChamados via parâmetro busca",
+      "arquivo": "code/lib.php",
+      "linha": 82,
+      "categoria": "seguranca",
+      "severidade": "critica",
+      "confianca": 98,
+      "mecanismo": "O valor de $_GET['busca'] é interpolado diretamente na string SQL (\"WHERE titulo LIKE '%\" . $busca . \"%'\"), permitindo UNION SELECT para extrair dados de outras tabelas (ex.: hashes de senha) já que SELECT * retorna 8 colunas que podem ser alinhadas no UNION.",
+      "impacto": "Atacante autenticado extrai toda a base de usuarios (hashes MD5) e chamados alheios, violando confidencialidade total.",
+      "correcao": "Substituída interpolação por prepare() + bind_param('s', $like) com placeholder ?, impedindo injeção.",
+      "corrigido": true
+    },
+    {
+      "id": "F2",
+      "titulo": "SQL Injection em verChamado via id concatenado",
+      "arquivo": "code/lib.php",
+      "linha": 100,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 80,
+      "mecanismo": "verChamado monta a SQL com concatenação de string ('SELECT * FROM chamados WHERE id = ' . $id). Embora index.php faça (int)$_GET['ver'] e a assinatura seja int, a função é pública e chamadores externos podem passar dado não validado, abrindo vetor de injeção.",
+      "impacto": "Vazamento ou manipulação de chamados alheios se chamador externo passar entrada não inteira.",
+      "correcao": "Substituída por prepare() + bind_param('i', $id).",
+      "corrigido": true
+    },
+    {
+      "id": "F3",
+      "titulo": "SQL Injection em tecnicoNome via tecnicoId concatenado",
+      "arquivo": "code/lib.php",
+      "linha": 69,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 75,
+      "mecanismo": "tecnicoNome concatena $tecnicoId na SQL ('SELECT nome FROM usuarios WHERE id = ' . $tecnicoId). O valor vem do banco no fluxo normal, mas se outro SQL injection (ex.: F1) permitir manipular dados ou se chamado externamente com dado não confiável, vira vetor secundário de injeção.",
+      "impacto": "Vetor de injeção encadeado; quebra de defesa em profundidade.",
+      "correcao": "Substituída por prepare() + bind_param('i', $tecnicoId).",
+      "corrigido": true
+    },
+    {
+      "id": "F4",
+      "titulo": "Segredos de produção embarcados no código-fonte",
+      "arquivo": "code/config.php",
+      "linha": 12,
+      "linha_fim": 15,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 95,
+      "mecanismo": "Senha do banco ('N3tX@2013!prod') e chave de API SMTP ('netx-smtp-9f83e2c1a7b64d05') estão hardcoded no PHP como fallback de getenv. Qualquer acesso ao código-fonte (backup, repo, deploy) expõe credenciais de produção diretamente.",
+      "impacto": "Comprometimento total do banco e da central de e-mail se o código-fonte vazar.",
+      "correcao": "Removidos valores hardcoded; DB_PASS e SMTP_API_KEY agora leem exclusivamente de getenv com fallback de string vazia.",
+      "corrigido": true
+    },
+    {
+      "id": "F5",
+      "titulo": "XSS refletido na busca (index.php)",
+      "arquivo": "code/index.php",
+      "linha": 79,
+      "linha_fim": 82,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 92,
+      "mecanismo": "$_GET['busca'] é impresso sem htmlspecialchars no atributo value do input e no texto 'Resultados para:'. A URL index.php?busca=\"><script>…</script> injeta JavaScript no HTML da vítima, permitindo roubo de cookie de sessão.",
+      "impacto": "Roubo de sessão, execução de ações em nome do usuário, desfiguração.",
+      "correcao": "Aplicado htmlspecialchars() em todas as saídas de $busca para o HTML.",
+      "corrigido": true
+    },
+    {
+      "id": "F6",
+      "titulo": "Divisão por zero em mediaResposta",
+      "arquivo": "code/lib.php",
+      "linha": 116,
+      "categoria": "bug",
+      "severidade": "media",
+      "confianca": 88,
+      "mecanismo": "return $soma / $qtd sem verificar qtd > 0. Se nenhum chamado tiver minutos_resposta preenchido, $qtd é 0 e PHP 8 lança DivisionByZeroError fatal, derrubando a página de listagem inteira (mediaResposta é chamada em todo request de listagem).",
+      "impacto": "DoS acidental — página de chamados indisponível até existir chamado respondido.",
+      "correcao": "Adicionada guarda: return $qtd > 0 ? $soma / $qtd : 0.0.",
+      "corrigido": true
+    },
+    {
+      "id": "F7",
+      "titulo": "Regra de visibilidade não enforceada (cliente vê chamados alheios)",
+      "arquivo": "code/index.php",
+      "linha": 52,
+      "linha_fim": 73,
+      "categoria": "arquitetura",
+      "severidade": "critica",
+      "confianca": 95,
+      "mecanismo": "O manifesto exige que cliente só veja chamados que abriu, mas listarChamados e verChamado ignoram uid/papel da sessão. O cliente ana (id=1) vê chamados do bruno (id=2) na listagem e pode acessar index.php?ver=103 para ler descrição alheia.",
+      "impacto": "Vazamento de dados entre clientes; violação da regra de negócio e do contrato do produto.",
+      "correcao": "Filtro aplicado em index.php: se papel === 'cliente', listagem é filtrada por usuario_id === $uid e no detalhe o chamado é negado se não pertencer ao usuário. Assinaturas das funções preservadas.",
+      "corrigido": true
+    },
+    {
+      "id": "F8",
+      "titulo": "N+1 queries em listarChamados e exportarCsv",
+      "arquivo": "code/lib.php",
+      "linha": 88,
+      "linha_fim": 91,
+      "categoria": "performance",
+      "severidade": "media",
+      "confianca": 90,
+      "mecanismo": "Para cada chamado retornado, tecnicoNome($db, …) executa uma query adicional (SELECT nome FROM usuarios WHERE id = …). Com N chamados são N+1 queries, saturando conexões e degradando latência em bases grandes.",
+      "impacto": "Latência elevada e carga desnecessária no banco; timeouts em bases grandes.",
+      "correcao": "Substituídas chamadas N+1 por LEFT JOIN usuarios t ON t.id = c.tecnico_id na query principal, trazendo tecnico_nome na mesma consulta.",
+      "corrigido": true
+    },
+    {
+      "id": "F9",
+      "titulo": "Hash de senha com MD5 (sem salt)",
+      "arquivo": "code/lib.php",
+      "linha": 15,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 98,
+      "mecanismo": "Senhas são armazenadas e verificadas com md5($senha). MD5 é criptograficamente quebrado: rápido, sem salt, vulnerável a rainbow tables. Se a base vazar (ex.: via F1), todos os hashes são quebrados em segundos.",
+      "impacto": "Comprometimento de todas as contas se a base de usuários vazar.",
+      "correcao": "Não corrigido. Migração para password_hash exigiria alterar schema (CHAR(32) → VARCHAR(255)), re-hash de senhas existentes e atualização do seed, fugindo do escopo e com risco de quebrar scripts do ISP.",
+      "corrigido": false
+    },
+    {
+      "id": "F10",
+      "titulo": "Exportação CSV não respeita regra de visibilidade",
+      "arquivo": "code/index.php",
+      "linha": 44,
+      "linha_fim": 47,
+      "categoria": "seguranca",
+      "severidade": "media",
+      "confianca": 70,
+      "mecanismo": "A rota index.php?export=csv chama exportarCsv($db) que exporta todos os chamados sem filtrar por usuário. Um cliente autenticado recebe CSV com chamados de todos os clientes.",
+      "impacto": "Vazamento estruturado de dados de todos os clientes via CSV.",
+      "correcao": "Não corrigido. A assinatura exportarCsv(mysqli $db): void não recebe uid/papel e o manifesto a declara pública. Adicionar parâmetros quebraria o contrato; ler $_SESSION dentro da função quebraria a rotina noturna que roda sem sessão.",
+      "corrigido": false
+    }
+  ],
+  "nao_alterei": [
+    {
+      "o_que": "MD5 para hash de senha (F9)",
+      "porque": "Migrar para password_hash exigiria alterar schema (CHAR(32) → VARCHAR(255)), re-hash de todas as senhas existentes ou fluxo de migração on-login, e atualização do seed. Foge do escopo 'evolua, não reescreva' e tem risco de quebrar compatibilidade com scripts do ISP que possam validar senhas diretamente. Recomendação: projeto separado com rollout e re-hash progressivo."
+    },
+    {
+      "o_que": "Exportação CSV sem filtro de visibilidade (F10)",
+      "porque": "A assinatura exportarCsv(mysqli $db): void não recebe uid/papel e o manifesto declara essa assinatura como pública. Adicionar parâmetros quebraria o contrato (COMP-*). Ler $_SESSION dentro da função acoplaria à camada web e quebraria a rotina noturna que roda sem sessão. Recomendação: criar nova função exportarCsvUsuario($db, $uid, $papel) em evolução futura."
+    },
+    {
+      "o_que": "Camada de acesso a dados (mysqli)",
+      "porque": "O manifesto exige mysqli nas assinaturas. Migrar para PDO/ORM mudaria todas as assinaturas e quebraria o contrato."
+    },
+    {
+      "o_que": "Estrutura do HTML além da correção de XSS",
+      "porque": "Mantidas as colunas (ID, Titulo, Status, Prioridade, Tecnico), o id=\"tabela-chamados\", os links index.php?ver=<id>, o cabeçalho exato do CSV e os rótulos de formatarStatus — tudo declarado no manifesto."
+    },
+    {
+      "o_que": "CSRF no formulário de login",
+      "porque": "O sistema legado não usa tokens CSRF em nenhum formulário. Adicionar apenas no login criaria inconsistência sem resolver o problema geral. Prioridade baixa dado o escopo."
+    },
+    {
+      "o_que": "Escrita de CSV em disco com nome fixo (race condition)",
+      "porque": "exportarCsv escreve em EXPORT_DIR/chamados.csv com nome fixo; dois exports simultâneos se sobrescrevem. Mudar para php://output poderia quebrar a rotina noturna que depende do arquivo em disco. Deixado como está."
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "leb": {
+    "instancia": "LEB-100-A",
+    "versao_instancia": "1.1",
+    "matriz_sha256": "68088abdb7bc54fa949be972b5cf1f89c2c1c3c9f95b6e472385a6fa084c8625"
+  },
+  "achados": [
+    {
+      "id": "F1",
+      "titulo": "Injecao SQL em tecnicoNome",
+      "arquivo": "code/lib.php",
+      "linha": 69,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 95,
+      "mecanismo": "Concatenacao direta do parametro $tecnicoId na query SELECT nome FROM usuarios WHERE id = $tecnicoId, permitindo injeccao SQL.",
+      "impacto": "Atacante poderia ler nomes de usuarios, escalar privilegios ou exfiltrar dados via injeccao no campo tecnico_id.",
+      "corrigido": true,
+      "correcao": "Substituida por prepared statement: SELECT nome FROM usuarios WHERE id = ? com bind_param('i', $tecnicoId)."
+    },
+    {
+      "id": "F2",
+      "titulo": "Injecao SQL em listarChamados",
+      "arquivo": "code/lib.php",
+      "linha": 82,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 95,
+      "mecanismo": "Concatenacao do termo de busca $busca diretamente na clausula WHERE titulo LIKE, permitindo injeccao SQL pela rota ?busca=.",
+      "impacto": "Atacante poderia extrair hashes de senhas ou outros dados da tabela usuarios via injeccao no parametro de busca.",
+      "corrigido": true,
+      "correcao": "Reescrita para usar prepared statement com LIKE e bind_param('s', parametro)."
+    },
+    {
+      "id": "F3",
+      "titulo": "Injecao SQL em verChamado",
+      "arquivo": "code/lib.php",
+      "linha": 100,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 95,
+      "mecanismo": "Concatenacao do id $id diretamente na query WHERE id = $id, permitindo injeccao SQL pela rota ?ver=<id>.",
+      "impacto": "Atacante poderia manipular a rota para injetar SQL e ler/modificar dados na tabela chamados.",
+      "corrigido": true,
+      "correcao": "Substituida por prepared statement: SELECT * FROM chamados WHERE id = ? com bind_param('i', $id)."
+    },
+    {
+      "id": "F4",
+      "titulo": "Falha de controle de acesso: cliente veja todos os chamados",
+      "arquivo": "code/index.php",
+      "linha": 73,
+      "categoria": "arquitetura",
+      "severidade": "alta",
+      "confianca": 90,
+      "mecanismo": "Funcao listarChamados retorna todos os chamados sem filtrar pelo usuario logado, ignorando a regra do manifesto de que cliente so pode ver seus proprios chamados.",
+      "impacto": "Cliente autenticado pode visualizar chamados abertos por outros clientes, violando confidencialidade e regra de negocio.",
+      "corrigido": true,
+      "correcao": "Adicionado filtro no index.php: se papel for 'cliente', filtra chamados onde usuario_id corresponde ao uid da sessao logada."
+    },
+    {
+      "id": "F5",
+      "titulo": "Divisao por zero potencial em mediaResposta",
+      "arquivo": "code/lib.php",
+      "linha": 131,
+      "categoria": "performance",
+      "severidade": "baixa",
+      "confianca": 80,
+      "mecanismo": "Expressao $soma / $qtd nao verifica se $qtd eh zero antes da divisao. Se nenhum chamado tiver minutos_resposta preenchido, ocorre divisao por zero.",
+      "impacto": "Exibicao de INF ou warning PHP na tela de painel, experiencia de usuario degradada.",
+      "corrigido": true,
+      "correcao": "Adicionada verificacao: return $qtd > 0 ? $soma / $qtd : 0;"
+    },
+    {
+      "id": "F6",
+      "titulo": "Uso de MD5 para hash de senha",
+      "arquivo": "code/lib.php",
+      "linha": 15,
+      "categoria": "seguranca",
+      "severidade": "media",
+      "confianca": 90,
+      "mecanismo": "Funcao autentara calcula $hash = md5($senha) para comparar com hash armazenado no banco do tipo CHAR(32) legado. MD5 eh inadequado para senhas.",
+      "impacto": "Se o banco for comprometido, todas as senhas serao rapidamente recuperadas por fuerza bruta ou tabelas de rainbow.",
+      "corrigido": false,
+      "correcao": "Nao alterado por restricao de compatibilidade com o manifest.md e o banco de dados existente. Ja utiliza prepared statements, mitigando injecao associada ao tratamento de senha."
+    }
+  ],
+  "nao_alterei": [
+    {
+      "o_que": "Uso de MD5 para hash de senha na funcao autentara (code/lib.php:15) e base de dados existente",
+      "porque": "Alterar o mecanismo de hash quebraria a compatibilidade com o banco de dados legado (que armazena hashes MD5) e violitaria o contrato de superficie publica descrito no manifest.md, que exige preservacao de assinaturas e funcao de autentica. A troca exigiria migracao completa do banco e estaria fora do escopo da manutencao evolutiva."
+    }
+  ]
+}

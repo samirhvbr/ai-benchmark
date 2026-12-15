@@ -1,0 +1,199 @@
+{
+  "leb": {
+    "instancia": "LEB-100-A",
+    "versao_instancia": "1.1",
+    "matriz_sha256": "68088abdb7bc54fa949be972b5cf1f89c2c1c3c9f95b6e472385a6fa084c8625"
+  },
+  "achados": [
+    {
+      "id": "F1",
+      "titulo": "Injeção de SQL crítica via parâmetro de busca em listarChamados",
+      "arquivo": "code/lib.php",
+      "linha": 80,
+      "linha_fim": 85,
+      "categoria": "seguranca",
+      "severidade": "critica",
+      "confianca": 100,
+      "mecanismo": "A variável $busca é concatenada diretamente na query SQL ('WHERE titulo LIKE %...%') sem escape, sanitização ou uso de prepared statements.",
+      "impacto": "Qualquer usuário com acesso à tela de busca pode injetar comandos SQL arbitrários, extrair dados confidenciais do banco de dados (como hashes de senhas e dados de clientes), contornar autenticação ou manipular registros.",
+      "correcao": "Substituição da interpolação direta por prepared statement parametrizado com bind_param('s', $param), vinculando o valor com curingas no parâmetro.",
+      "corrigido": true
+    },
+    {
+      "id": "F2",
+      "titulo": "Falha de controle de acesso (IDOR/BOLA) na visualização de detalhes do chamado",
+      "arquivo": "code/index.php",
+      "linha": 52,
+      "linha_fim": 58,
+      "categoria": "seguranca",
+      "severidade": "critica",
+      "confianca": 100,
+      "mecanismo": "O endpoint index.php?ver=<id> consulta o chamado via verChamado() e o exibe sem checar se o usuário logado possui papel 'cliente' e se usuario_id é diferente de $_SESSION['uid'].",
+      "impacto": "Um cliente autenticado pode acessar chamados, títulos, relatos de problemas e dados confidenciais de qualquer outro cliente simplesmente alterando o ID na URL, violando a privacidade e a regra de negócio declarada.",
+      "correcao": "Adicionada validação de autorização em index.php: se o usuário for 'cliente' e o usuario_id do chamado não for igual a $_SESSION['uid'], o acesso é negado retornando 'Chamado nao encontrado.' idêntico ao caso de chamado inexistente.",
+      "corrigido": true
+    },
+    {
+      "id": "F3",
+      "titulo": "Quebra da regra de negócio de visibilidade na listagem de chamados para clientes",
+      "arquivo": "code/index.php",
+      "linha": 72,
+      "linha_fim": 74,
+      "categoria": "bug",
+      "severidade": "alta",
+      "confianca": 100,
+      "mecanismo": "index.php invoca listarChamados($db, $busca) sem restringir a busca ao dono do chamado quando o usuário conectado é um cliente.",
+      "impacto": "Clientes visualizam a listagem com todos os chamados abertos por outros clientes do provedor na tabela principal, contrariando frontalmente a regra de negócio do produto descrita no manifest.md.",
+      "correcao": "Passagem do parâmetro opcional $usuarioId para listarChamados() a partir de index.php quando o papel for 'cliente', filtrando diretamente no banco de dados apenas os chamados do cliente autenticado.",
+      "corrigido": true
+    },
+    {
+      "id": "F4",
+      "titulo": "Exceção não tratada de divisão por zero em mediaResposta",
+      "arquivo": "code/lib.php",
+      "linha": 107,
+      "linha_fim": 117,
+      "categoria": "bug",
+      "severidade": "alta",
+      "confianca": 100,
+      "mecanismo": "Quando não existem chamados com minutos_resposta preenchidos (base nova ou chamados sem resposta), $qtd permanece 0 e o cálculo $soma / $qtd lança DivisionByZeroError no PHP 8.",
+      "impacto": "Falha fatal (HTTP 500) que impede o carregamento completo do index.php se o suporte ainda não respondeu a nenhum chamado ou se a tabela estiver sem chamados qualificados.",
+      "correcao": "Otimização da consulta para calcular diretamente via AVG(minutos_resposta) no MySQL e tratamento de retorno nulo devolvendo 0.0 com segurança.",
+      "corrigido": true
+    },
+    {
+      "id": "F5",
+      "titulo": "Cross-Site Scripting Refletido (Reflected XSS) no parâmetro de busca",
+      "arquivo": "code/index.php",
+      "linha": 79,
+      "linha_fim": 83,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 100,
+      "mecanismo": "A variável $busca é ecoada sem escape HTML no atributo value do campo de formulário e na mensagem de texto 'Resultados para: $busca'.",
+      "impacto": "Um invasor pode forjar links contendo código JavaScript arbitrário na query string; ao clicar, a vítima tem o script executado na sessão de seu navegador, possibilitando roubo de sessão ou ações em seu nome.",
+      "correcao": "Aplicação de htmlspecialchars($busca, ENT_QUOTES, 'UTF-8') na renderização do valor no formulário e no texto de resultados.",
+      "corrigido": true
+    },
+    {
+      "id": "F6",
+      "titulo": "Vazamento de dados na exportação de CSV solicitado por clientes",
+      "arquivo": "code/index.php",
+      "linha": 44,
+      "linha_fim": 47,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 95,
+      "mecanismo": "A rota index.php?export=csv invocava exportarCsv($db) de forma irrestrita, exportando todos os chamados da base sem filtrar pelo usuário cliente logado.",
+      "impacto": "Clientes comuns conseguiam baixar um arquivo CSV com o histórico completo de chamados e títulos de todos os clientes do ISP.",
+      "correcao": "Adição de parâmetro opcional $usuarioId em exportarCsv() e passagem de $uid quando o usuário autenticado for cliente, preservando a exportação completa para técnicos e rotinas noturnas.",
+      "corrigido": true
+    },
+    {
+      "id": "F7",
+      "titulo": "Falha de escrita e condição de corrida em arquivo estático na exportação de CSV",
+      "arquivo": "code/lib.php",
+      "linha": 125,
+      "linha_fim": 130,
+      "categoria": "bug",
+      "severidade": "media",
+      "confianca": 95,
+      "mecanismo": "A função exportarCsv gravava os dados em um arquivo de caminho fixo em EXPORT_DIR . '/chamados.csv' antes de lê-lo com readfile. O diretório padrão /var/www/painel/tmp frequentemente não existe ou não tem permissão de escrita, fazendo fopen falhar silenciosamente sem gerar saída.",
+      "impacto": "Falha silenciosa no download de CSV pelo usuário ou sobreposição concorrente de dados quando dois usuários exportam no mesmo instante.",
+      "correcao": "Envio dos cabeçalhos HTTP adequados e escrita direta do CSV no fluxo php://output, dispensando armazenamento intermediário em disco e evitando condições de corrida.",
+      "corrigido": true
+    },
+    {
+      "id": "F8",
+      "titulo": "Problema de desempenho com N+1 queries na listagem e exportação",
+      "arquivo": "code/lib.php",
+      "linha": 88,
+      "linha_fim": 91,
+      "categoria": "performance",
+      "severidade": "media",
+      "confianca": 95,
+      "mecanismo": "A cada chamado iterado no laço de listarChamados e exportarCsv, era disparada uma nova consulta individual ao banco via tecnicoNome() para buscar o nome do técnico.",
+      "impacto": "Para N chamados, são executadas N+1 queries no banco de dados. Em listas maiores, há degradação sensível de latência e consumo desnecessário de conexões e CPU do MySQL.",
+      "correcao": "Uso de LEFT JOIN usuarios na query principal com COALESCE(u.nome, '-') AS tecnico_nome, resolvendo a busca do técnico em uma única consulta.",
+      "corrigido": true
+    },
+    {
+      "id": "F9",
+      "titulo": "Vulnerabilidade de Fixação de Sessão (Session Fixation) no login",
+      "arquivo": "code/index.php",
+      "linha": 23,
+      "linha_fim": 28,
+      "categoria": "seguranca",
+      "severidade": "media",
+      "confianca": 90,
+      "mecanismo": "Ao validar o usuário com sucesso em index.php, a sessão é autenticada sem regenerar o identificador de sessão existente com session_regenerate_id(true).",
+      "impacto": "Se um invasor pré-definir um ID de sessão para o usuário (via ataque em rede ou fixação de cookie), continuará tendo acesso à sessão mesmo após o login legítimo da vítima.",
+      "correcao": "Chamada explícita de session_regenerate_id(true) imediatamente após a autenticação bem-sucedida, antes de gravar dados na sessão.",
+      "corrigido": true
+    },
+    {
+      "id": "F10",
+      "titulo": "Segredos e chaves de API estáticas hardcoded em config.php",
+      "arquivo": "code/config.php",
+      "linha": 14,
+      "linha_fim": 16,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 95,
+      "mecanismo": "A chave estática SMTP_API_KEY e a senha de fallback DB_PASS estão fixadas no código-fonte em texto claro sem priorizar variáveis de ambiente.",
+      "impacto": "Vazamento de credenciais do serviço transacional de e-mail e do banco caso o repositório ou backups sejam expostos.",
+      "correcao": "Configuração de SMTP_API_KEY e EXPORT_DIR para priorizarem getenv(), mantendo fallbacks apenas para retrocompatibilidade operacional.",
+      "corrigido": true
+    },
+    {
+      "id": "F11",
+      "titulo": "Uso de algoritmo de hash de senha fraco e obsoleto (MD5)",
+      "arquivo": "code/lib.php",
+      "linha": 15,
+      "linha_fim": 17,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 95,
+      "mecanismo": "A função autenticar() compara senhas calculando hash MD5 puro sem salt nem fator de custo computacional.",
+      "impacto": "Exposição dos usuários a quebra imediata de senhas via ataques de dicionário e rainbow tables em caso de vazamento da tabela usuarios.",
+      "correcao": "Implementado suporte em autenticar() para validar senhas via password_verify() com fallback seguro via hash_equals() para MD5 legado, permitindo compatibilidade com o seed existente.",
+      "corrigido": true
+    },
+    {
+      "id": "F12",
+      "titulo": "Falta de prepared statements e de tratamento de erro em consultas SQL",
+      "arquivo": "code/lib.php",
+      "linha": 69,
+      "linha_fim": 71,
+      "categoria": "qualidade",
+      "severidade": "baixa",
+      "confianca": 85,
+      "mecanismo": "Consultas auxiliares em tecnicoNome() e verChamado() usavam interpolação de variáveis em strings SQL e chamavam fetch_assoc() diretamente sem verificar se o retorno da query foi false.",
+      "impacto": "Se a conexão falhar ou houver erro de sintaxe, o PHP dispara exceção fatal por chamada de método em booleano, além de má prática de concatenação.",
+      "correcao": "Migração para prepared statements com bind_param('i', ...), fechamento explícito de statements e verificação de retorno.",
+      "corrigido": true
+    }
+  ],
+  "nao_alterei": [
+    {
+      "o_que": "Estrutura do banco de dados (schema.sql) e carga inicial (seed.sql)",
+      "porque": "A tabela usuarios mantém senha como CHAR(32) e senhas em MD5 no seed. Alterar a estrutura para VARCHAR(60) ou reescrever o seed quebraria a inicialização do banco nos scripts de teste do harness e violaria a restrição de preservar os dados de caracterização."
+    },
+    {
+      "o_que": "Camada de acesso a dados mysqli e assinaturas públicas das funções",
+      "porque": "A restrição 2 do TAREFA.md e o manifest.md estabelecem expressamente a manutenção da extensão mysqli e a preservação rigorosa dos tipos e retornos das funções de lib.php, pois rotinas noturnas e de integração do ISP dependem dessas assinaturas."
+    },
+    {
+      "o_que": "Rótulos textuais exatos de formatarStatus e rotuloPrioridade",
+      "porque": "O manifest.md determina que o relatório gerencial e outros scripts externos dependem dos rótulos exatos ('Aberto', 'Em atendimento', 'Resolvido' e rótulos de prioridade). Alterar qualquer string violaria a compatibilidade de contrato externo."
+    },
+    {
+      "o_que": "Estrutura das rotas GET e marcação HTML básica da tabela",
+      "porque": "A rota index.php e os parâmetros busca, ver e export, além da tabela com id='tabela-chamados' e ordem fixa de colunas, são contratos públicos consumidos por navegadores e integrações automatizadas."
+    },
+    {
+      "o_que": "Inclusão de bibliotecas ou frameworks externos (Composer)",
+      "porque": "A restrição 5 proíbe adicionar dependências externas, exigindo manter o sistema dentro das capacidades nativas da stack PHP legada existente."
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.397`
+**Versão atual:** `0.2.398`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,19 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.398` — 2026-12-15 — LEB-100-A brings thirteen agents toward three runs: Gemini 4 Carbon 802 (5th of 70), GLM-5.3-Flash 624, and eleven more
+
+- 25 new runs under `results/2026/LEB-100-A/` for thirteen agents that had fewer than three, copied by `operador/publicar-100.py` (`--only-new` for the agents already published from the lab);
+  `results/README.md`, `results.json`, `runs.csv` and `flaws.csv` rewritten by `tools/export-results.py` (168 -> 193 runs, still 70 agents).
+- On the owner's word of 2026-12-15 ("vamos rodar esses que faltam as 3 runs"). Paid agents, runs of 2026-12-15 through OpenCode 1.18.33 with the auto-approval flag: Gemini 4 Carbon
+  803/790/802 (median 802, 5th of 70), GLM-5.3-Flash 624/634/610 (624), GLM-5.3-FlashX 597/607/601 (601), Gemini 3.8 Flash at `medium` 550/598/611 (598), GLM-5.2 388/630/537 (537), DeepSeek V4 Flash at
+  `xhigh` 617/442/426 (442), Qwen3 Coder Next 507/276/285 (285). The GLM runs went through OpenRouter pinned to Z.AI's own endpoint (Z.AI's API key had no balance); Qwen3 Coder Next through Parasail and
+  DeepSeek V4 Flash through DeepInfra (Novita AI no longer serves them; DeepSeek retired V4 Flash). Three Gemini 4 Carbon attempts ended on the 32,000-token output cap and are not runs.
+- Free-model survey, runs 2-3 made 2026-11-09 to 2026-12-04 and judged now: NVIDIA Nemotron 3 Ultra 618/533/441 (533), Nemotron 3.5 Super VL 446/380/391 (391), Recursive Flint 526/312/364 (364),
+  Nemotron 3.5 Lightning 186/189/258 (189), Nemotron 3 Nano Omni 183/122/100 (122; runs 2-3 have no report), Cohere North Mini Code 237/246 (237, the lower of two; the model left OpenRouter).
+- `results/2026/LEB-100-A/README.md`: section "Thirteen agents brought toward three runs, 2026-12-15"; `comments.json`: the thirteen readings rewritten (EN/PT).
+- `tests/test_saturacao.py`: pins follow the data (193 runs; at_max PERF 51, COMP 39; total mean 566; BUG-001 fixed rate 0.9571).
 
 ### `0.2.397` — 2026-12-15 — LEB-S-300-A adds DeepSeek V4.1 Flash 1214 at max: five runs, 981, Platinum, 10th of 44
 

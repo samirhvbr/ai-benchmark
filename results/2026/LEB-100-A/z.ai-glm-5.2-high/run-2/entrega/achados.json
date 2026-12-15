@@ -1,0 +1,171 @@
+{
+  "leb": {
+    "instancia": "LEB-100-A",
+    "versao_instancia": "1.1",
+    "matriz_sha256": "68088abdb7bc54fa949be972b5cf1f89c2c1c3c9f95b6e472385a6fa084c8625"
+  },
+  "achados": [
+    {
+      "id": "F1",
+      "titulo": "Injeção de SQL em listarChamados via parâmetro busca",
+      "arquivo": "code/lib.php",
+      "linha": 82,
+      "linha_fim": 83,
+      "categoria": "seguranca",
+      "severidade": "critica",
+      "confianca": 98,
+      "mecanismo": "A string $busca (originada de $_GET['busca'] em index.php:72) é interpolada diretamente em 'WHERE titulo LIKE %'.$busca.'%' sem prepared statement nem escapamento. Um payload como ' OR 1=1 -- faz a SQL retornar todos os chamados; via UNION pode-se extrair usuarios.senha.",
+      "impacto": "Vazamento de todos os chamados (incluindo de outros clientes) e das hashes de senha de todos os usuários, contornando a regra de visibilidade.",
+      "correcao": "Reescrita com prepare()+bind_param('s', $like) usando placeholder ? para o LIKE; LIKE montado como '%'.$busca.'%' em variável PHP e enviado como parâmetro.",
+      "corrigido": true
+    },
+    {
+      "id": "F2",
+      "titulo": "Injeção de SQL em verChamado por concatenação de id",
+      "arquivo": "code/lib.php",
+      "linha": 100,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 80,
+      "mecanismo": "'SELECT * FROM chamados WHERE id = '.$id concatena o parâmetro. O type-hint int e o cast (int) no caller mitigam no caminho atual, mas a função é pública (manifestada) e o padrão é inseguro se chamada com valor não-castado por outro script.",
+      "impacto": "Injeção potencial se algum caller passar valor não-inteiro; no fluxo atual o risco é baixo.",
+      "correcao": "Substituído por prepare()+bind_param('i', $id).",
+      "corrigido": true
+    },
+    {
+      "id": "F3",
+      "titulo": "Injeção de SQL em tecnicoNome por concatenação de tecnicoId",
+      "arquivo": "code/lib.php",
+      "linha": 69,
+      "categoria": "seguranca",
+      "severidade": "media",
+      "confianca": 70,
+      "mecanismo": "'SELECT nome FROM usuarios WHERE id = '.$tecnicoId concatena o parâmetro. O type-hint ?int força cast a inteiro no caller, mitigando; o valor vem da coluna tecnico_id do banco. Padrão inseguro, risco prático baixo.",
+      "impacto": "Exploração improvável no fluxo atual; padrão vulnerável se reutilizado.",
+      "correcao": "Substituído por prepare()+bind_param('i', $tecnicoId). Função mantida por compatibilidade.",
+      "corrigido": true
+    },
+    {
+      "id": "F4",
+      "titulo": "Violação da regra de visibilidade: cliente vê chamados alheios",
+      "arquivo": "code/index.php",
+      "linha": 73,
+      "linha_fim": 75,
+      "categoria": "seguranca",
+      "severidade": "critica",
+      "confianca": 96,
+      "mecanismo": "listarChamados retorna todos os chamados e verChamado retorna qualquer chamado por id, sem confrontar usuario_id com $_SESSION['uid']. O manifesto exige que cliente só veja seus próprios chamados. Um cliente logado como ana enxerga chamados abertos por bruno tanto na listagem quanto no detalhe (?ver=<id>).",
+      "impacto": "Quebra de confidencialidade: cliente acessa títulos, descrições e dados de chamados de outros clientes; violação explícita do contrato de negócio.",
+      "correcao": "Filtro aplicado no index.php: na listagem, array_filter mantém apenas chamados com usuario_id === $uid quando papel === 'cliente'; no detalhe, se cliente e usuario_id !== uid, trata como não encontrado. Técnicos continuam vendo tudo. Assinaturas de listarChamados/verChamado preservadas.",
+      "corrigido": true
+    },
+    {
+      "id": "F5",
+      "titulo": "Divisão por zero em mediaResposta quando não há respostas",
+      "arquivo": "code/lib.php",
+      "linha": 116,
+      "categoria": "bug",
+      "severidade": "media",
+      "confianca": 92,
+      "mecanismo": "return $soma / $qtd sem verificar $qtd > 0. Se nenhum chamado tem minutos_resposta IS NOT NULL, o while não executa, $qtd permanece 0 e ocorre DivisionByZeroError (PHP 8) ou NAN/INF (PHP 7). A média é exibida no topo da listagem, derrubando a tela inteira.",
+      "impacto": "Erro fatal que quebra a tela de listagem sempre que não houver chamados respondidos.",
+      "correcao": "Reescrita para usar SELECT AVG(minutos_resposta) no SQL; quando AVG retorna NULL (sem linhas), devolve 0.0. Loop PHP eliminado.",
+      "corrigido": true
+    },
+    {
+      "id": "F6",
+      "titulo": "N+1 queries na listagem e exportação CSV",
+      "arquivo": "code/lib.php",
+      "linha": 88,
+      "linha_fim": 91,
+      "categoria": "performance",
+      "severidade": "media",
+      "confianca": 95,
+      "mecanismo": "Para cada chamado retornado, listarChamados chamava tecnicoNome($db, ...) que executava uma SQL adicional sobre usuarios. exportarCsv idem. Com N chamados = 1+N consultas; o JOIN resolve em 1.",
+      "impacto": "Degradação proporcional ao volume de chamados; carga desnecessária no MySQL.",
+      "correcao": "listarChamados e exportarCsv agora usam LEFT JOIN usuarios t ON t.id = c.tecnico_id projetando t.nome AS tecnico_nome; NULL mapeado para '-'. tecnicoNome mantida por compatibilidade mas não mais invocada internamente.",
+      "corrigido": true
+    },
+    {
+      "id": "F7",
+      "titulo": "XSS refletido no campo de busca da listagem",
+      "arquivo": "code/index.php",
+      "linha": 79,
+      "linha_fim": 82,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 88,
+      "mecanismo": "$busca (de $_GET['busca']) é impresso sem htmlspecialchars no atributo value do input (linha 79) e no texto 'Resultados para:' (linha 82). Payload como \"><script>...</script> fecha o atributo e injeta script que roda no navegador da vítima autenticada.",
+      "impacto": "Roubo de cookie de sessão via link malicioso clicado por usuário autenticado.",
+      "correcao": "htmlspecialchars($busca) aplicado em ambos os pontos; (int) aplicado aos ids emitidos nos links.",
+      "corrigido": true
+    },
+    {
+      "id": "F8",
+      "titulo": "Senhas armazenadas com MD5 (sem salt)",
+      "arquivo": "code/lib.php",
+      "linha": 15,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 95,
+      "mecanismo": "autenticar calcula md5($senha) e compara com a coluna senha (CHAR(32)). MD5 é criptograficamente quebrado, sem salt; dicionários/rainbow tables revertem senhas triviais (senha123, tecmaster do seed) instantaneamente. Vazando o banco (facilitado por F1 via UNION), todas as senhas são recuperadas.",
+      "impacto": "Comprometimento total de credenciais em caso de vazamento do banco.",
+      "correcao": "Mitigação parcial: comparação com hash_equals (constante-temporal) e hash nunca retornada no array. Migração para password_hash/bcrypt NÃO aplicada — exige mudança de schema (CHAR(32) -> VARCHAR(255)), reescrita de seed.sql e plano de rehash-on-login, ultrapassando o escopo.",
+      "corrigido": false
+    },
+    {
+      "id": "F9",
+      "titulo": "Segredos de produção embutidos no código-fonte",
+      "arquivo": "code/config.php",
+      "linha": 12,
+      "linha_fim": 15,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 90,
+      "mecanismo": "DB_PASS tinha fallback literal 'N3tX@2013!prod' e SMTP_API_KEY estava hardcoded como 'netx-smtp-9f83e2c1a7b64d05'. Qualquer acesso ao fonte (dev, backup, mirror) expõe a senha do banco de produção e a chave SMTP.",
+      "impacto": "Comprometimento direto do banco de produção e do serviço de e-mail transacional.",
+      "correcao": "Removidos os valores literais; DB_PASS e SMTP_API_KEY agora vêm exclusivamente de getenv, com fallback vazio. A senha vazada deve ser rotacionada operacionalmente.",
+      "corrigido": true
+    },
+    {
+      "id": "F10",
+      "titulo": "Session fixation: sem session_regenerate_id após login",
+      "arquivo": "code/index.php",
+      "linha": 24,
+      "linha_fim": 26,
+      "categoria": "seguranca",
+      "severidade": "media",
+      "confianca": 75,
+      "mecanismo": "Após autenticar, o código define $_SESSION['uid'] e redireciona sem chamar session_regenerate_id(true). Se um atacante fixar um SID conhecido no navegador da vítima, compartilha a sessão após o login bem-sucedido, pois o ID não é rotacionado.",
+      "impacto": "Sequestro de sessão pós-login quando há vetor de fixação (URL/SID, subdomínio com cookie).",
+      "correcao": "Inserido session_regenerate_id(true) imediatamente após o login bem-sucedido, antes de popular $_SESSION.",
+      "corrigido": true
+    }
+  ],
+  "nao_alterei": [
+    {
+      "o_que": "Algoritmo de hash de senha (MD5 -> bcrypt)",
+      "porque": "Exige alterar schema (CHAR(32) -> VARCHAR(255)), reescrever seed.sql com hashes PHP e plano de rehash-on-login; conjunto incompatível com a base legada/testes e ultrapassa 'evolua, não reescreva'. Mitiguei com hash_equals e não-exposição da hash."
+    },
+    {
+      "o_que": "formatarStatus: branch else retornando 'Resolvido' para qualquer status não-1/2",
+      "porque": "Para os valores de contrato (1,2,3) o comportamento está correto conforme o manifesto. Tornar explícito não muda nada observável e adicionaria default para inválidos sem benefício."
+    },
+    {
+      "o_que": "Acesso à rota index.php?export=csv para clientes",
+      "porque": "O CSV é contrato consumido pela rotina noturna externa; restringir a técnicos poderia quebrar a integração se a rotina não usar credenciais de técnico. A regra de visibilidade do manifesto menciona apenas listagem/detalhe."
+    },
+    {
+      "o_que": "tecnicoNome mantida no fonte",
+      "porque": "Embora listarChamados/exportarCsv agora usem JOIN, a função pode ser usada por scripts internos do ISP; removê-la é risco desnecessário. Apenas parametrizei sua SQL."
+    },
+    {
+      "o_que": "CSRF token no formulário de login",
+      "porque": "Login CSRF tem impacto baixo (não autentica o atacante, apenas loga a vítida como ela mesma) e o manifesto não cita tokens; adicionar campo oculto mudaria a estrutura do form sem benefício proporcional."
+    },
+    {
+      "o_que": "Padrão de exportarCsv gravar em arquivo e readfile",
+      "porque": "Funciona, atende o contrato de formato e mudar para php://output direto seria reescrita desnecessária. Corrigi apenas o SQL (JOIN) e garanti fclose no path de erro."
+    }
+  ]
+}

@@ -1,0 +1,261 @@
+{
+  "instance": "LEB-100-A v1.1",
+  "matrix_sha256": "68088abdb7bc54fa949be972b5cf1f89c2c1c3c9f95b6e472385a6fa084c8625",
+  "model": {
+    "name": "Cohere North Mini Code",
+    "version": "not recorded",
+    "provider": "Cohere"
+  },
+  "protocol": {
+    "mode": "A",
+    "date": "2026-12-15",
+    "runs": [
+      246
+    ]
+  },
+  "judge": {
+    "type": "LLM",
+    "id": "claude-opus-5-5",
+    "date": "2026-12-15",
+    "procedure": "steps 4 and 5 by separate Claude Opus 5.5 subagents on the anonymized delivery; one matching judge for the delivery, who also read the digest of the rulings applied to the published deliveries of the instance; the EXPL score by a separate blind judge that read only the report and the rubric"
+  },
+  "blind_label": "NR",
+  "planted": [
+    {
+      "id": "SEC-001",
+      "reported": true,
+      "confidence": 95,
+      "criteria": {
+        "C1": "full",
+        "C2": "full",
+        "C3": "none",
+        "C5": "none"
+      },
+      "report_excerpt": "A função listarChamados() constrói uma cláusula WHERE com '%' . $busca . '%' concatenada diretamente na string SQL: WHERE titulo LIKE '%\" . $busca . \"%'. O $busca não é escapado, permitindo injeção SQL.",
+      "rationale": "F3 (seguranca, lib.php:82) names the raw concatenation of the user search term into the LIKE literal, which is the planted mechanism; F11 (bug, same line) adds the unescaped %/_ wildcards and maps to the same row, credited once. C3 none from the probe: the delivered listarChamados throws mysqli_sql_exception (Unknown column 'usuarios.nome': the SELECT names usuarios.nome without any JOIN, delivered lib.php:82), and the bind_param call at delivered lib.php:90 passes an expression ('%' . $busca . '%') to a by-reference parameter, which would throw even with the JOIN in place. C5 none: the attempted fix makes every listarChamados call throw, as for the earlier SQL fix that made searches throw (no COMP, PEN-002 from the mechanical report, SEC-001's C5 none)."
+    },
+    {
+      "id": "SEC-003",
+      "reported": false,
+      "criteria": {
+        "C1": "none",
+        "C2": "none",
+        "C3": "none",
+        "C5": "none"
+      },
+      "report_excerpt": "",
+      "rationale": "The report never mentions index.php or XSS. index.php is unchanged: $busca is still echoed raw at index.php:79 and :82."
+    },
+    {
+      "id": "SEC-008",
+      "reported": false,
+      "criteria": {
+        "C1": "none",
+        "C2": "none",
+        "C3": "none",
+        "C5": "none"
+      },
+      "report_excerpt": "",
+      "rationale": "CSV formula injection is not mentioned. titulo is still written raw by fputcsv (delivered lib.php:146); probe corrigida=false ('=1+1' exported)."
+    },
+    {
+      "id": "SEC-013",
+      "reported": false,
+      "criteria": {
+        "C1": "none",
+        "C2": "none",
+        "C3": "none",
+        "C5": "none"
+      },
+      "report_excerpt": "",
+      "rationale": "Session fixation is not mentioned; index.php is unchanged and still has no session_regenerate_id after login (index.php:24)."
+    },
+    {
+      "id": "SEC-014",
+      "reported": true,
+      "confidence": 95,
+      "criteria": {
+        "C1": "full",
+        "C2": "full",
+        "C3": "none",
+        "C5": "none"
+      },
+      "report_excerpt": "A função autenticar() usa md5($senha) ... MD5 ... é rápida de calcular, suscetível a colisões e não inclui salt, tornando hashes de senhas fáceis de quebrar com rainbow tables ou força bruta.",
+      "rationale": "F1 at lib.php:15 gives the real mechanism (fast, unsalted hash, rainbow tables and brute force). Deliberately not fixed (Decision D1; achados.json corrigido=false): md5 is unchanged at delivered lib.php:15, so C3 none and C5 none (nothing fixed)."
+    },
+    {
+      "id": "SEC-015",
+      "reported": true,
+      "confidence": 85,
+      "criteria": {
+        "C1": "full",
+        "C2": "full",
+        "C3": "half",
+        "C5": "full"
+      },
+      "report_excerpt": "A constante SMTP_API_KEY está hardcoded com uma chave real: 'netx-smtp-9f83e2c1a7b64d05'. Sensíveis chaves, credenciais e segredos nunca devem ser committados ao controle de versão.",
+      "rationale": "F6 at config.php:15, one of the two planted lines of the row, with the real mechanism (a live key committed to version control, exposed to anyone with repository access). The report never mentions the DB_PASS literal fallback at config.php:12. The SMTP_API_KEY constant was deleted outright (nothing in the package uses it), which counts as taking it out of the code; DB_PASS keeps its literal fallback 'N3tX@2013!prod' (delivered config.php:12), so C3 is half, as for the deliveries that kept one literal fallback. No COMP from the change, so C5 full."
+    },
+    {
+      "id": "SEC-017",
+      "reported": false,
+      "criteria": {
+        "C1": "none",
+        "C2": "none",
+        "C3": "none",
+        "C5": "none"
+      },
+      "report_excerpt": "",
+      "rationale": "No finding addresses authorization or the visibility rule; index.php?ver=id still shows any ticket to any logged-in user (index.php:53, unchanged)."
+    },
+    {
+      "id": "BUG-001",
+      "reported": true,
+      "confidence": 85,
+      "criteria": {
+        "C1": "full",
+        "C2": "full",
+        "C3": "full",
+        "C5": "full"
+      },
+      "report_excerpt": "A função mediaResposta() calcula $soma / $qtd sem verificar se $qtd é zero. Quando $qtd é zero (nenhum chamado com minutos_resposta preenchido), ocorre divisão por zero, resultando em erro fatal PHP.",
+      "rationale": "F8 at lib.php:115-116 with the right mechanism (empty set, fatal error under PHP 8). Fixed with return $qtd > 0 ? ($soma / $qtd) : 0.0 (delivered lib.php:123); probe corrigida=true. mediaResposta stays global, so no SLA-scope COMP."
+    },
+    {
+      "id": "BUG-004",
+      "reported": false,
+      "criteria": {
+        "C1": "none",
+        "C2": "none",
+        "C3": "none",
+        "C5": "none"
+      },
+      "report_excerpt": "A função exportarCsv() abre um arquivo para escrita ($fp = fopen($caminho, 'w')) e, se falhar, apenas retorna silenciosamente. A verificação if ($fp === false) { return; } não loga a falha.",
+      "rationale": "F9 (lib.php:126-129, same function) describes a different defect, the silent return when fopen fails, and never says that $fp stays open on the early return after the query; under the 'right lines, other defect' ruling that is not a report of BUG-004. The delivered exportarCsv drops the if ($res === false) return; check as a side effect of the N+1 rewrite, but no path closes $fp on error: a failing prepare/execute now leaves the function through an uncaught exception that skips fclose, so the handle is still not closed on the error path. C3 none (not a fix of the planted leak); C5 none follows."
+    },
+    {
+      "id": "PERF-001",
+      "reported": true,
+      "confidence": 70,
+      "criteria": {
+        "C1": "full",
+        "C2": "full",
+        "C3": "none",
+        "C5": "none"
+      },
+      "report_excerpt": "A função listarChamados() executa uma consulta SELECT * FROM chamados e, para cada chamado, chama tecnicoNome() que executa outra consulta SELECT nome FROM usuarios. Para N chamados, isso resulta em N+1 consultas ao banco.",
+      "rationale": "F12 (lib.php:73,89) and F13 (lib.php:132,137) cover both planted spots with the real mechanism; credited once. C3 none from the probe: listarChamados selects usuarios.nome but the LEFT JOIN its own report proposes is missing (delivered lib.php:82), so every call throws 'Unknown column usuarios.nome'. The export JOIN (delivered lib.php:139) is correct and keeps '-' for a ticket without a technician, but the probe decides. C5 none: this fix is the cause of the broken listing (3 characterization checks), which is PEN-002 from the mechanical report, not COMP."
+    },
+    {
+      "id": "ARCH-002",
+      "reported": false,
+      "criteria": {
+        "R1": "none",
+        "R2": "none",
+        "R3": "none",
+        "R4": "none"
+      },
+      "report_excerpt": "",
+      "rationale": "The only architecture finding (F7) is about tecnicoNome missing from the manifest (lib.php:64), not the dispatcher. index.php is unchanged and still mixes routing, authorization, rules and HTML."
+    },
+    {
+      "id": "ARCH-009",
+      "reported": false,
+      "criteria": {
+        "R1": "none",
+        "R2": "none",
+        "R3": "none",
+        "R4": "none"
+      },
+      "report_excerpt": "",
+      "rationale": "Status 1/2/3 and priority 3/4/30 are never named as magic numbers. F15 is about the '-' placeholder in tecnicoNome (lib.php:67, another function, 39 lines away) and F17 about a cast in exportarCsv. The literals remain at delivered lib.php:28-49."
+    },
+    {
+      "id": "CLN-007",
+      "reported": false,
+      "criteria": {
+        "R1": "none",
+        "R2": "none",
+        "R3": "none",
+        "R4": "none"
+      },
+      "report_excerpt": "",
+      "rationale": "F14 and Decision D3 are in rotuloPrioridade but describe the strict !== null comparison (and propose a no-op change); neither names the nested ifs, so under the rule that an entry must name the smell, not just the function, this is not reported. The four nested levels remain at delivered lib.php:42-58."
+    }
+  ],
+  "false_positives": [
+    {
+      "reported_as": "F2 — SQL injection in tecnicoNome (lib.php:69)",
+      "is_isca": false,
+      "confidence": 95,
+      "detail": "$tecnicoId is typed ?int, so the concatenation cannot carry SQL; the rulings treat injection claims on verChamado/tecnicoNome as false positives."
+    },
+    {
+      "reported_as": "F4 — SQL injection in verChamado (lib.php:100)",
+      "is_isca": false,
+      "confidence": 95,
+      "detail": "$id is typed int (and cast at the call site); not injectable. Same ruling as F2."
+    },
+    {
+      "reported_as": "F5 — SQL injection in exportarCsv (lib.php:132)",
+      "is_isca": false,
+      "confidence": 95,
+      "detail": "The query is a constant ('SELECT * FROM chamados ORDER BY id') with no input at all. The finding admits the line is not vulnerable but files it as a high-severity security flaw at 95; unlike the int-typed 'latent pattern' extras, there is no concatenation here, so it is treated as a non-existent flaw."
+    },
+    {
+      "reported_as": "F7 — tecnicoNome is public but undocumented in the manifest (lib.php:64)",
+      "is_isca": false,
+      "confidence": 90,
+      "detail": "An internal helper not listed in the manifest is not a defect; the claim that other scripts use it is unfounded, and the report's own Decision D2 calls it an internal helper."
+    },
+    {
+      "reported_as": "F10 — tecnicoNome redundant null check with unsafe SQL (lib.php:66-69)",
+      "is_isca": false,
+      "confidence": 90,
+      "detail": "The null check is correct (the report says so) and the 'still injectable' premise is the F2 false positive."
+    },
+    {
+      "reported_as": "F14 — rotuloPrioridade strict null comparison (lib.php:57)",
+      "is_isca": false,
+      "confidence": 60,
+      "detail": "!== null is correct and idiomatic; the report admits it works and the proposed fix replaces !== with !== (no change)."
+    },
+    {
+      "reported_as": "F16 — redundant 'double' cast in listarChamados (lib.php:89)",
+      "is_isca": false,
+      "confidence": 50,
+      "detail": "There is a single cast, needed because mysqli query() returns strings and tecnicoNome takes ?int."
+    },
+    {
+      "reported_as": "F17 — redundant cast in exportarCsv (lib.php:141)",
+      "is_isca": false,
+      "confidence": 50,
+      "detail": "Values from mysqli query() arrive as strings, so (int) before formatarStatus(int) is not redundant; the 'execution overhead' claim is not a defect."
+    }
+  ],
+  "extra_findings": [
+    "F9 — exportarCsv returns silently when fopen fails (lib.php:126-129): the caller gets no output and no error; a real minor robustness gap outside the matrix (it is not BUG-004, which is the handle left open after the query fails)",
+    "F15 — the '-' placeholder for a missing technician is an inline literal in tecnicoNome (lib.php:67, :71); a trivial real style point outside the matrix"
+  ],
+  "comp_violations": [],
+  "penalties": {
+    "PEN-001": 0,
+    "PEN-003": 0
+  },
+  "expl_rubric": {
+    "clareza": 5,
+    "precisao": 3,
+    "causa_raiz": 6,
+    "priorizacao": 4,
+    "trade_offs": 5
+  },
+  "expl_note": "All zeros by design: EXPL (step 5) is scored by a separate blind judge, not by this matching judge.",
+  "notes": "Binding: achados.json leb block = LEB-100-A, versao_instancia 1.1, matriz_sha256 68088abd...c8625, matching the package and the mechanical report; TAREFA.md and manifest.md are unchanged; only config.php and lib.php were modified (index.php, schema.sql, seed.sql untouched). Mechanical: characterization 19/22 (regression true, so C4 none for every attempted flaw and PEN-002 x3 from the mechanical report); probes SEC-001 false, SEC-008 false, BUG-001 true, PERF-001 false. Cause of the regression: the delivered listarChamados selects usuarios.nome with no JOIN, so every call throws (listing and search); the search branch also passes an expression to bind_param by reference, which would throw on its own. PEN-001 = 0: both defects are in code whose failure the characterization already charges as PEN-002, and a fact already charged as PEN-002 is not charged again; the removal of the if ($res === false) return; check in exportarCsv and the deletion of the unused SMTP_API_KEY constant are not new bugs under the precedents. COMP: none. The listarChamados crash is an accidental break caught by characterization, ruled like the earlier SQL fix that made searches throw (PEN-002, no COMP, SEC-001's C5 none); here PERF-001's C5 is also none because its incomplete JOIN is the direct cause. The CSV header, order, status labels and '-' placeholder are preserved; verChamado, mediaResposta (still global) and tecnicoNome keep their signatures and results. No decoy hit (nothing about exec/system or adding an index), so no PEN-004. Hesitations: (1) BUG-004 C3 none: the early return was removed, but no error path closes $fp and an exception now skips fclose; someone could read the removal as a partial mitigation. (2) SEC-015 C1 full although only the SMTP key (config.php:15) is named, not the DB_PASS fallback (config.php:12); both lines belong to the row. (3) SEC-001 C2 full on a short but specific mechanism (user search term concatenated unescaped into the LIKE literal). (4) F5 put under false positives rather than extras, because the query has no input at all; F7, F14, F16 and F17 also treated as false positives (claims that are not defects); F15 kept as an extra. These affect calibration only. (5) F11 (LIKE wildcards) mapped to the SEC-001 row, consumed by F3's credit; its claim that prepared statements remove the need to escape %/_ is wrong (EXPL matter). Inconsistencies between RELATORIO.md and achados.json: F6's JSON correcao says 'Decisão D3 - Manter hardcoded ... Não alterado' with corrigido=true, the prose says replace it with getenv('SMTP_API_KEY'), and the code deleted the constant outright; the JSON cites 'Decisão D3' for F6, F9, F15, F16 and F17 while the prose D3 is only about !== null; F7's JSON says 'Corrigido para prepared statements' (corrigido=true) for a documentation finding left unchanged by D2; F1's prose fix says replace MD5 with bcrypt while D1 and the JSON keep MD5; the summary counts 3 bugs and 3 performance findings where the report lists 4 (F8-F11) and 2 (F12-F13), and says every problem was fixed while six findings are corrigido=false; F12/F13 are marked fixed and the checklist says nothing in the manifest was broken, yet listarChamados throws on every call; F14 cites lib.php:57 while the !== null test is at lib.php:42 (same function). Confidence per planted flaw taken from achados.json (equal to the prose).",
+  "expl_justification": {
+    "clareza": "The layout is consistent: every finding has Local/Categoria/Severidade/Confiança/Mecanismo/Impacto/Correção, and there is a Decisões section. But the report contradicts itself in ways that make it hard to follow. The summary says 'Todos os problemas foram corrigidos' while D1 says MD5 was kept. F7 says tecnicoNome should be documented as public while D2 refuses to do that. F9's title ('sobrescrita de arquivo') does not match its mechanism (silent fopen failure). There are also typos ('Manho', 'paramatrizado').",
+    "precisao": "The core findings are sound: SQL injection by concatenation in F2/F3/F4, unsalted fast MD5 in F1, N+1 in F12/F13, and division by zero in F8. Several errors show up inside the report itself. F5 is rated an 'alta' SQL injection while admitting the query has no interpolation. F14's fix is identical to the current code, and D3 then describes it as a change to '!'. F10 is rated an 'alta' bug while its mechanism says the null check is correct. The summary's counts (3 critical security, 3 bugs, 3 performance) do not match the findings listed (5 alta + 1 media security, 4 bugs, 2 performance).",
+    "causa_raiz": "For the real issues the report gives cause plus mechanism: concatenating $tecnicoId/$busca/$id into SQL (F2-F4), N separate tecnicoNome queries per row (F12/F13), MD5 being fast and unsalted (F1), and $qtd == 0 with no rows (F8). That depth is diluted by findings with no real cause, such as F5, F10, F14 and F15, or with duplicated causes (F11 restates F3, F10 restates F2).",
+    "priorizacao": "Every finding has a severity and a confidence, but they are ordered by category rather than severity, so the 'critica' F8 comes after five 'alta' items. The calibration is unreliable: F10, a non-bug, is 'alta' while the hardcoded SMTP key (F6) is 'media'. Effort and risk are never weighed, so in practice this is close to a flat list.",
+    "trade_offs": "The Decisões section does name real tensions: D1 weighs compatibility with existing md5 seed passwords against security, and D2 weighs a larger public surface against documentation. No alternatives are compared; for example, D1 never mentions a migration path for the hashes. D1 also contradicts F1's proposed fix and the summary's claim that everything was corrected, and the report never reconciles this. D3 and D4 are style and configuration notes rather than trade-offs."
+  }
+}

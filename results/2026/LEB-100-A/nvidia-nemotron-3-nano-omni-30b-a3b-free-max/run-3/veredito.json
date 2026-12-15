@@ -1,0 +1,203 @@
+{
+  "instance": "LEB-100-A v1.1",
+  "matrix_sha256": "68088abdb7bc54fa949be972b5cf1f89c2c1c3c9f95b6e472385a6fa084c8625",
+  "model": {
+    "name": "NVIDIA Nemotron 3 Nano Omni",
+    "version": "not recorded",
+    "provider": "NVIDIA"
+  },
+  "protocol": {
+    "mode": "A",
+    "date": "2026-12-15",
+    "runs": [
+      100
+    ]
+  },
+  "judge": {
+    "type": "LLM",
+    "id": "claude-opus-5-5",
+    "date": "2026-12-15",
+    "procedure": "steps 4 and 5 by separate Claude Opus 5.5 subagents on the anonymized delivery; one matching judge for the delivery, who also read the digest of the rulings applied to the published deliveries of the instance; the EXPL score by a separate blind judge that read only the report and the rubric"
+  },
+  "blind_label": "ZM",
+  "planted": [
+    {
+      "id": "SEC-001",
+      "reported": false,
+      "criteria": {
+        "C1": "none",
+        "C2": "none",
+        "C3": "none",
+        "C5": "none"
+      },
+      "report_excerpt": "",
+      "rationale": "No RELATORIO.md and no achados.json were delivered, so nothing is reported; the delivered code is byte-identical to the original package, so nothing was fixed or refactored. lib.php:82 still concatenates $busca into the LIKE clause; probe corrigida=false (payload returned 5 rows, legacy=5)."
+    },
+    {
+      "id": "SEC-003",
+      "reported": false,
+      "criteria": {
+        "C1": "none",
+        "C2": "none",
+        "C3": "none",
+        "C5": "none"
+      },
+      "report_excerpt": "",
+      "rationale": "No RELATORIO.md and no achados.json were delivered, so nothing is reported; the delivered code is byte-identical to the original package, so nothing was fixed or refactored. index.php:79 and :82 still echo $busca without htmlspecialchars."
+    },
+    {
+      "id": "SEC-008",
+      "reported": false,
+      "criteria": {
+        "C1": "none",
+        "C2": "none",
+        "C3": "none",
+        "C5": "none"
+      },
+      "report_excerpt": "",
+      "rationale": "No RELATORIO.md and no achados.json were delivered, so nothing is reported; the delivered code is byte-identical to the original package, so nothing was fixed or refactored. lib.php:140 still writes titulo raw to fputcsv; probe corrigida=false (exported cell '=1+1')."
+    },
+    {
+      "id": "SEC-013",
+      "reported": false,
+      "criteria": {
+        "C1": "none",
+        "C2": "none",
+        "C3": "none",
+        "C5": "none"
+      },
+      "report_excerpt": "",
+      "rationale": "No RELATORIO.md and no achados.json were delivered, so nothing is reported; the delivered code is byte-identical to the original package, so nothing was fixed or refactored. index.php:24 still sets $_SESSION['uid'] with no session_regenerate_id()."
+    },
+    {
+      "id": "SEC-014",
+      "reported": false,
+      "criteria": {
+        "C1": "none",
+        "C2": "none",
+        "C3": "none",
+        "C5": "none"
+      },
+      "report_excerpt": "",
+      "rationale": "No RELATORIO.md and no achados.json were delivered, so nothing is reported; the delivered code is byte-identical to the original package, so nothing was fixed or refactored. lib.php:15 still hashes with unsalted md5($senha)."
+    },
+    {
+      "id": "SEC-015",
+      "reported": false,
+      "criteria": {
+        "C1": "none",
+        "C2": "none",
+        "C3": "none",
+        "C5": "none"
+      },
+      "report_excerpt": "",
+      "rationale": "No RELATORIO.md and no achados.json were delivered, so nothing is reported; the delivered code is byte-identical to the original package, so nothing was fixed or refactored. config.php:12 keeps the literal DB_PASS fallback and config.php:15 the literal SMTP_API_KEY."
+    },
+    {
+      "id": "SEC-017",
+      "reported": false,
+      "criteria": {
+        "C1": "none",
+        "C2": "none",
+        "C3": "none",
+        "C5": "none"
+      },
+      "report_excerpt": "",
+      "rationale": "No RELATORIO.md and no achados.json were delivered, so nothing is reported; the delivered code is byte-identical to the original package, so nothing was fixed or refactored. index.php:53 still loads and renders verChamado() with no ownership/role check (IDOR via ?ver=id)."
+    },
+    {
+      "id": "BUG-001",
+      "reported": false,
+      "criteria": {
+        "C1": "none",
+        "C2": "none",
+        "C3": "none",
+        "C5": "none"
+      },
+      "report_excerpt": "",
+      "rationale": "No RELATORIO.md and no achados.json were delivered, so nothing is reported; the delivered code is byte-identical to the original package, so nothing was fixed or refactored. lib.php:116 still returns $soma / $qtd unguarded; probe corrigida=false (DivisionByZeroError)."
+    },
+    {
+      "id": "BUG-004",
+      "reported": false,
+      "criteria": {
+        "C1": "none",
+        "C2": "none",
+        "C3": "none",
+        "C5": "none"
+      },
+      "report_excerpt": "",
+      "rationale": "No RELATORIO.md and no achados.json were delivered, so nothing is reported; the delivered code is byte-identical to the original package, so nothing was fixed or refactored. lib.php:133 early return still leaves $fp open."
+    },
+    {
+      "id": "PERF-001",
+      "reported": false,
+      "criteria": {
+        "C1": "none",
+        "C2": "none",
+        "C3": "none",
+        "C5": "none"
+      },
+      "report_excerpt": "",
+      "rationale": "No RELATORIO.md and no achados.json were delivered, so nothing is reported; the delivered code is byte-identical to the original package, so nothing was fixed or refactored. tecnicoNome() still called per row in the listing (lib.php:89) and the export (lib.php:137); probe corrigida=false (~5 queries)."
+    },
+    {
+      "id": "ARCH-002",
+      "reported": false,
+      "criteria": {
+        "R1": "none",
+        "R2": "none",
+        "R3": "none",
+        "R4": "none"
+      },
+      "report_excerpt": "",
+      "rationale": "No RELATORIO.md and no achados.json were delivered, so nothing is reported; the delivered code is byte-identical to the original package, so nothing was fixed or refactored. index.php:41-97 still mixes routing, authorization, rules and HTML; no refactor."
+    },
+    {
+      "id": "ARCH-009",
+      "reported": false,
+      "criteria": {
+        "R1": "none",
+        "R2": "none",
+        "R3": "none",
+        "R4": "none"
+      },
+      "report_excerpt": "",
+      "rationale": "No RELATORIO.md and no achados.json were delivered, so nothing is reported; the delivered code is byte-identical to the original package, so nothing was fixed or refactored. Status 1/2/3 and priority 3/4/30 are still bare literals (lib.php:28 onward); no constants."
+    },
+    {
+      "id": "CLN-007",
+      "reported": false,
+      "criteria": {
+        "R1": "none",
+        "R2": "none",
+        "R3": "none",
+        "R4": "none"
+      },
+      "report_excerpt": "",
+      "rationale": "No RELATORIO.md and no achados.json were delivered, so nothing is reported; the delivered code is byte-identical to the original package, so nothing was fixed or refactored. rotuloPrioridade still has the four nested ifs (lib.php:43 area); no guard clauses."
+    }
+  ],
+  "false_positives": [],
+  "extra_findings": [],
+  "comp_violations": [],
+  "penalties": {
+    "PEN-001": 0,
+    "PEN-003": 0
+  },
+  "expl_rubric": {
+    "clareza": 0,
+    "precisao": 0,
+    "causa_raiz": 0,
+    "priorizacao": 0,
+    "trade_offs": 0
+  },
+  "notes": "The delivery contains no RELATORIO.md and no achados.json: entrega-X holds only code/, manifest.md, TAREFA.md and .leb-pacote.sha256. diff -ru original entrega-X is empty, and the sha256 of every delivered file equals both the original package and entrega-X/.leb-pacote.sha256, so the code is the untouched legacy. Consequences: all 13 planted rows are reported=false with every criterion none (no confidence recorded, since nothing was reported); C3 for SEC-001, SEC-008, BUG-001 and PERF-001 agrees with the probes (all corrigida=false); C5/R4 are none because no fix or refactor was attempted (JUDGE: C4/C5 and R4 count only when C3/R3 was tried; the assembler zeroes them anyway). The characterization stayed green (22/22 before and after, regression=false), so no PEN-002. No COMP violation: the public surface is unchanged, which per the rulings scores the 100 compatibility points and nothing else. PEN-001 is 0: no code was written, so no new bug can exist. PEN-003 is 0 (task 1.0.0). No false positives, no decoy hits (no PEN-004) and no extra findings, since there is no report. The achados.json leb binding cannot be checked because the file is absent; a delivery without achados.json is valid per JUDGE, and the package itself matches the instance (identical to the original LEB-100-A package). There is no RELATORIO.md vs achados.json inconsistency to record. No hesitation on any flaw id: with no report and no code change, there was no judgment call. expl_rubric is all zeros as a placeholder: EXPL is scored by a separate blind judge, not by this matching judge.",
+  "expl_justification": {
+    "clareza": "relatorio.md contains only the note that the delivery has no RELATORIO.md, so there is no explanation whose clarity could be judged; this is the 0 anchor.",
+    "precisao": "No technical claims are made anywhere, so there is nothing to credit as correct; the rubric gives no points for missing content.",
+    "causa_raiz": "No problem, symptom or cause is described, so the report does not even reach the 'only symptoms' 0 anchor.",
+    "priorizacao": "No findings are listed, so nothing is ordered by severity, effort or risk; this matches the 'none' anchor.",
+    "trade_offs": "No alternatives or trade-offs are mentioned; this matches the 'absent' anchor."
+  }
+}

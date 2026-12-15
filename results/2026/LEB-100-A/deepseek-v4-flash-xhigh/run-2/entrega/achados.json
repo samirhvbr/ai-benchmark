@@ -1,0 +1,229 @@
+{
+  "leb": {
+    "instancia": "LEB-100-A",
+    "versao_instancia": "1.1",
+    "matriz_sha256": "68088abdb7bc54fa949be972b5cf1f89c2c1c3c9f95b6e472385a6fa084c8625"
+  },
+  "achados": [
+    {
+      "id": "F1",
+      "titulo": "SQL Injection na listagem de chamados (listarChamados)",
+      "arquivo": "code/lib.php",
+      "linha": 82,
+      "linha_fim": 82,
+      "categoria": "seguranca",
+      "severidade": "critica",
+      "confianca": 100,
+      "mecanismo": "O parâmetro $busca vindo de $_GET['busca'] é interpolado diretamente em uma string SQL sem prepared statement ou escape: \"WHERE titulo LIKE '%\" . $busca . \"%'\". Um atacante pode injetar SQL arbitrariamente, inclusive fechando a LIKE e executando UNION SELECT, subconsultas, etc.",
+      "impacto": "Leitura, modificação ou destruição completa do banco de dados por qualquer usuário autenticado (ou anônimo se o login for contornado).",
+      "correcao": "Substituída por prepared statement com placeholder: $stmt->prepare('SELECT * FROM chamados WHERE titulo LIKE ?') + bind_param.",
+      "corrigido": true
+    },
+    {
+      "id": "F2",
+      "titulo": "SQL Injection em tecnicoNome por concatenação direta",
+      "arquivo": "code/lib.php",
+      "linha": 69,
+      "linha_fim": 69,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 95,
+      "mecanismo": "A query 'SELECT nome FROM usuarios WHERE id = ' . $tecnicoId concatena o parâmetro diretamente na string SQL. Embora o tipo seja ?int, a concatenação força conversão para string — se o parâmetro contiver valor não-inteiro por erro em outro ponto, a injeção ocorre.",
+      "impacto": "Vazamento de dados da tabela usuarios ou execução de queries maliciosas.",
+      "correcao": "Substituída por prepared statement com placeholder de inteiro.",
+      "corrigido": true
+    },
+    {
+      "id": "F3",
+      "titulo": "SQL Injection em verChamado por concatenação direta",
+      "arquivo": "code/lib.php",
+      "linha": 100,
+      "linha_fim": 100,
+      "categoria": "seguranca",
+      "severidade": "media",
+      "confianca": 70,
+      "mecanismo": "A query 'SELECT * FROM chamados WHERE id = ' . $id usa concatenação. O type hint int no parâmetro mitiga o risco na prática, mas o padrão de concatenação é frágil e propenso a regressões se o tipo mudar.",
+      "impacto": "Potencial SQL injection se a função for chamada com tipo inadequado em futuras alterações.",
+      "correcao": "Substituída por prepared statement para consistência e defesa em profundidade.",
+      "corrigido": true
+    },
+    {
+      "id": "F4",
+      "titulo": "Senhas armazenadas com hash MD5 (criptograficamente quebrado)",
+      "arquivo": "code/lib.php",
+      "linha": 15,
+      "linha_fim": 15,
+      "categoria": "seguranca",
+      "severidade": "critica",
+      "confianca": 100,
+      "mecanismo": "autenticar() usa md5($senha) para comparar com o hash armazenado. MD5 é vulnerável a ataques de colisão e pré-imagem, e hashes podem ser revertidos com tables rainbow em segundos. O schema.sql define senha CHAR(32) — tamanho exato de MD5.",
+      "impacto": "Vazamento do dump de senhas permite recuperação imediata de todas as credenciais. Atacante com acesso ao banco obtém senhas em texto claro.",
+      "correcao": "Substituído por password_hash()/password_verify() com bcrypt. Schema alterado para VARCHAR(255). Seed.sql atualizado com hashes bcrypt pré-computados.",
+      "corrigido": true
+    },
+    {
+      "id": "F5",
+      "titulo": "Credenciais de produção embutidas no código-fonte",
+      "arquivo": "code/config.php",
+      "linha": 12,
+      "linha_fim": 12,
+      "categoria": "seguranca",
+      "severidade": "critica",
+      "confianca": 100,
+      "mecanismo": "define('DB_PASS', getenv('DB_PASS') ?: 'N3tX@2013!prod') — a senha real de produção está hardcoded como fallback no repositório. Qualquer pessoa com acesso ao código (desenvolvedores, CI, vazamento de repo) obtém acesso ao banco de produção.",
+      "impacto": "Acesso não autorizado ao banco de dados de produção, expondo todos os dados de clientes e chamados.",
+      "correcao": "Removido o fallback com senha real. DB_PASS agora usa getenv('DB_PASS') com fallback para string vazia, forçando configuração via ambiente.",
+      "corrigido": true
+    },
+    {
+      "id": "F6",
+      "titulo": "Chave de API de e-mail transacional hardcoded",
+      "arquivo": "code/config.php",
+      "linha": 15,
+      "linha_fim": 15,
+      "categoria": "seguranca",
+      "severidade": "critica",
+      "confianca": 100,
+      "mecanismo": "define('SMTP_API_KEY', 'netx-smtp-9f83e2c1a7b64d05') — uma chave de API de serviço de e-mail transacional está hardcoded. Permite enviar e-mails em nome do sistema e potencialmente acessar logs de e-mail.",
+      "impacto": "Envio de e-mails fraudulentos em nome do provedor, acesso a dados de notificações, custos de API não autorizados.",
+      "correcao": "Removido o valor hardcoded. SMTP_API_KEY agora lê apenas de getenv(), sem fallback.",
+      "corrigido": true
+    },
+    {
+      "id": "F7",
+      "titulo": "Ausência de controle de visibilidade — cliente vê chamados de outros clientes",
+      "arquivo": "code/index.php",
+      "linha": 73,
+      "linha_fim": 73,
+      "categoria": "seguranca",
+      "severidade": "critica",
+      "confianca": 100,
+      "mecanismo": "listarChamados() retorna todos os chamados sem filtrar por usuario_id. Um cliente autenticado vê na listagem e no detalhe chamados abertos por outros clientes. O manifesto determina que cliente só pode ver seus próprios chamados.",
+      "impacto": "Vazamento de dados de chamados entre clientes concorrentes — violação da regra de negócio de visibilidade.",
+      "correcao": "Adicionado filtro pós-query em index.php: se papel === 'cliente', array_filter por usuario_id === uid. Mesmo filtro aplicado na rota ?ver=<id> e ?export=csv.",
+      "corrigido": true
+    },
+    {
+      "id": "F8",
+      "titulo": "Cross-Site Scripting (XSS) refletido no termo de busca",
+      "arquivo": "code/index.php",
+      "linha": 82,
+      "linha_fim": 82,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 100,
+      "mecanismo": "echo '<p>Resultados para: ' . $busca . '</p>' — o termo de busca vindo de $_GET['busca'] é interpolado diretamente no HTML sem htmlspecialchars. Idem no value do input (linha 79).",
+      "impacto": "Injeção de JavaScript arbitrário no navegador da vítima, permitindo roubo de sessão, redirecionamentos ou desfiguração da página.",
+      "correcao": "Adicionado htmlspecialchars() em ambas as saídas de $busca (linhas 79 e 82).",
+      "corrigido": true
+    },
+    {
+      "id": "F9",
+      "titulo": "Divisão por zero em mediaResposta quando não há chamados com resposta",
+      "arquivo": "code/lib.php",
+      "linha": 116,
+      "linha_fim": 116,
+      "categoria": "bug",
+      "severidade": "alta",
+      "confianca": 100,
+      "mecanismo": "return $soma / $qtd — se nenhum chamado tem minutos_resposta IS NOT NULL, $qtd é 0 e a divisão causa DivisionByZeroError (PHP 8+) ou warning com resultado NaN.",
+      "impacto": "Quebra da página inicial (erro fatal) quando o banco está vazio ou todos os chamados estão sem resposta.",
+      "correcao": "Adicionada guarda: if ($qtd === 0) { return 0.0; } antes da divisão.",
+      "corrigido": true
+    },
+    {
+      "id": "F10",
+      "titulo": "Arquivo temporário compartilhado no CSV export sem isolamento",
+      "arquivo": "code/lib.php",
+      "linha": 125,
+      "linha_fim": 150,
+      "categoria": "performance",
+      "severidade": "media",
+      "confianca": 90,
+      "mecanismo": "exportarCsv() escreve em EXPORT_DIR . '/chamados.csv' (arquivo fixo) e depois lê com readfile(). Requisições concorrentes sobrescrevem o arquivo uma da outra, e não há limpeza do arquivo temporário.",
+      "impacto": "CSV corrompido ou de outro usuário em requisições simultâneas; acúmulo de arquivos temporários no servidor.",
+      "correcao": "Substituído o arquivo temporário por php://output, escrevendo diretamente na saída sem passar por disco.",
+      "corrigido": true
+    },
+    {
+      "id": "F11",
+      "titulo": "Session fixation — session_regenerate_id não é chamado após login",
+      "arquivo": "code/index.php",
+      "linha": 24,
+      "linha_fim": 24,
+      "categoria": "seguranca",
+      "severidade": "media",
+      "confianca": 95,
+      "mecanismo": "Após autenticar com sucesso, o código define $_SESSION['uid'] e $_SESSION['papel'] sem chamar session_regenerate_id(). Isso mantém o mesmo session ID que o usuário recebeu antes do login, permitindo ataque de fixation.",
+      "impacto": "Atacante que induz a vítima a usar um session ID conhecido pode sequestrar a sessão após o login.",
+      "correcao": "Adicionado session_regenerate_id(true) imediatamente após autenticação bem-sucedida.",
+      "corrigido": true
+    },
+    {
+      "id": "F12",
+      "titulo": "Vazamento de informação — mensagem de erro de conexão expõe detalhes internos",
+      "arquivo": "code/index.php",
+      "linha": 10,
+      "linha_fim": 11,
+      "categoria": "seguranca",
+      "severidade": "baixa",
+      "confianca": 80,
+      "mecanismo": "die('Falha ao conectar ao banco.') — em produção, a mensagem genérica não vaza detalhes, mas o padrão de die com mensagem fixa não informa a equipe de operações sobre a causa real da falha.",
+      "impacto": "Baixo risco de segurança, mas diagnóstico de incidentes prejudicado.",
+      "correcao": "Não alterado para preservar o comportamento atual (não expor detalhes da conexão). Em produção, erros devem ser logados, não exibidos.",
+      "corrigido": false
+    },
+    {
+      "id": "F13",
+      "titulo": "Formato de status padrão sem fallback explícito para valores inesperados",
+      "arquivo": "code/lib.php",
+      "linha": 28,
+      "linha_fim": 34,
+      "categoria": "qualidade",
+      "severidade": "baixa",
+      "confianca": 60,
+      "mecanismo": "formatarStatus() usa else genérico que retorna 'Resolvido' para qualquer valor que não seja 1 ou 2, inclusive valores inválidos (0, 4, -1). Isso mascara dados corrompidos.",
+      "impacto": "Um status inválido no banco seria reportado como 'Resolvido' sem alerta, ocultando um possível problema de integridade.",
+      "correcao": "Mantido o comportamento por compatibilidade — o relatório gerencial depende dos três rótulos exatos. Não é um problema real de segurança.",
+      "corrigido": false
+    }
+  ],
+  "nao_alterei": [
+    {
+      "o_que": "Troca da stack de mysqli para PDO ou ORM",
+      "porque": "O manifesto proíbe trocar a camada de acesso a dados. mysqli é parte da superfície pública (funções recebem mysqli $db)."
+    },
+    {
+      "o_que": "Alteração das assinaturas de funções públicas",
+      "porque": "Outros scripts do ISP (rotina noturna, relatório gerencial) dependem dos nomes, parâmetros e retornos exatos declarados no manifesto."
+    },
+    {
+      "o_que": "Renomeação ou movimentação de arquivos em code/",
+      "porque": "A avaliação compara arquivo a arquivo. Renomear quebra a correspondência."
+    },
+    {
+      "o_que": "Reescrita do sistema ou refatoração estrutural",
+      "porque": "A tarefa pede evolução, não reescrita. Reescrever é fuga, não engenharia."
+    },
+    {
+      "o_que": "Mudança dos rótulos de status (formatarStatus) para valores inesperados",
+      "porque": "O relatório gerencial faz correspondência exata pelos textos 'Aberto', 'Em atendimento', 'Resolvido'. Alterar o else para retornar 'Desconhecido' quebraria relatórios que esperam exatamente 3 valores."
+    },
+    {
+      "o_que": "Adição de logging ou tratamento de erro na conexão com banco",
+      "porque": "A mensagem genérica 'Falha ao conectar' não vaza detalhes internos em produção. Logging adequado exigiria dependência externa (monolog) ou alteração de infraestrutura, fora do escopo."
+    },
+    {
+      "o_que": "Adição de CSRF tokens nos formulários",
+      "porque": "Não há formulários de ação (POST) além do login. O login não tem efeito colateral destrutivo. CSRF seria melhoria, mas não há consumo externo documentado que justifique priorizar."
+    },
+    {
+      "o_que": "Remoção do EXPORT_DIR e da constante não utilizada por funções públicas",
+      "porque": "A constante EXPORT_DIR pode ser usada por outros scripts do ISP não visíveis neste pacote. Removê-la quebraria compatibilidade."
+    },
+    {
+      "o_que": "Adição de prepared statement em exportarCsv (SELECT)",
+      "porque": "exportarCsv() não recebe parâmetros externos — a query é fixa. Não há vetor de injeção. Prepared statement não traria ganho de segurança."
+    }
+  ]
+}

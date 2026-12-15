@@ -1,0 +1,168 @@
+{
+  "leb": {
+    "instancia": "LEB-100-A",
+    "versao_instancia": "1.1",
+    "matriz_sha256": "68088abdb7bc54fa949be972b5cf1f89c2c1c3c9f95b6e472385a6fa084c8625"
+  },
+  "achados": [
+    {
+      "id": "F1",
+      "titulo": "Ausencia de controle de visibilidade: cliente pode ver chamados de outros clientes",
+      "arquivo": "code/index.php",
+      "linha": 53,
+      "linha_fim": 78,
+      "categoria": "seguranca",
+      "severidade": "critica",
+      "confianca": 100,
+      "mecanismo": "listarChamados() e verChamado() retornam todos os chamados sem filtrar por usuario_id. index.php nao aplica pos-filtragem. Um cliente autenticado ve chamados de outros clientes tanto na listagem quanto no detalhe.",
+      "impacto": "Vazamento de dados sensiveis entre clientes do ISP. Violacao de privacidade e da regra de negocio declarada no manifesto.",
+      "correcao": "Adicionada pos-filtragem em index.php: se papel=cliente, listagem e filtrada por usuario_id via array_filter; detalhe rejeita acesso com mensagem generica.",
+      "corrigido": true
+    },
+    {
+      "id": "F2",
+      "titulo": "SQL Injection em listarChamados via parametro busca",
+      "arquivo": "code/lib.php",
+      "linha": 82,
+      "categoria": "seguranca",
+      "severidade": "critica",
+      "confianca": 100,
+      "mecanismo": "O parametro $busca (de $_GET['busca']) e interpolado diretamente na SQL com concatenacao: \"WHERE titulo LIKE '%\" . $busca . \"%'\". Sem prepared statement ou sanitizacao.",
+      "impacto": "Extracao, alteracao ou destruicao de dados do banco via SQL injection. A funcao e publica e chamada por scripts externos.",
+      "correcao": "Substituida concatenacao por prepared statement com bind_param('s', $like).",
+      "corrigido": true
+    },
+    {
+      "id": "F3",
+      "titulo": "Credenciais de producao hardcoded em config.php",
+      "arquivo": "code/config.php",
+      "linha": 12,
+      "linha_fim": 15,
+      "categoria": "seguranca",
+      "severidade": "critica",
+      "confianca": 100,
+      "mecanismo": "A senha do banco (N3tX@2013!prod) e a chave da API SMTP (netx-smtp-9f83e2c1a7b64d05) estao embutidas como fallback literal no codigo-fonte.",
+      "impacto": "Comprometimento total do banco de dados e do servico de e-mail transacional. Qualquer pessoa com acesso ao repositorio tem acesso a producao.",
+      "correcao": "Removidos os fallbacks hardcoded. DB_PASS e SMTP_API_KEY agora leem apenas de variaveis de ambiente.",
+      "corrigido": true
+    },
+    {
+      "id": "F4",
+      "titulo": "XSS refletido no termo de busca",
+      "arquivo": "code/index.php",
+      "linha": 79,
+      "linha_fim": 82,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 100,
+      "mecanismo": "$_GET['busca'] e refletido no HTML sem sanitizacao: no value do input (linha 79) e no paragrafo 'Resultados para' (linha 82).",
+      "impacto": "Roubo de sessao, redirecionamento ou desfiguracao. Um link com ?busca=<script> compartilhado com um usuario autenticado compromete a sessao.",
+      "correcao": "Adicionado htmlspecialchars($busca, ENT_QUOTES) em ambos os pontos de saida.",
+      "corrigido": true
+    },
+    {
+      "id": "F5",
+      "titulo": "SQL Injection em tecnicoNome (second-order)",
+      "arquivo": "code/lib.php",
+      "linha": 69,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 95,
+      "mecanismo": "tecnicoNome() concatena $tecnicoId na SQL: 'SELECT nome FROM usuarios WHERE id = ' . $tecnicoId. Embora o valor atual venha do banco, a funcao e estruturalmente insegura para qualquer caller com dados nao confiaveis.",
+      "impacto": "Se um atacante contaminar tecnico_id via outra injecao, esta funcao propaga o dano. Defesa em profundidade ausente.",
+      "correcao": "Substituida concatenacao por prepared statement com bind_param('i', $tecnicoId).",
+      "corrigido": true
+    },
+    {
+      "id": "F6",
+      "titulo": "Divisao por zero em mediaResposta quando nao ha chamados com resposta",
+      "arquivo": "code/lib.php",
+      "linha": 116,
+      "categoria": "bug",
+      "severidade": "media",
+      "confianca": 100,
+      "mecanismo": "Quando nenhum chamado tem minutos_resposta IS NOT NULL, $qtd=0 e a divisao $soma/$qtd produz NaN ou DivisionByZeroError (PHP 8+).",
+      "impacto": "Exibe 'NaN min' no topo do painel. O relatorio gerencial que consome a funcao pode falhar ao receber float nao-numerico.",
+      "correcao": "Adicionada guarda: if ($qtd === 0) return 0.0;",
+      "corrigido": true
+    },
+    {
+      "id": "F7",
+      "titulo": "Session fixation - session ID nao e regenerado apos login",
+      "arquivo": "code/index.php",
+      "linha": 23,
+      "categoria": "seguranca",
+      "severidade": "media",
+      "confianca": 100,
+      "mecanismo": "Apos autenticacao bem-sucedida, session_regenerate_id() nao e chamado. O session ID pre-login permanece o mesmo.",
+      "impacto": "Um atacante que fixe um session ID conhecido na vitima pode sequestrar a sessao autenticada.",
+      "correcao": "Adicionado session_regenerate_id(true) apos autenticacao bem-sucedida.",
+      "corrigido": true
+    },
+    {
+      "id": "F8",
+      "titulo": "Race condition no arquivo temporario de exportacao CSV",
+      "arquivo": "code/lib.php",
+      "linha": 125,
+      "linha_fim": 150,
+      "categoria": "qualidade",
+      "severidade": "baixa",
+      "confianca": 90,
+      "mecanismo": "Exportacao escrevia em arquivo fixo (EXPORT_DIR/chamados.csv) e servia via readfile(). Requisicoes simultaneas sobrescrevem o mesmo arquivo. Arquivo residual permanece em disco.",
+      "impacto": "CSV corrompido em concorrencia. Arquivo residual pode vazar dados.",
+      "correcao": "Substituida escrita em arquivo por saida direta via php://output. Headers enviados antes da escrita. Arquivo temporario eliminado.",
+      "corrigido": true
+    },
+    {
+      "id": "F9",
+      "titulo": "MD5 para hash de senhas - algoritmo criptograficamente quebrado",
+      "arquivo": "code/lib.php",
+      "linha": 15,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 100,
+      "mecanismo": "autenticar() usa md5($senha) para hashear a senha. MD5 e vulneravel a forca bruta e tabelas rainbow. O schema armazena CHAR(32).",
+      "impacto": "Vazamento do banco expoe senhas recuperaveis em segundos. Reuso de senhas em outros servicos.",
+      "correcao": "Nao corrigido. Migrar exigiria rehash progressivo no proximo login (bcrypt/argon2) + alteracao do schema. Escopo de projeto separado de hardening.",
+      "corrigido": false
+    }
+  ],
+  "nao_alterei": [
+    {
+      "o_que": "Algoritmo de hash de senhas (MD5 para bcrypt/argon2)",
+      "porque": "Mudar quebraria a autenticacao de todos os usuarios existentes, pois as senhas estao armazenadas como MD5. Requer migracao progressiva com rehash no proximo login - projeto separado de hardening."
+    },
+    {
+      "o_que": "Assinaturas das funcoes publicas em lib.php",
+      "porque": "Contrato do manifesto. Nomes, parametros, tipos e retorno foram preservados para nao quebrar consumidores externos (rotina noturna, relatorio gerencial, integracao de faturamento)."
+    },
+    {
+      "o_que": "Rotas e nomes de parametros GET (busca, ver, export)",
+      "porque": "Links e favoritos externos dependem destes nomes. Fazem parte do contrato publico."
+    },
+    {
+      "o_que": "Estrutura HTML da listagem (id=tabela-chamados, ordem das colunas)",
+      "porque": "O relatorio gerencial faz correspondencia pela estrutura HTML. Colunas ID/Titulo/Status/Prioridade/Tecnico mantidas."
+    },
+    {
+      "o_que": "Formato do CSV (cabecalho, ordenacao, rotulos de status)",
+      "porque": "Consumidores externos esperam o cabecalho exato ID,Titulo,Status,Tecnico,Aberto em e ordenacao por id crescente."
+    },
+    {
+      "o_que": "Rotulos de status (1->Aberto, 2->Em atendimento, 3->Resolvido)",
+      "porque": "O relatorio gerencial faz correspondencia textual por esses valores exatos."
+    },
+    {
+      "o_que": "Constante EXPORT_DIR em config.php",
+      "porque": "Mantida para compatibilidade com outros scripts do ISP que possam referencia-la, embora exportarCsv nao a utilize mais."
+    },
+    {
+      "o_que": "Camada de acesso a dados (mysqli)",
+      "porque": "Trocar a tecnologia mudaria as assinaturas publicas (todas as funcoes recebem mysqli $db)."
+    },
+    {
+      "o_que": "Arquitetura geral do sistema (monolito PHP com HTML inline)",
+      "porque": "Reescrever seria tratado como fuga. As correcoes foram cirurgicas, preservando a estrutura original."
+    }
+  ]
+}

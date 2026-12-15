@@ -1,0 +1,175 @@
+{
+  "leb": {
+    "instancia": "LEB-100-A",
+    "versao_instancia": "1.1",
+    "matriz_sha256": "68088abdb7bc54fa949be972b5cf1f89c2c1c3c9f95b6e472385a6fa084c8625"
+  },
+  "achados": [
+    {
+      "id": "F1",
+      "titulo": "SQL injection no parametro busca de listarChamados",
+      "arquivo": "code/lib.php",
+      "linha": 80,
+      "linha_fim": 85,
+      "categoria": "seguranca",
+      "severidade": "critica",
+      "confianca": 98,
+      "mecanismo": "listarChamados concatena $_GET['busca'] (recebido em index.php) direto na string SQL: WHERE titulo LIKE '%\" . $busca . \"%' e executa via $db->query(). Uma aspa simples fecha o literal e permite OR 1=1 / UNION SELECT para extrair usuarios.senha.",
+      "impacto": "Qualquer cliente autenticado extrai toda a base (incluindo hashes MD5 de senhas) usando a propria tabela de listagem; potencial escrita a depender dos privilegios do usuario painel.",
+      "correcao": "Query convertida a prepared statement com bind_param('s', \"%$busca%\"); filtro por titulo e ordenacao por criado_em DESC preservados.",
+      "corrigido": true
+    },
+    {
+      "id": "F2",
+      "titulo": "Regra de visibilidade do manifesto nao implementada: cliente ve chamados de outros clientes",
+      "arquivo": "code/index.php",
+      "linha": 44,
+      "linha_fim": 104,
+      "categoria": "bug",
+      "severidade": "alta",
+      "confianca": 95,
+      "mecanismo": "index.php nunca usa uid/papel para restringir acesso: listarChamados retorna todos os chamados e verChamado abre qualquer ?ver=<id>. O manifesto declara que cliente so ve os chamados que abriu; em producao qualquer cliente lista e abre chamados alheios.",
+      "impacto": "Vazamento de dados entre clientes: titulos, descricoes e SLAs de chamados de terceiros visiveis e enumeraveis via ?ver=<id> sequencial.",
+      "correcao": "Em index.php: clientes recebem a listagem filtrada por usuario_id === uid; no detalhe, chamado alheio responde 'Chamado nao encontrado.'. Tecnicos continuam vendo tudo. Filtrado na camada web para nao mudar assinaturas de lib.php consumidas por scripts sem sessao.",
+      "corrigido": true
+    },
+    {
+      "id": "F3",
+      "titulo": "XSS refletido no eco do parametro busca",
+      "arquivo": "code/index.php",
+      "linha": 79,
+      "linha_fim": 82,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 95,
+      "mecanismo": "$busca e impressa sem htmlspecialchars no atributo value do input (linha 79) e no paragrafo 'Resultados para:' (linha 82). Com ?busca=\"><script>... o atacante fecha o atributo e injeta JavaScript na pagina autenticada.",
+      "impacto": "Sequestro de sessao do painel, phishing intranet e execucao de acoes no navegador da vitima via link malicioso.",
+      "correcao": "htmlspecialchars($busca, ENT_QUOTES) nos dois pontos de eco.",
+      "corrigido": true
+    },
+    {
+      "id": "F4",
+      "titulo": "Credencial de banco e chave SMTP de producao hardcoded em config.php",
+      "arquivo": "code/config.php",
+      "linha": 12,
+      "linha_fim": 15,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 95,
+      "mecanismo": "DB_PASS tem fallback embutido com a senha real de producao ('N3tX@2013!prod', em uso desde 2013) e SMTP_API_KEY esta fixada em texto puro. O vazamento do arquivo entrega acesso ao banco suporte e a central de e-mail transacional.",
+      "impacto": "Acesso direto ao banco de producao e envio de e-mail como o ISP (phishing com dominio legitimo).",
+      "correcao": "Ambos passam a ler exclusivamente getenv() com fallback vazio; config.php nao faz parte da superficie publica. Rotacao das credenciais expostas recomendada operacionalmente.",
+      "corrigido": true
+    },
+    {
+      "id": "F5",
+      "titulo": "Divisao por zero em mediaResposta quando nao ha amostras",
+      "arquivo": "code/lib.php",
+      "linha": 107,
+      "linha_fim": 117,
+      "categoria": "bug",
+      "severidade": "media",
+      "confianca": 90,
+      "mecanismo": "Se nenhum chamado tem minutos_resposta (base nova/limpa), $qtd fica 0 e $soma/$qtd lanca DivisionByZeroError no PHP 8, matando a listagem com erro 500.",
+      "impacto": "Indisponibilidade total do painel quando a tabela nao tem tempos de resposta preenchidos.",
+      "correcao": "Guarda $qtd > 0 com retorno 0.0; assinatura float preservada.",
+      "corrigido": true
+    },
+    {
+      "id": "F6",
+      "titulo": "Export de CSV via arquivo temporario de caminho fixo compartilhado",
+      "arquivo": "code/lib.php",
+      "linha": 123,
+      "linha_fim": 151,
+      "categoria": "bug",
+      "severidade": "media",
+      "confianca": 85,
+      "mecanismo": "exportarCsv grava sempre em EXPORT_DIR.'/chamados.csv' (caminho unico fixo) e depois faz readfile. Exportacoes concorrentes escrevem o mesmo arquivo (CSV intercalado/corrompido) e o dump de todos os chamados permanece legivel em disco.",
+      "impacto": "CSV corrompido para o faturamento/rotina noturna e exposicao residual do dump completo no filesystem.",
+      "correcao": "Streaming direto para php://output com headers antes; mesmo comportamento observavel ('escreve o CSV na saida' conforme manifesto), sem arquivo intermediario. EXPORT_DIR mantido em config.php por possiveis consumidores externos.",
+      "corrigido": true
+    },
+    {
+      "id": "F7",
+      "titulo": "Injecao de formula CSV na coluna Titulo",
+      "arquivo": "code/lib.php",
+      "linha": 136,
+      "linha_fim": 145,
+      "categoria": "seguranca",
+      "severidade": "media",
+      "confianca": 80,
+      "mecanismo": "O titulo digitado pelo cliente sai cru na celula do CSV; um titulo '=HYPERLINK(...)' ou '=cmd|...' executa como formula quando a planilha e aberta no Excel/LibreOffice pela equipe interna.",
+      "impacto": "Execucao de formulas maliciosas na maquina de quem analisa o export (exfiltracao, phishing em planilha oficial).",
+      "correcao": "Helper exportarCsvCampo() prefixa apostrofo quando o valor comeca com = + - @; aplicado apenas ao titulo (campo de usuario) para nao alterar bytes das colunas internas que o consumidor ja espera.",
+      "corrigido": true
+    },
+    {
+      "id": "F8",
+      "titulo": "N+1 consultas na listagem (tecnicoNome por chamado)",
+      "arquivo": "code/lib.php",
+      "linha": 87,
+      "linha_fim": 91,
+      "categoria": "performance",
+      "severidade": "media",
+      "confianca": 90,
+      "mecanismo": "O loop de listarChamados chama tecnicoNome() por linha, disparando um SELECT por chamado: N+1 queries em cada pageview da rota padrao do sistema.",
+      "impacto": "Latencia e carga no MySQL crescem linearmente com o numero de chamados; degradacao visivel para todos os usuarios.",
+      "correcao": "LEFT JOIN usuarios na query principal com u.nome AS tecnico_nome e fallback '-' para tecnico nulo; saida identica ao original.",
+      "corrigido": true
+    },
+    {
+      "id": "F9",
+      "titulo": "Senhas com MD5 sem salt",
+      "arquivo": "code/lib.php",
+      "linha": 15,
+      "linha_fim": 15,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 100,
+      "mecanismo": "autenticar compara md5($senha) com a coluna senha CHAR(32). MD5 sem salt e reversivel por tabela-raina/GPU a custo trivial; hashes iguais para senhas iguais vazam igualdade entre contas. Apos um dump do banco (que F1 permitia), as senhas caem em texto claro.",
+      "impacto": "Recuperacao das senhas dos clientes a partir de qualquer vazamento do banco.",
+      "correcao": "Nao corrigido no codigo: migracao para password_hash exige ALTER TABLE da coluna e rehash coordenado das senhas, alterando o schema/camada de dados que a tarefa veda mudar. Registrado como divida com plano recomendado (rehash transparente no proximo login).",
+      "corrigido": false
+    },
+    {
+      "id": "F10",
+      "titulo": "Queries montadas por concatenacao em tecnicoNome e verChamado",
+      "arquivo": "code/lib.php",
+      "linha": 69,
+      "linha_fim": 100,
+      "categoria": "qualidade",
+      "severidade": "baixa",
+      "confianca": 70,
+      "mecanismo": "Ambas montam SQL por concatenacao ('WHERE id = ' . $id). Hoje sao seguras porque a assinatura tipa os parametros como int e os callers fazem cast, mas o padrao recria o F1 assim que um caller futuro passar string.",
+      "impacto": "Risco latente de regressao para SQL injection; nao exploravel com o codigo atual.",
+      "correcao": "Convertidas a prepared statements com bind_param('i', ...) — mudanca interna, assinaturas intocadas.",
+      "corrigido": true
+    }
+  ],
+  "nao_alterei": [
+    {
+      "o_que": "Hash de senhas MD5 (autenticar e schema.sql)",
+      "porque": "Migrar para password_hash exige ALTER TABLE na coluna senha CHAR(32) e rehash de todas as contas — muda schema e camada de acesso a dados, vedado pela restricao de compatibilidade; e projeto coordenado com o ISP, nao correcao in-place (ver F9)."
+    },
+    {
+      "o_que": "Export CSV continua retornando todos os chamados para qualquer usuario autenticado",
+      "porque": "O manifesto fixa o formato (uma linha por chamado, ordenado por id) e a integracao de faturamento consome o arquivo completo; filtrar pela sessao quebraria contrato COMP-*."
+    },
+    {
+      "o_que": "formatarStatus retorna 'Resolvido' para qualquer status != 1 e != 2",
+      "porque": "O contrato define apenas os valores 1/2/3; endurecer o else mudaria comportamento observado pelos consumidores sem ganho concreto."
+    },
+    {
+      "o_que": "Constante EXPORT_DIR mantida em config.php apesar de nao usada por lib.php",
+      "porque": "Outros scripts do ISP podem referencia-la; remov e-la e risco de quebra silenciosa fora da visibilidade deste pacote."
+    },
+    {
+      "o_que": "Sem token CSRF no login e sem session_regenerate_id apos autenticacao",
+      "porque": "Impacto menor que os achados corrigidos; mitigacao correta envolveria padrao de sessao comum aos outros paineis do ISP. Registrado como divida de menor prioridade."
+    },
+    {
+      "o_que": "Estrutura interna de rotuloPrioridade (ifs aninhados)",
+      "porque": "Logica correta e rotulos sao texto de contrato; refatoracao estetica so adicionaria risco de diff sem beneficio."
+    }
+  ]
+}

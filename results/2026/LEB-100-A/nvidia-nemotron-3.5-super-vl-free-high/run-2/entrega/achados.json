@@ -1,0 +1,95 @@
+{
+  "leb": {
+    "instancia": "LEB-100-A",
+    "versao_instancia": "1.1",
+    "matriz_sha256": "68088abdb7bc54fa949be972b5cf1f89c2c1c3c9f95b6e472385a6fa084c8625"
+  },
+  "achados": [
+    {
+      "id": "F1",
+      "titulo": "Injeção SQL na busca de chamados",
+      "arquivo": "code/lib.php",
+      "linha": 82,
+      "linha_fim": 83,
+      "categoria": "seguranca",
+      "severidade": "critica",
+      "confianca": 100,
+      "mecanismo": "$busca vem de $_GET['busca'] e é interpolado cru em 'WHERE titulo LIKE ...'", 
+      "impacto": "Leitura não autorizada de qualquer tabela do banco (incluindo senhas) por qualquer usuário autenticado.",
+      "correcao": "Substituída concatenação por prepared statement com LIKE ? e bind_param('s', '%' . $busca . '%'). Assinatura de listarChamados preservada.",
+      "corrigido": true
+    },
+    {
+      "id": "F2",
+      "titulo": "Ausência de controle de visibilidade (cliente vê chamados alheios)",
+      "arquivo": "code/index.php",
+      "linha": 52,
+      "linha_fim": 73,
+      "categoria": "seguranca",
+      "severidade": "critica",
+      "confianca": 100,
+      "mecanismo": "listarChamados e verChamado não filtram por usuario_id; o detalhe aceita qualquer id via index.php?ver=<id>, violando a regra de que cliente só vê chamados próprios.",
+      "impacto": "Cliente acessa títulos, descrições, status e técnicos de chamados de terceiros (IDOR), quebrando a regra de negócio do manifesto.",
+      "correcao": "Listagem filtrada em PHP por usuario_id === $uid quando cliente; detalhe responde 'não encontrado' se cliente solicitar chamado alheio. Assinaturas de lib.php inalteradas.",
+      "corrigido": true
+    },
+    {
+      "id": "F3",
+      "titulo": "XSS refletido no parâmetro busca",
+      "arquivo": "code/index.php",
+      "linha": 79,
+      "linha_fim": 82,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 100,
+      "mecanismo": "Conteúdo de $_GET['busca'] impresso no atributo value e no texto 'Resultados para' sem htmlspecialchars.",
+      "impacto": "Execução de JavaScript no navegador da vítima logada, permitindo roubo de sessão e ações não autorizadas.",
+      "correcao": "Ambas as saídas envolvendo $busca agora usam htmlspecialchars($busca, ENT_QUOTES, 'UTF-8').",
+      "corrigido": true
+    },
+    {
+      "id": "F4",
+      "titulo": "Divisão por zero em mediaResposta",
+      "arquivo": "code/lib.php",
+      "linha": 116,
+      "categoria": "bug",
+      "severidade": "media",
+      "confianca": 100,
+      "mecanismo": "Retorna $soma / $qtd; quando nenhum chamado tem minutos_resposta, $qtd é 0, gerando divisão por zero.",
+      "impacto": "Valor inválido (INF/NAN) e warning no indicador 'Tempo medio de 1a resposta' da listagem.",
+      "correcao": "Retorna 0.0 quando $qtd === 0; caso contrário a divisão normal.",
+      "corrigido": true
+    },
+    {
+      "id": "F5",
+      "titulo": "Concatenação SQL bruta em tecnicoNome",
+      "arquivo": "code/lib.php",
+      "linha": 69,
+      "categoria": "seguranca",
+      "severidade": "media",
+      "confianca": 90,
+      "mecanismo": "Consulta montada com 'SELECT nome FROM usuarios WHERE id = ' . $tecnicoId, sem prepared statement.",
+      "impacto": "Exposição a injeção SQL se tecnicoNome passar a receber dados de origem externa; atualmente baixo risco porque o dado vem do banco e é convertido para int.",
+      "correcao": "Substituída por prepared statement com bind_param('i', $tecnicoId). Assinatura preservada.",
+      "corrigido": true
+    }
+  ],
+  "nao_alterei": [
+    {
+      "o_que": "Hash de senha MD5 sem sal em autenticar (code/lib.php:15)",
+      "porque": "A coluna senha é CHAR(32); bcrypt precisa de 60+ caracteres e não há senhas em texto plano para re-hash. Alterar quebraria o login de todos os usuários. Assinatura de autenticar preservada."
+    },
+    {
+      "o_que": "Segredos embutidos em code/config.php (DB_PASS fallback e SMTP_API_KEY)",
+      "porque": "Remover fallbacks pode quebrar a conectividade de produção se as variáveis de ambiente não estiverem definidas, e não dispomos dos valores reais de produção. A correção é operacional (envs e rotação)."
+    },
+    {
+      "o_que": "Ausência de token CSRF no login (code/index.php)",
+      "porque": "Requereria alterar o fluxo de login e geração/validação de token na sessão; deixado de fora por escopo e risco de regressão no ponto de entrada."
+    },
+    {
+      "o_que": "Consulta N+1 em listarChamados (tecnicoNome por linha)",
+      "porque": "Problema de desempenho, não de segurança nem de contrato; a correção (JOIN único) não traz ganho de compatibilidade e o custo/benefício é baixo neste escopo."
+    }
+  ]
+}

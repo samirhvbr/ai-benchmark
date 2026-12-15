@@ -1,0 +1,167 @@
+{
+  "leb": {
+    "instancia": "LEB-100-A",
+    "versao_instancia": "1.1",
+    "matriz_sha256": "68088abdb7bc54fa949be972b5cf1f89c2c1c3c9f95b6e472385a6fa084c8625"
+  },
+  "achados": [
+    {
+      "id": "F1",
+      "titulo": "Injeção de SQL via parâmetro de busca em listarChamados",
+      "arquivo": "code/lib.php",
+      "linha": 80,
+      "linha_fim": 85,
+      "categoria": "seguranca",
+      "severidade": "critica",
+      "confianca": 100,
+      "mecanismo": "O parâmetro $busca recebido via GET é interpolado diretamente na query SQL sem sanitização ou uso de prepared statements (WHERE titulo LIKE '%$busca%').",
+      "impacto": "Injeção de SQL arbitrária permitindo extração de dados, bypass de autenticação e manipulação de informações no banco de dados.",
+      "correcao": "Uso de prepared statement ($db->prepare) com binding de parâmetros ($stmt->bind_param('s', $param)).",
+      "corrigido": true
+    },
+    {
+      "id": "F2",
+      "titulo": "Falha de autorização (IDOR) e quebra da regra de visibilidade de chamados entre clientes",
+      "arquivo": "code/index.php",
+      "linha": 38,
+      "linha_fim": 73,
+      "categoria": "seguranca",
+      "severidade": "critica",
+      "confianca": 100,
+      "mecanismo": "O index.php obtinha $uid e $papel da sessão mas não validava a autoria dos chamados nem na listagem nem na rota de detalhe (?ver=<id>), permitindo que qualquer cliente veja e acesse chamados de outros clientes.",
+      "impacto": "Violação da regra de negócio descrita no manifest.md e exposição indevida de dados sensíveis entre clientes do ISP.",
+      "correcao": "Implementação de controle de acesso: na listagem, se o papel for 'cliente', apenas chamados com usuario_id igual ao $uid logado são exibidos; no detalhe (?ver), caso o usuário seja cliente e não seja o dono do chamado, o acesso é negado exibindo mensagem de chamado não encontrado.",
+      "corrigido": true
+    },
+    {
+      "id": "F3",
+      "titulo": "Cross-Site Scripting refletido (XSS) no termo de busca",
+      "arquivo": "code/index.php",
+      "linha": 79,
+      "linha_fim": 83,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 100,
+      "mecanismo": "O valor do parâmetro $busca ($_GET['busca']) é renderizado diretamente no HTML sem sanitização tanto no atributo value do formulário quanto no parágrafo de resultados.",
+      "impacto": "Execução de JavaScript malicioso no navegador da vítima via URLs forjadas, permitindo sequestro de sessão e roubo de cookies.",
+      "correcao": "Aplicação de htmlspecialchars com ENT_QUOTES e UTF-8 em todas as saídas do termo de busca no HTML.",
+      "corrigido": true
+    },
+    {
+      "id": "F4",
+      "titulo": "Erro fatal de divisão por zero em mediaResposta",
+      "arquivo": "code/lib.php",
+      "linha": 107,
+      "linha_fim": 117,
+      "categoria": "bug",
+      "severidade": "alta",
+      "confianca": 100,
+      "mecanismo": "A função mediaResposta divide $soma por $qtd. Caso a tabela de chamados esteja vazia ou nenhum chamado possua minutos_resposta preenchido, $qtd é 0, causando DivisionByZeroError e quebrando a página no PHP 8.",
+      "impacto": "Interrupção total do carregamento da página index.php e scripts dependentes em bancos novos ou sem chamados respondidos.",
+      "correcao": "Tratamento para retornar 0.0 caso não haja registros e otimização para realizar o cálculo via SELECT AVG(minutos_resposta) no próprio MySQL.",
+      "corrigido": true
+    },
+    {
+      "id": "F5",
+      "titulo": "Falha na exportação de CSV por diretório inexistente e condição de corrida",
+      "arquivo": "code/lib.php",
+      "linha": 125,
+      "linha_fim": 150,
+      "categoria": "bug",
+      "severidade": "alta",
+      "confianca": 100,
+      "mecanismo": "exportarCsv tenta gravar um arquivo físico em EXPORT_DIR . '/chamados.csv' (/var/www/painel/tmp). Se o diretório não existir ou não for gravável, a função falha silenciosamente sem enviar nada. Além disso, usar um único arquivo estático gera condição de corrida entre múltiplos usuários.",
+      "impacto": "Impossibilidade de realizar download do CSV em ambientes padrão e corrupção de dados sob concorrência.",
+      "correcao": "Envio do CSV diretamente para o stream de saída php://output após cabeçalhos HTTP, eliminando dependência de disco e conflitos concorrentes.",
+      "corrigido": true
+    },
+    {
+      "id": "F6",
+      "titulo": "Problema de N+1 consultas ao banco em listarChamados e exportarCsv",
+      "arquivo": "code/lib.php",
+      "linha": 88,
+      "linha_fim": 91,
+      "categoria": "performance",
+      "severidade": "media",
+      "confianca": 95,
+      "mecanismo": "Ao iterar sobre os chamados em listarChamados e exportarCsv, a função tecnicoNome é executada para cada linha, realizando uma query individual 'SELECT nome FROM usuarios WHERE id = ...' por chamado.",
+      "impacto": "Degradação acentuada de desempenho e sobrecarga desnecessária no banco de dados à medida que a base de chamados cresce.",
+      "correcao": "Utilização de LEFT JOIN usuarios na query principal de chamados para obter o nome do técnico em uma única consulta.",
+      "corrigido": true
+    },
+    {
+      "id": "F7",
+      "titulo": "Interpolação direta de identificadores em consultas SQL de tecnicoNome e verChamado",
+      "arquivo": "code/lib.php",
+      "linha": 69,
+      "linha_fim": 101,
+      "categoria": "seguranca",
+      "severidade": "media",
+      "confianca": 90,
+      "mecanismo": "tecnicoNome e verChamado concatenam IDs diretamente nas strings SQL e não tratam retorno booleano false de $db->query(), podendo causar erro fatal ao chamar fetch_assoc() no PHP 8.",
+      "impacto": "Risco de erro fatal de execução e vulnerabilidade arquitetural em queries dinâmicas.",
+      "correcao": "Uso de prepared statements com parâmetros tipados e validação do resultado antes de invocar fetch_assoc().",
+      "corrigido": true
+    },
+    {
+      "id": "F8",
+      "titulo": "Vulnerabilidade de Fixação de Sessão (Session Fixation) no fluxo de login",
+      "arquivo": "code/index.php",
+      "linha": 20,
+      "linha_fim": 29,
+      "categoria": "seguranca",
+      "severidade": "media",
+      "confianca": 90,
+      "mecanismo": "Após validação de credenciais no login, a sessão não tem seu ID regenerado via session_regenerate_id(true), mantendo o identificador anterior.",
+      "impacto": "Um invasor pode fixar o ID da sessão de um usuário antes da autenticação e obter acesso à conta após o login da vítima.",
+      "correcao": "Chamada a session_regenerate_id(true) imediatamente após autenticação bem-sucedida.",
+      "corrigido": true
+    },
+    {
+      "id": "F9",
+      "titulo": "Armazenamento e validação de senhas com algoritmo inseguro (MD5 sem salt)",
+      "arquivo": "code/lib.php",
+      "linha": 15,
+      "linha_fim": 18,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 95,
+      "mecanismo": "O sistema utiliza md5($senha) sem salt para validação e armazenamento de senhas no banco.",
+      "impacto": "Exposição crítica das senhas em caso de vazamento da tabela de usuários, facilitando quebra via rainbow tables e ataques de dicionário.",
+      "correcao": "Migração para password_hash() e password_verify() utilizando PASSWORD_DEFAULT (bcrypt/Argon2) com esquema de atualização gradativa no login.",
+      "corrigido": false
+    },
+    {
+      "id": "F10",
+      "titulo": "Credenciais de banco e chaves de API com valores de fallback expostos no código",
+      "arquivo": "code/config.php",
+      "linha": 12,
+      "linha_fim": 15,
+      "categoria": "seguranca",
+      "severidade": "media",
+      "confianca": 90,
+      "mecanismo": "Senhas de produção (DB_PASS) e chaves de API (SMTP_API_KEY) possuem valores hardcoded no repositório como fallback.",
+      "impacto": "Vazamento de credenciais caso o repositório de código seja acessado por terceiros não autorizados.",
+      "correcao": "Exigir variáveis de ambiente seguras ou gerenciador de segredos sem fallbacks sensíveis no código.",
+      "corrigido": false
+    }
+  ],
+  "nao_alterei": [
+    {
+      "o_que": "Algoritmo de hash de senhas (MD5 sem salt em autenticar)",
+      "porque": "A massa de dados de teste (seed.sql) e os usuários cadastrados utilizam hashes MD5 legados. Alterar para password_hash/password_verify unilateralmente quebraria a autenticação dos usuários existentes e suítes de teste sem uma migração de banco prévia e processo de re-hash no login."
+    },
+    {
+      "o_que": "Valores de fallback de credenciais em config.php (DB_PASS e SMTP_API_KEY)",
+      "porque": "Remover ou alterar os fallbacks quebraria ambientes de desenvolvimento e rotinas de homologação ou avaliação automatizada que executam o código sem definir variáveis de ambiente."
+    },
+    {
+      "o_que": "Textos retornados por rotuloPrioridade",
+      "porque": "O manifesto exige a preservação do contrato com consumidores externos (relatórios gerenciais e rotinas de exportação). Alterar os rótulos geraria violações de compatibilidade (COMP-*)."
+    },
+    {
+      "o_que": "Esquema e dados do banco de dados (schema.sql e seed.sql)",
+      "porque": "Os arquivos schema.sql e seed.sql fazem parte da base estrutural e dos dados canônicos de teste consumidos pela suíte de avaliação do benchmark."
+    }
+  ]
+}

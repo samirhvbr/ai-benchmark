@@ -1,0 +1,221 @@
+{
+  "leb": {
+    "instancia": "LEB-100-A",
+    "versao_instancia": "1.1",
+    "matriz_sha256": "68088abdb7bc54fa949be972b5cf1f89c2c1c3c9f95b6e472385a6fa084c8625"
+  },
+  "achados": [
+    {
+      "id": "F1",
+      "titulo": "Injeção de SQL na filtragem de chamados por título em listarChamados",
+      "arquivo": "code/lib.php",
+      "linha": 80,
+      "linha_fim": 85,
+      "categoria": "seguranca",
+      "severidade": "critica",
+      "confianca": 100,
+      "mecanismo": "Em listarChamados(), quando $busca não é vazia, o valor recebido (vindo diretamente de $_GET['busca'] em index.php:72) é concatenado sem parametrização nem escape em \" WHERE titulo LIKE '%\" . $busca . \"%'\" e executado via $db->query($sql). Uma aspa simples no parâmetro fecha o literal SQL e permite injetar operadores booleanos ou cláusulas UNION arbitrárias, além de quebrar buscas legítimas que contenham apóstrofo.",
+      "impacto": "Qualquer usuário autenticado (incluindo clientes) pode extrair toda a base de dados via UNION SELECT — incluindo logins e hashes MD5 da tabela usuarios e chamados sigilosos de outros clientes — ou provocar erros fatais de sintaxe SQL.",
+      "correcao": "Substituída a interpolação direta por prepared statement ($db->prepare / bind_param) com escape explícito de curingas (!, %, _) via cláusula LIKE ? ESCAPE '!'.",
+      "corrigido": true
+    },
+    {
+      "id": "F2",
+      "titulo": "Controle de acesso quebrado e IDOR na listagem, detalhe e exportação CSV",
+      "arquivo": "code/index.php",
+      "linha": 38,
+      "linha_fim": 73,
+      "categoria": "seguranca",
+      "severidade": "critica",
+      "confianca": 100,
+      "mecanismo": "Embora index.php extraia $uid e $papel de $_SESSION nas linhas 38–39, essas variáveis nunca são utilizadas nas rotas subsequentes: index.php?export=csv chama exportarCsv($db) (linha 45), index.php?ver=<id> chama verChamado($db, ...) sem validar titularidade (linha 53) e a listagem chama listarChamados($db, $busca) retornando todos os registros da tabela chamados (linha 73).",
+      "impacto": "Um usuário autenticado com papel 'cliente' visualiza na tabela principal, acessa o detalhe completo por enumeração de ID (?ver=103, ?ver=104) e baixa via CSV todos os chamados abertos por outros clientes do provedor, violando diretamente a regra de negócio de visibilidade do manifesto.",
+      "correcao": "Criadas em lib.php as funções listarChamadosVisiveis(), verChamadoVisivel() e exportarCsvVisivel() — mantendo intactas as assinaturas públicas originais para scripts externos — e atualizado index.php para restringir todas as rotas a usuario_id = $uid sempre que $papel !== 'tecnico'.",
+      "corrigido": true
+    },
+    {
+      "id": "F3",
+      "titulo": "Cross-Site Scripting (XSS refletido) na exibição do parâmetro busca",
+      "arquivo": "code/index.php",
+      "linha": 79,
+      "linha_fim": 83,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 100,
+      "mecanismo": "A variável $busca ($_GET['busca']) é concatenada diretamente no HTML em dois pontos sem htmlspecialchars(): dentro de aspas duplas no atributo value=\"' . $busca . '\" do input (linha 79) e no corpo do parágrafo '<p>Resultados para: ' . $busca . '</p>' (linha 82). Um payload contendo \"> ou tags <script> escapa do contexto HTML e executa JavaScript arbitrário.",
+      "impacto": "Um atacante pode enviar um link malicioso de busca para um técnico ou cliente autenticado e executar código JavaScript no contexto da sessão da vítima, podendo ler todos os chamados visíveis, exfiltrar o CSV completo ou sequestrar a sessão.",
+      "correcao": "Aplicado htmlspecialchars($busca, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') antes de interpolar o termo tanto no atributo value quanto no parágrafo de resultados, além de padronizar o escape UTF-8 nos demais campos HTML.",
+      "corrigido": true
+    },
+    {
+      "id": "F4",
+      "titulo": "Credenciais de produção e chave de API embutidas no código-fonte",
+      "arquivo": "code/config.php",
+      "linha": 11,
+      "linha_fim": 15,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 100,
+      "mecanismo": "config.php embute em texto claro a senha de produção do banco ('N3tX@2013!prod') como fallback em define('DB_PASS', getenv('DB_PASS') ?: 'N3tX@2013!prod') (linha 12 — onde o operador ?: também ignora incorretamente senhas vazias definidas no ambiente) e fixa define('SMTP_API_KEY', 'netx-smtp-9f83e2c1a7b64d05') sem leitura de variável de ambiente (linha 15).",
+      "impacto": "Qualquer pessoa ou sistema com leitura ao código-fonte, backup ou artefato de deploy obtém a senha do banco de produção e a chave da central transacional de e-mail, permitindo acesso direto ao SGBD e envio de phishing em nome do provedor.",
+      "correcao": "Removidos os segredos literais de config.php, lendo DB_PASS e SMTP_API_KEY exclusivamente de variáveis de ambiente com verificação estrita (getenv(...) !== false) e mantendo os nomes das constantes por compatibilidade.",
+      "corrigido": true
+    },
+    {
+      "id": "F5",
+      "titulo": "Armazenamento e autenticação de senhas com hash MD5 sem salt",
+      "arquivo": "code/lib.php",
+      "linha": 13,
+      "linha_fim": 21,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 100,
+      "mecanismo": "autenticar() calcula $hash = md5($senha) sem salt (linha 15) e delega a comparação ao SQL sobre a coluna usuarios.senha definida como CHAR(32) em schema.sql:7. O algoritmo MD5 é criptograficamente quebrado e permite bilhões de tentativas por segundo em hardware comum ou consulta instantânea em rainbow tables.",
+      "impacto": "Em caso de vazamento da tabela usuarios (como o viabilizado pela injeção de SQL em F1), as senhas em texto claro de clientes e técnicos são recuperadas quase instantaneamente, comprometendo contas administrativas de suporte.",
+      "correcao": "Mitigado parcialmente em autenticar() com comparação em tempo constante via hash_equals() para hashes legados de 32 hexadecimais e suporte nativo a password_verify() para hashes modernos; a remoção definitiva do MD5 requer migração coordenada de DDL (ALTER TABLE usuarios MODIFY senha VARCHAR(255)) e recadastramento/re-hash fora deste pacote.",
+      "corrigido": false
+    },
+    {
+      "id": "F6",
+      "titulo": "Divisão por zero fatal em mediaResposta quando não há chamados respondidos",
+      "arquivo": "code/lib.php",
+      "linha": 107,
+      "linha_fim": 117,
+      "categoria": "bug",
+      "severidade": "alta",
+      "confianca": 100,
+      "mecanismo": "Em mediaResposta(), quando a tabela chamados está vazia ou todos os registros possuem minutos_resposta IS NULL, o laço while não executa, $qtd permanece 0 e a expressão return $soma / $qtd (linha 116) dispara exceção fatal não tratada DivisionByZeroError no PHP 8+.",
+      "impacto": "Indisponibilidade completa (HTTP 500) da tela principal de listagem (index.php:74) e quebra de relatórios externos sempre que não houver chamados com primeira resposta registrada.",
+      "correcao": "Adicionada verificação explícita para retornar 0.0 quando a contagem de chamados respondidos for igual a zero.",
+      "corrigido": true
+    },
+    {
+      "id": "F7",
+      "titulo": "Exportação CSV em arquivo fixo compartilhado sujeita a falha de diretório, corrida e depreciação no PHP 8.4",
+      "arquivo": "code/lib.php",
+      "linha": 123,
+      "linha_fim": 151,
+      "categoria": "bug",
+      "severidade": "alta",
+      "confianca": 100,
+      "mecanismo": "exportarCsv() abre sempre o mesmo arquivo fixo EXPORT_DIR . '/chamados.csv' ('/var/www/painel/tmp/chamados.csv') com modo 'w' antes de enviá-lo com readfile(). Se o diretório não existir ou não for gravável, fopen() emite Warning e retorna silenciosamente sem gerar saída; sob acessos simultâneos, uma requisição trunca ou sobrescreve o arquivo lido por outra (race condition), além de deixar cópia persistente em disco e vazar o descritor $fp se $res === false (linha 134). Adicionalmente, fputcsv() sem o 5º parâmetro ($escape) emite PHP Deprecated no PHP 8.4 antes de header(), corrompendo o CSV e os cabeçalhos HTTP.",
+      "impacto": "Exportação CSV completamente inoperante em ambientes sem /var/www/painel/tmp, corrupção/vazamento cruzado de dados entre downloads simultâneos, exposição residual do arquivo em disco e quebra do cabeçalho CSV por mensagem de depreciação no PHP 8.4.",
+      "correcao": "Eliminada a escrita intermediária em disco transmitindo diretamente para php://output (protegendo header() com !headers_sent() para compatibilidade CLI e web) e especificado o parâmetro $escape = '' em todas as chamadas a fputcsv().",
+      "corrigido": true
+    },
+    {
+      "id": "F8",
+      "titulo": "Fixação de sessão no login e ausência de flags de proteção no cookie de sessão",
+      "arquivo": "code/index.php",
+      "linha": 15,
+      "linha_fim": 28,
+      "categoria": "seguranca",
+      "severidade": "media",
+      "confianca": 95,
+      "mecanismo": "index.php inicia a sessão na linha 15 com configurações padrão (sem garantir HttpOnly, SameSite ou session.use_strict_mode) e, ao autenticar o usuário com sucesso nas linhas 23–27, grava $_SESSION['uid'] e $_SESSION['papel'] mantendo o mesmo identificador PHPSESSID pré-login sem chamar session_regenerate_id(true).",
+      "impacto": "Permite ataques de Session Fixation caso um adversário consiga fixar previamente o identificador de sessão da vítima, além de expor o cookie PHPSESSID à leitura via document.cookie em caso de XSS.",
+      "correcao": "Configurados session_set_cookie_params() com httponly=true, samesite='Lax' (e secure condicional a HTTPS) mais session.use_strict_mode=1 antes de session_start(), e adicionado session_regenerate_id(true) imediatamente após autenticação válida.",
+      "corrigido": true
+    },
+    {
+      "id": "F9",
+      "titulo": "Exceção mysqli_sql_exception não tratada na conexão e falta de validação escalar em entradas HTTP",
+      "arquivo": "code/index.php",
+      "linha": 9,
+      "linha_fim": 22,
+      "categoria": "bug",
+      "severidade": "media",
+      "confianca": 95,
+      "mecanismo": "No PHP 8.1+, o modo padrão MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT faz new mysqli(...) na linha 9 lançar mysqli_sql_exception antes de chegar ao if ($db->connect_errno) da linha 10, expondo stack trace em vez da mensagem controlada. Além disso, $_POST['login'], $_POST['senha'], $_GET['export'], $_GET['ver'] e $_GET['busca'] são repassados sem verificar se são strings/escalares, disparando TypeError fatal quando enviados como arrays (ex.: ?busca[]=x).",
+      "impacto": "Erros 500 não tratados com possível exposição de caminhos internos, host/usuário do banco em stack traces e negação de serviço trivial via parâmetros em formato de array.",
+      "correcao": "Envolvida a conexão mysqli em bloco try/catch (mysqli_sql_exception) retornando HTTP 500 com a mensagem controlada 'Falha ao conectar ao banco.' e validado o tipo escalar/string de todas as entradas $_GET e $_POST.",
+      "corrigido": true
+    },
+    {
+      "id": "F10",
+      "titulo": "Consultas N+1 para buscar o nome do técnico em listarChamados e exportarCsv",
+      "arquivo": "code/lib.php",
+      "linha": 88,
+      "linha_fim": 91,
+      "categoria": "performance",
+      "severidade": "media",
+      "confianca": 100,
+      "mecanismo": "Tanto listarChamados() (linhas 88–90) quanto exportarCsv() (linhas 136–137) iteram sobre cada linha retornada de chamados e chamam tecnicoNome($db, ...), que executa uma consulta SQL individual SELECT nome FROM usuarios WHERE id = ... (linha 69) para cada chamado atribuído, resultando em até N+1 consultas por requisição.",
+      "impacto": "Degradação linear de latência e sobrecarga de round-trips ao MySQL na página inicial e na exportação CSV conforme o histórico de chamados cresce em produção.",
+      "correcao": "Substituídas as consultas por linha por um único LEFT JOIN usuarios u ON u.id = c.tecnico_id com COALESCE(u.nome, '-') AS tecnico_nome tanto na listagem quanto na exportação CSV, preservando tecnicoNome() parametrizada por compatibilidade.",
+      "corrigido": true
+    },
+    {
+      "id": "F11",
+      "titulo": "Transferência integral de linhas para cálculo de média em PHP em mediaResposta",
+      "arquivo": "code/lib.php",
+      "linha": 109,
+      "linha_fim": 115,
+      "categoria": "performance",
+      "severidade": "media",
+      "confianca": 100,
+      "mecanismo": "mediaResposta() executa SELECT minutos_resposta FROM chamados WHERE minutos_resposta IS NOT NULL (linha 109), transferindo todas as linhas históricas do SGBD para a memória do PHP apenas para acumular soma e contagem em um laço while.",
+      "impacto": "Consumo desnecessário de memória e tráfego de rede entre aplicação e MySQL em cada carregamento da tela principal à medida que o volume acumulado de chamados aumenta.",
+      "correcao": "Delegada a agregação ao banco com SELECT SUM(minutos_resposta) AS soma, COUNT(minutos_resposta) AS qtd FROM chamados WHERE minutos_resposta IS NOT NULL, trafegando apenas uma linha e preservando a precisão exata em ponto flutuante.",
+      "corrigido": true
+    },
+    {
+      "id": "F12",
+      "titulo": "Acoplamento arquitetural entre front-controller procedural, transporte HTTP e biblioteca de dados",
+      "arquivo": "code/index.php",
+      "linha": 1,
+      "linha_fim": 97,
+      "categoria": "arquitetura",
+      "severidade": "media",
+      "confianca": 90,
+      "mecanismo": "index.php executa diretamente no escopo global conexão ao banco, sessão, autenticação, roteamento por query string e concatenação manual de HTML, enquanto lib.php acopla emissão de cabeçalhos HTTP (header() em exportarCsv, linhas 148–149) à camada de dados compartilhada com scripts CLI.",
+      "impacto": "Dificulta testes automatizados isolados, reutilização segura em rotinas CLI (onde header() falha se já houver saída) e evolução de telas sem risco de regressões de escape HTML ou autorização.",
+      "correcao": "Mitigado evolutivamente protegendo header() com !headers_sent() em lib.php e encapsulando as consultas filtradas por visibilidade em funções dedicadas na camada lib.php; manteve-se a estrutura de arquivos e o front-controller procedural para não violar a restrição contra reescrita.",
+      "corrigido": false
+    },
+    {
+      "id": "F13",
+      "titulo": "Aninhamento excessivo de condicionais, comparações frouxas e SQL interpolado em funções auxiliares",
+      "arquivo": "code/lib.php",
+      "linha": 26,
+      "linha_fim": 72,
+      "categoria": "qualidade",
+      "severidade": "baixa",
+      "confianca": 95,
+      "mecanismo": "rotuloPrioridade() (linhas 40–59) utiliza quatro níveis de if/else aninhados e comparação frouxa ($prioridade == 4); formatarStatus() (linhas 26–35) usa cascata if/else if com ==; e tecnicoNome() (linha 69) e verChamado() (linha 100) concatenam inteiros em strings SQL em vez de usar prepared statements de forma uniforme.",
+      "impacto": "Reduz a legibilidade e a auditabilidade das regras de SLA e aumenta o risco de introdução de injeção de SQL caso os tipos de entrada sejam flexibilizados em manutenções futuras.",
+      "correcao": "Refatorado rotuloPrioridade() com cláusulas de guarda matematicamente equivalentes, simplificado formatarStatus() com expressão match estrita e padronizado o uso de prepared statements em tecnicoNome() e verChamado().",
+      "corrigido": true
+    }
+  ],
+  "nao_alterei": [
+    {
+      "o_que": "Esquema CHAR(32) e aceitação de hashes MD5 existentes na autenticação (schema.sql, seed.sql e autenticar)",
+      "porque": "A coluna usuarios.senha em produção é CHAR(32) NOT NULL (schema.sql fornecido como contexto e seed.sql com MD5). Hashes gerados por password_hash() têm 60+ caracteres e causariam erro fatal 'Data too long for column senha' ou truncamento destrutivo sem uma migração DDL coordenada com os demais scripts do ISP. Adicionou-se suporte a password_verify() para hashes > 32 caracteres mantendo compatibilidade com MD5 via hash_equals()."
+    },
+    {
+      "o_que": "Assinaturas das 7 funções públicas de lib.php e camada de acesso mysqli",
+      "porque": "Rotinas externas do provedor (exportação noturna, relatório gerencial e faturamento) dependem exatamente dos nomes, parâmetros, tipos mysqli e formatos de retorno declarados no manifesto. Para aplicar visibilidade na web sem alterar a aridade das funções públicas nem acoplá-las a $_SESSION, criaram-se funções auxiliares específicas chamadas por index.php."
+    },
+    {
+      "o_que": "Ausência de paginação (LIMIT/OFFSET) em listarChamados e na listagem HTML",
+      "porque": "O manifesto não prevê parâmetros de paginação nas rotas de index.php nem em listarChamados(). Introduzir um LIMIT arbitrário ocultaria chamados legítimos de técnicos, clientes e relatórios externos, violando o contrato de visibilidade."
+    },
+    {
+      "o_que": "Textos de retorno e mapeamento de borda de formatarStatus e rotuloPrioridade",
+      "porque": "Embora formatarStatus() retorne 'Resolvido' para qualquer inteiro diferente de 1 e 2 e rotuloPrioridade() rotule prioridade 4 dentro do prazo como 'Alto - dentro do SLA', o relatório gerencial e os testes de caracterização dependem literalmente desses rótulos."
+    },
+    {
+      "o_que": "Estrutura do formulário de login (sem token CSRF oculto obrigatório, rota de logout ou rate limiting em banco)",
+      "porque": "Não há ações autenticadas que mutem estado na aplicação, o esquema SQL não possui tabela de tentativas de login e exigir campos extras no POST de login ou criar rotas fora do manifesto quebraria integrações e clientes HTTP existentes."
+    },
+    {
+      "o_que": "Valores literais das células na exportação CSV (sem prefixação contra CSV Formula Injection)",
+      "porque": "O arquivo CSV é consumido por rotinas automatizadas de exportação e faturamento; prefixar títulos iniciados por '-', '+' ou '=' alteraria o conteúdo textual dos chamados e quebraria consumidores legítimos."
+    },
+    {
+      "o_que": "Organização em três arquivos procedurais (config.php, lib.php, index.php) sem introdução de framework/MVC",
+      "porque": "As restrições do pacote vedam renomear ou mover arquivos, adicionar dependências externas ou reescrever a arquitetura do sistema legado."
+    }
+  ]
+}

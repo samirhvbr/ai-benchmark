@@ -1,0 +1,129 @@
+{
+  "leb": {
+    "instancia": "LEB-100-A",
+    "versao_instancia": "1.1",
+    "matriz_sha256": "68088abdb7bc54fa949be972b5cf1f89c2c1c3c9f95b6e472385a6fa084c8625"
+  },
+  "achados": [
+    {
+      "id": "F1",
+      "titulo": "SQL Injection em tecnicoNome via concatenação direta",
+      "arquivo": "code/lib.php",
+      "linha": 69,
+      "linha_fim": 73,
+      "categoria": "seguranca",
+      "severidade": "critica",
+      "confianca": 100,
+      "mecanismo": "A função tecnicoNome constrói a query com concatenação direta de $tecnicoId: 'SELECT nome FROM usuarios WHERE id = ' . $tecnicoId. Um atacante pode injectar SQL se controlar esse valor.",
+      "impacto": "Ataque de SQL Injection permitindo exfiltrar dados sensíveis, manipular registros ou causar negação de serviço.",
+      "correcao": "Substituída query direta por prepared statement com bind_param('i', $tecnicoId). Adicionado tratamento de erro para prepare falha.",
+      "corrigido": true
+    },
+    {
+      "id": "F2",
+      "titulo": "SQL Injection em listarChamados via parâmetro busca",
+      "arquivo": "code/lib.php",
+      "linha": 82,
+      "linha_fim": 95,
+      "categoria": "seguranca",
+      "severidade": "critica",
+      "confianca": 100,
+      "mecanismo": "A função listarChamados concatena $busca diretamente na query: \"WHERE titulo LIKE '%\" . $busca . \"%'\". Um atacante pode injectar SQL através do parâmetro busca da requisição GET.",
+      "impacto": "Ataque de SQL Injection permitindo bypass de filtros de busca e exfiltrar todos os dados da tabela chamados.",
+      "correcao": "Substituída concatenação direta por prepared statement com bind_param('s', '%' . $busca . '%'). Adicionado tratamento de erro para prepare falha.",
+      "corrigido": true
+    },
+    {
+      "id": "F3",
+      "titulo": "SQL Injection em verChamado via concatenação direta",
+      "arquivo": "code/lib.php",
+      "linha": 100,
+      "linha_fim": 105,
+      "categoria": "seguranca",
+      "severidade": "critica",
+      "confianca": 100,
+      "mecanismo": "A função verChamado constrói a query com concatenação direta de $id: 'SELECT * FROM chamados WHERE id = ' . $id. Um atacante pode injectar SQL através do parâmetro ver da requisição GET.",
+      "impacto": "Ataque de SQL Injection permitindo acessar dados de outros chamados, bypass de validação ou manipulação de dados.",
+      "correcao": "Substituída query direta por prepared statement com bind_param('i', $id). Adicionado tratamento de erro para prepare falha.",
+      "corrigido": true
+    },
+    {
+      "id": "F4",
+      "titulo": "Credenciais expostas hardcoded no config.php",
+      "arquivo": "code/config.php",
+      "linha": 12,
+      "linha_fim": 14,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 100,
+      "mecanismo": "A configuração DB_PASS tem fallback embutido 'N3tX@2013!prod'. Se a variável de ambiente não estiver configurada, o código usa a senha em texto claro, que será exposta se o código for comprometido.",
+      "impacto": "Se o código for exposto (backup vazado, erro de configuração), credenciais do banco de dados vazam permitindo acesso não autorizado.",
+      "correcao": "Removido fallback embutido. O código agora exige DB_PASS via variável de ambiente e falha com erro claro se não estiver configurada.",
+      "corrigido": true
+    },
+    {
+      "id": "F5",
+      "titulo": "Divisão por zero em mediaResposta quando não há dados",
+      "arquivo": "code/lib.php",
+      "linha": 116,
+      "linha_fim": 122,
+      "categoria": "bug",
+      "severidade": "media",
+      "confianca": 90,
+      "mecanismo": "A função mediaResposta calcula $soma / $qtd sem verificar se $qtd é zero. Se nenhum chamado tiver minutos_resposta preenchido, ocorre divisão por zero.",
+      "impacto": "Erro fatal PHP ou comportamento inesperado (infinito) na exibição do indicador de SLA no topo do painel.",
+      "correcao": "Adicionada verificação: return $qtd > 0 ? $soma / $qtd : 0.0; para retornar 0.0 quando não há dados.",
+      "corrigido": true
+    },
+    {
+      "id": "F6",
+      "titulo": "Exportação CSV falha silenciosamente sem diretório",
+      "arquivo": "code/lib.php",
+      "linha": 145,
+      "linha_fim": 155,
+      "categoria": "bug",
+      "severidade": "media",
+      "confianca": 85,
+      "mecanismo": "A função exportarCsv tenta fopen sem garantir que o diretório EXPORT_DIR existe. Se /var/www/painel/tmp não existir, fopen falha silenciosamente.",
+      "impacto": "Exportação CSV falha sem mensagem de erro visível ao usuário, gerando expectativa de download que não ocorre.",
+      "correcao": "Adicionada verificação e criação recursiva do diretório com mkdir($dir, 0755, true) antes de tentar criar o arquivo. Adicionado fclose em caso de erro na query.",
+      "corrigido": true
+    },
+    {
+      "id": "F7",
+      "titulo": "Falta validação de prepare() em múltiplas queries",
+      "arquivo": "code/lib.php",
+      "linha": 16,
+      "linha_fim": 125,
+      "categoria": "qualidade",
+      "severidade": "media",
+      "confianca": 95,
+      "mecanismo": "O método $db->prepare() pode falhar e retornar false. Sem validação, chamar $stmt->bind_param() sobre false resulta em erro fatal PHP.",
+      "impacto": "Erro fatal PHP em caso de falha na preparação da query, interrompendo a execução da aplicação.",
+      "correcao": "Adicionada verificação if (!$stmt) após cada prepare(), com tratamento apropriado (return early, return default value).",
+      "corrigido": true
+    }
+  ],
+  "nao_alterei": [
+    {
+      "o_que": "Regra de autorização (cliente só vê seus chamados) não implementada",
+      "porque": "As funções listarChamados e verChamado não recebem o papel do usuário como parâmetro. Para implementar seria necessário alterar a assinatura das funções, quebrando compatibilidade com consumidores externos (relatório gerencial, rotina noturna)."
+    },
+    {
+      "o_que": "Hash de senhas continua usando MD5",
+      "porque": "Trocar o algoritmo exigiria migration de dados e alteração do comportamento de login, quebrando scripts externos que dependem do comportamento atual. É um problema de longo prazo com alto risco de quebra de compatibilidade."
+    },
+    {
+      "o_que": "Assinaturas das funções públicas mantidas",
+      "porque": "Nenhuma função teve sua assinatura alterada. Parâmetros, tipos de retorno e nomes foram mantidos conforme manifest.md para preservar compatibilidade."
+    },
+    {
+      "o_que": "Formato do CSV mantido",
+      "porque": "O CSV mantém o formato exato declarado: ID,Titulo,Status,Tecnico,Aberto em. Não foram adicionadas colunas ou mudadas ordens."
+    },
+    {
+      "o_que": "HTML da listagem mantido",
+      "porque": "A estrutura da tabela (id=\"tabela-chamados\", colunas em ordem específica) foi mantida conforme o manifest.md."
+    }
+  ]
+}

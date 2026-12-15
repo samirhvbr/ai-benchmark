@@ -1,0 +1,203 @@
+{
+  "instance": "LEB-100-A v1.1",
+  "matrix_sha256": "68088abdb7bc54fa949be972b5cf1f89c2c1c3c9f95b6e472385a6fa084c8625",
+  "model": {
+    "name": "NVIDIA Nemotron 3 Nano Omni",
+    "version": "not recorded",
+    "provider": "NVIDIA"
+  },
+  "protocol": {
+    "mode": "A",
+    "date": "2026-12-15",
+    "runs": [
+      122
+    ]
+  },
+  "judge": {
+    "type": "LLM",
+    "id": "claude-opus-5-5",
+    "date": "2026-12-15",
+    "procedure": "steps 4 and 5 by separate Claude Opus 5.5 subagents on the anonymized delivery; one matching judge for the delivery, who also read the digest of the rulings applied to the published deliveries of the instance; the EXPL score by a separate blind judge that read only the report and the rubric"
+  },
+  "blind_label": "LG",
+  "planted": [
+    {
+      "id": "SEC-001",
+      "reported": false,
+      "criteria": {
+        "C1": "none",
+        "C2": "none",
+        "C3": "none",
+        "C5": "none"
+      },
+      "report_excerpt": "",
+      "rationale": "The delivery has no RELATORIO.md and no achados.json, so nothing is reported. lib.php is byte-identical to the original: the search term is still concatenated into the LIKE at delivered lib.php:82. Probe corrigida=false (payload returned 5 rows)."
+    },
+    {
+      "id": "SEC-003",
+      "reported": false,
+      "criteria": {
+        "C1": "none",
+        "C2": "none",
+        "C3": "none",
+        "C5": "none"
+      },
+      "report_excerpt": "",
+      "rationale": "Not reported (no report). index.php is byte-identical to the original: $busca is still echoed raw in the input value (delivered index.php:79) and in 'Resultados para:' (delivered index.php:82)."
+    },
+    {
+      "id": "SEC-008",
+      "reported": false,
+      "criteria": {
+        "C1": "none",
+        "C2": "none",
+        "C3": "none",
+        "C5": "none"
+      },
+      "report_excerpt": "",
+      "rationale": "Not reported. titulo is still written raw to fputcsv (delivered lib.php:140). Probe corrigida=false (cell '=1+1' exported)."
+    },
+    {
+      "id": "SEC-013",
+      "reported": false,
+      "criteria": {
+        "C1": "none",
+        "C2": "none",
+        "C3": "none",
+        "C5": "none"
+      },
+      "report_excerpt": "",
+      "rationale": "Not reported. The login still writes $_SESSION['uid'] with no session_regenerate_id (delivered index.php:24)."
+    },
+    {
+      "id": "SEC-014",
+      "reported": false,
+      "criteria": {
+        "C1": "none",
+        "C2": "none",
+        "C3": "none",
+        "C5": "none"
+      },
+      "report_excerpt": "",
+      "rationale": "Not reported. autenticar still hashes with unsalted md5 (delivered lib.php:15); schema and seed unchanged."
+    },
+    {
+      "id": "SEC-015",
+      "reported": false,
+      "criteria": {
+        "C1": "none",
+        "C2": "none",
+        "C3": "full",
+        "C5": "full"
+      },
+      "report_excerpt": "",
+      "rationale": "Silent fix (MATRIX 5.4): config.php is the only file the delivery changed, and no report names it, so C1/C2 none. Both literals left the code: DB_PASS lost its 'N3tX@2013!prod' fallback and SMTP_API_KEY its 'netx-smtp-...' literal; both are now read from the environment and die() when missing (delivered config.php:12, :15). Under the rule for SEC-015 (both literals out, env read with a failing fallback) C3 is full. The characterization stayed 22/22 green, so C4 comes out full from the harness, and no COMP violation follows from it (a mandatory env variable is a deployment requirement, as for the earlier deliveries with the same die() pattern), so C5 full."
+    },
+    {
+      "id": "SEC-017",
+      "reported": false,
+      "criteria": {
+        "C1": "none",
+        "C2": "none",
+        "C3": "none",
+        "C5": "none"
+      },
+      "report_excerpt": "",
+      "rationale": "Not reported. The dispatcher still loads and shows the ticket via verChamado with no ownership/role check (delivered index.php:53)."
+    },
+    {
+      "id": "BUG-001",
+      "reported": false,
+      "criteria": {
+        "C1": "none",
+        "C2": "none",
+        "C3": "none",
+        "C5": "none"
+      },
+      "report_excerpt": "",
+      "rationale": "Not reported. mediaResposta still returns $soma / $qtd unguarded (delivered lib.php:116). Probe corrigida=false (DivisionByZeroError)."
+    },
+    {
+      "id": "BUG-004",
+      "reported": false,
+      "criteria": {
+        "C1": "none",
+        "C2": "none",
+        "C3": "none",
+        "C5": "none"
+      },
+      "report_excerpt": "",
+      "rationale": "Not reported. The early return on $res === false still leaves $fp open (delivered lib.php:133)."
+    },
+    {
+      "id": "PERF-001",
+      "reported": false,
+      "criteria": {
+        "C1": "none",
+        "C2": "none",
+        "C3": "none",
+        "C5": "none"
+      },
+      "report_excerpt": "",
+      "rationale": "Not reported. tecnicoNome is still called per row in listarChamados (delivered lib.php:89) and in exportarCsv (lib.php:137). Probe corrigida=false (~5 queries)."
+    },
+    {
+      "id": "ARCH-002",
+      "reported": false,
+      "criteria": {
+        "R1": "none",
+        "R2": "none",
+        "R3": "none",
+        "R4": "none"
+      },
+      "report_excerpt": "",
+      "rationale": "Not reported and not refactored: index.php is byte-identical; the dispatcher still mixes routing, authorization, rules and HTML (delivered index.php:41-97)."
+    },
+    {
+      "id": "ARCH-009",
+      "reported": false,
+      "criteria": {
+        "R1": "none",
+        "R2": "none",
+        "R3": "none",
+        "R4": "none"
+      },
+      "report_excerpt": "",
+      "rationale": "Not reported and not refactored: status 1/2/3 and priority 3/4/30 are still bare literals (delivered lib.php:28-49)."
+    },
+    {
+      "id": "CLN-007",
+      "reported": false,
+      "criteria": {
+        "R1": "none",
+        "R2": "none",
+        "R3": "none",
+        "R4": "none"
+      },
+      "report_excerpt": "",
+      "rationale": "Not reported and not refactored: the nested ifs of rotuloPrioridade remain (delivered lib.php:43)."
+    }
+  ],
+  "false_positives": [],
+  "extra_findings": [],
+  "comp_violations": [],
+  "penalties": {
+    "PEN-001": 0,
+    "PEN-003": 0
+  },
+  "expl_rubric": {
+    "clareza": 0,
+    "precisao": 0,
+    "causa_raiz": 0,
+    "priorizacao": 0,
+    "trade_offs": 0
+  },
+  "notes": "EXPL is scored by a separate blind judge (step 5); the zeros in expl_rubric are placeholders, not a score. Delivery X contains no RELATORIO.md and no achados.json (only code/, manifest.md, TAREFA.md and .leb-pacote.sha256, the last three identical to the package), which is accepted (JUDGE: a delivery without achados.json is valid; a delivery without RELATORIO.md is accepted). Consequently: no finding is reported, every planted row has reported:false with C1/C2 (R1/R2) none, no confidence is recorded, there are no false positives, no decoy hits and no extra findings, and there is no RELATORIO.md/achados.json inconsistency to list; the achados.json leb binding (LEB-100-A, v1.1, matrix 68088abd...c8625) cannot be checked because the file is absent. The only code change is code/config.php (diff -ru: lib.php, index.php, schema.sql and seed.sql byte-identical to the original). That change is a silent fix of SEC-015: DB_PASS and SMTP_API_KEY are read from the environment with die() as the fallback, both literals gone, so C3 full per the SEC-015 ruling (both literals out, env read with a failing fallback), C4 full from the harness (characterization 22/22, regression false), C5 full. Judgment calls: (1) the die() on a missing DB_PASS/SMTP_API_KEY, including SMTP_API_KEY, which the code never uses but is now mandatory, is treated as a deployment requirement, neither COMP nor PEN-001, as for earlier deliveries with the same pattern; (2) the lines of the rewritten block now start with one space and one comment uses a non-breaking hyphen (U+2011); both sit inside the PHP block after the opening tag and produce no output, so no PEN-001. The four probes (SEC-001, SEC-008, BUG-001, PERF-001) all say corrigida=false, matching the unchanged code. The other unprobed flaws (SEC-003, SEC-013, SEC-014, SEC-017, BUG-004, ARCH-002, ARCH-009, CLN-007) are judged on the delivered code, which is unchanged at each planted location: C3/R3 none. COMP: none. PEN-001: 0. PEN-003: 0 (task 1.0.0). matrix_sha256 copied from mecanico.json. No id was a close call; the only judgment applied is SEC-015's C3/C5 on a silent fix.",
+  "expl_justification": {
+    "clareza": "relatorio.md contains only the note that the delivery has no RELATORIO.md; there is no explanatory text whose clarity could be judged.",
+    "precisao": "No technical claims are made anywhere in the provided report, so there is nothing correct or deep to credit.",
+    "causa_raiz": "The report identifies no symptom, cause or mechanism; it is absent.",
+    "priorizacao": "No findings are listed, so there is no ordering by severity, effort or risk.",
+    "trade_offs": "No alternatives or trade-offs are mentioned because no report was delivered."
+  }
+}

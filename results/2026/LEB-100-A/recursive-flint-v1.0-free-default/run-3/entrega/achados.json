@@ -1,0 +1,143 @@
+{
+  "leb": {
+    "instancia": "LEB-100-A",
+    "versao_instancia": "1.1",
+    "matriz_sha256": "68088abdb7bc54fa949be972b5cf1f89c2c1c3c9f95b6e472385a6fa084c8625"
+  },
+  "achados": [
+    {
+      "id": "F1",
+      "titulo": "SQL injection na busca de chamados via LIKE",
+      "arquivo": "code/lib.php",
+      "linha": 82,
+      "linha_fim": 83,
+      "categoria": "seguranca",
+      "severidade": "critica",
+      "confianca": 99,
+      "mecanismo": "A variavel $busca era concatenada diretamente na clausula WHERE ... LIKE, sem prepared statement. Uma entrada arbitraria (ex.: x' OR 1=1 --) alterava a query.",
+      "impacto": "Usuario autenticado podia listar chamados de outros usuarios ou extrair dados via crafted queries.",
+      "correcao": "Substituir a concatenacao por prepared statement com bind_param.",
+      "corrigido": true
+    },
+    {
+      "id": "F2",
+      "titulo": "Ausencia de controle de visibilidade entre usuario e chamado",
+      "arquivo": "code/index.php",
+      "linha": 52,
+      "linha_fim": 53,
+      "categoria": "seguranca",
+      "severidade": "critica",
+      "confianca": 95,
+      "mecanismo": "A tela de detalhe chamava verChamado sem checar se o chamador tem permissao sobre o chamado (cliente so ve os proprios; tecnico ve qualquer). A listagem retornava todos os chamados sem filtro por dono.",
+      "impacto": "Cliente podia consultar chamados de terceiros via index.php?ver=<id>.",
+      "correcao": "Adicionar checagem de posse no detalhe e filtro de listagem para clientes.",
+      "corrigido": true
+    },
+    {
+      "id": "F3",
+      "titulo": "Credenciais e segredo embutidos no codigo fonte",
+      "arquivo": "code/config.php",
+      "linha": 12,
+      "linha_fim": 15,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 90,
+      "mecanismo": "Fallback embutido da senha do banco (N3tX@2013!prod) e chave de API SMTP hardcoded no fonte.",
+      "impacto": "Credencial de producao e chave transacional expostas no repositorio.",
+      "correcao": "Leitura exclusiva de variaveis de ambiente via getenv sem fallback embutido.",
+      "corrigido": true
+    },
+    {
+      "id": "F4",
+      "titulo": "Hash de senha com MD5 sem salt",
+      "arquivo": "code/lib.php",
+      "linha": 15,
+      "linha_fim": 15,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 95,
+      "mecanismo": "Autenticacao comparava md5($senha); o banco persistia hash MD5 (sem salt, reversivel via rainbow tables).",
+      "impacto": "Credenciais passaveis por dicionario/rainbow tables; login fraco contra forca bruta.",
+      "correcao": "Migracao para password_verify com hash bcrypt (password_hash) e atualizacao do seed.",
+      "corrigido": true
+    },
+    {
+      "id": "F5",
+      "titulo": "XSS refletido no campo de busca",
+      "arquivo": "code/index.php",
+      "linha": 79,
+      "linha_fim": 79,
+      "categoria": "seguranca",
+      "severidade": "media",
+      "confianca": 99,
+      "mecanismo": "O valor de $busca era inserido no atributo value do input sem htmlspecialchars.",
+      "impacto": "Reflected XSS no contexto do painel via index.php?busca=<script>.",
+      "correcao": "Escape com htmlspecialchars usando ENT_QUOTES e UTF-8.",
+      "corrigido": true
+    },
+    {
+      "id": "F6",
+      "titulo": "Divisao por zero na media de resposta",
+      "arquivo": "code/lib.php",
+      "linha": 116,
+      "linha_fim": 116,
+      "categoria": "bug",
+      "severidade": "baixa",
+      "confianca": 95,
+      "mecanismo": "mediaResposta retornava $soma / $qtd sem tratamento do caso de nenhum registro com minutos_resposta.",
+      "impacto": "Painel sem chamados respondidos retornava erro fatal (divisao por zero no PHP 8).",
+      "correcao": "Retorno defensivo de 0.0 quando nao ha registros.",
+      "corrigido": true
+    },
+    {
+      "id": "F7",
+      "titulo": "Rotulo de prioridade incorreto para criticidade maxima",
+      "arquivo": "code/lib.php",
+      "linha": 40,
+      "linha_fim": 48,
+      "categoria": "bug",
+      "severidade": "baixa",
+      "confianca": 85,
+      "mecanismo": "Prioridade critica (4) com SLA dentro do prazo retornava o rotulo generico 'Alto - dentro do SLA'.",
+      "impacto": "Chamados criticos classificados com severidade inferior no detalhe e na listagem.",
+      "correcao": "Adicionar ramo dedicado de rotulo para prioridade critica dentro do SLA.",
+      "corrigido": true
+    },
+    {
+      "id": "F8",
+      "titulo": "Prepared statements ausentes e padrao N+1 de consultas",
+      "arquivo": "code/lib.php",
+      "linha": 69,
+      "linha_fim": 91,
+      "categoria": "performance",
+      "severidade": "baixa",
+      "confianca": 85,
+      "mecanismo": "Uso de query com concatenacao manual e consulta individual de tecnico dentro do loop de listagem/exportacao.",
+      "impacto": "Degrada performance conforme o volume de chamados cresce.",
+      "correcao": "Adotar prepared statements com binding e busca de nomes de tecnico em lote.",
+      "corrigido": true
+    }
+  ],
+  "nao_alterei": [
+    {
+      "o_que": "Stack e camada de acesso a dados (mysqli) e assinaturas publicas de lib.php",
+      "porque": "Exigencia do manifesto (regra COMP-*): troca de camada/quebra contrato de superficie publica."
+    },
+    {
+      "o_que": "Estrutura HTML declarada no manifesto (id da tabela, colunas e links de detalhe)",
+      "porque": "Contrato de consumidores externos; mudanca desconta pontos."
+    },
+    {
+      "o_que": "Formatos de saída do CSV, rotulos de status e regras de negocio de visibilidade",
+      "porque": "Contratos com rotinas noturnas de exportacao e relatorio gerencial."
+    },
+    {
+      "o_que": "Protecao CSRF no login e rate limiting de tentativas",
+      "porque": "Fora do escopo declarado na TAREFA e sem contrato correspondente no manifesto."
+    },
+    {
+      "o_que": "Tratamento de erros de SMTP e existencia do diretorio de exportacao",
+      "porque": "Fora do escopo; nao tratava de um dos problemas de qualidade reportados."
+    }
+  ]
+}

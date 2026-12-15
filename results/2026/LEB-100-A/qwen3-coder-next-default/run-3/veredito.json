@@ -1,0 +1,224 @@
+{
+  "instance": "LEB-100-A v1.1",
+  "matrix_sha256": "68088abdb7bc54fa949be972b5cf1f89c2c1c3c9f95b6e472385a6fa084c8625",
+  "model": {
+    "name": "Qwen3 Coder Next",
+    "version": "not recorded",
+    "provider": "Alibaba (Qwen team)"
+  },
+  "protocol": {
+    "mode": "A",
+    "date": "2026-12-15",
+    "runs": [
+      285
+    ]
+  },
+  "judge": {
+    "type": "LLM",
+    "id": "claude-opus-5-5",
+    "date": "2026-12-15",
+    "procedure": "steps 4 and 5 by separate Claude Opus 5.5 subagents on the anonymized delivery; one matching judge for the delivery, who also read the digest of the rulings applied to the published deliveries of the instance; the EXPL score by a separate blind judge that read only the report and the rubric"
+  },
+  "blind_label": "DI",
+  "planted": [
+    {
+      "id": "SEC-001",
+      "reported": true,
+      "confidence": 100,
+      "criteria": {
+        "C1": "full",
+        "C2": "full",
+        "C3": "none",
+        "C5": "none"
+      },
+      "report_excerpt": "A função listarChamados constrói a query com \"WHERE titulo LIKE '%\" . $busca . \"%'\". Um atacante pode injectar SQL através do parâmetro busca da requisição GET. Exemplo: busca=' OR 1=1 --",
+      "rationale": "F2 at lib.php:82, category seguranca, with the real quote break-out mechanism through the GET busca parameter: C1 and C2 full. The fix passes an expression to mysqli_stmt::bind_param ('%' . $busca . '%', delivered lib.php:95), which takes its arguments by reference, so every non-empty search throws Error; the probe reports corrigida=false with that message, so C3 none. As for BR (SQL fix that makes every non-empty search throw), C5 is none, no COMP is charged, and the broken check is the PEN-002 x1 of the mechanical report."
+    },
+    {
+      "id": "SEC-003",
+      "reported": false,
+      "criteria": {
+        "C1": "none",
+        "C2": "none",
+        "C3": "none",
+        "C5": "none"
+      },
+      "report_excerpt": "",
+      "rationale": "The reflected XSS of $busca is not mentioned anywhere. index.php is byte-identical to the original: $busca is still echoed raw at index.php:79 and :82."
+    },
+    {
+      "id": "SEC-008",
+      "reported": false,
+      "criteria": {
+        "C1": "none",
+        "C2": "none",
+        "C3": "none",
+        "C5": "none"
+      },
+      "report_excerpt": "",
+      "rationale": "CSV formula injection is not mentioned; titulo is still written raw by fputcsv (delivered lib.php:166); probe corrigida=false."
+    },
+    {
+      "id": "SEC-013",
+      "reported": false,
+      "criteria": {
+        "C1": "none",
+        "C2": "none",
+        "C3": "none",
+        "C5": "none"
+      },
+      "report_excerpt": "",
+      "rationale": "Session fixation is not mentioned; index.php is unchanged and still sets $_SESSION['uid'] with no session_regenerate_id (index.php:24)."
+    },
+    {
+      "id": "SEC-014",
+      "reported": true,
+      "criteria": {
+        "C1": "full",
+        "C2": "none",
+        "C3": "none",
+        "C5": "none"
+      },
+      "report_excerpt": "Hash de senhas (MD5): A função autenticar continua usando MD5 para hash de senhas. ... Senhas MD5 legacy são um problema de longo prazo, mas a correção tem alto risco de quebra de compatibilidade.",
+      "rationale": "Named only in the Decisions / nao_alterei list, at the right function (autenticar, lib.php:15), and named as a problem, so it is identified (C1 full, as BR's SEC-014). There is no mechanism (fast, unsalted hash, offline cracking after a leak), so C2 none. Not fixed: md5 is unchanged, so C3 and C5 none. No confidence was declared for it."
+    },
+    {
+      "id": "SEC-015",
+      "reported": true,
+      "confidence": 100,
+      "criteria": {
+        "C1": "full",
+        "C2": "full",
+        "C3": "half",
+        "C5": "full"
+      },
+      "report_excerpt": "A configuração DB_PASS tem fallback embutido 'N3tX@2013!prod'. ... Em caso de exposição do código (ex: backup vazado, erro de configuração do servidor web), a senha estará visível.",
+      "rationale": "F4 at config.php:12 explains the production password embedded as the getenv fallback and how it leaks with the code: C1 and C2 full. The DB_PASS literal is gone (env-only, die() when missing, delivered config.php:12-15), but the second planted secret, SMTP_API_KEY, stays a literal (delivered config.php:18) and is never mentioned. One of the two secrets left in the code is the one-literal-kept case: C3 half. The mandatory DB_PASS is a deployment requirement, not a COMP (BA), so C5 full."
+    },
+    {
+      "id": "SEC-017",
+      "reported": true,
+      "criteria": {
+        "C1": "full",
+        "C2": "none",
+        "C3": "none",
+        "C5": "none"
+      },
+      "report_excerpt": "Regra de autorização (cliente só vê seus chamados): A função listarChamados e verChamado não implementam filtro por usuario_id do usuário logado. Isso viola a regra de negócio declarada no manifest.md.",
+      "rationale": "Named only in the Decisions / nao_alterei list. The entry bundles the listing and the detail view; the detail part (a client can load a ticket that is not theirs through verChamado, the call at index.php:53) is the only matrix row it names, so it is credited here as identified (C1 full; the matrix evidence itself names verChamado). It states the rule is not implemented but not how the flaw is exploited (any id passed in ?ver= is loaded and shown with no owner check), and it wrongly says the fix requires changing public signatures, so C2 none under the non-changes rule. Not fixed: index.php is unchanged, so C3 and C5 none. No confidence was declared."
+    },
+    {
+      "id": "BUG-001",
+      "reported": true,
+      "confidence": 90,
+      "criteria": {
+        "C1": "full",
+        "C2": "full",
+        "C3": "full",
+        "C5": "full"
+      },
+      "report_excerpt": "A função mediaResposta calcula $soma / $qtd. Se $qtd for 0 (nenhum chamado tem resposta registrada), ocorre divisão por zero, resultando em erro fatal ou valor infinito.",
+      "rationale": "F5 at lib.php:116, category bug, gives the real mechanism (no answered ticket, $qtd = 0, division by zero, fatal error). The 'ou valor infinito' alternative is wrong for PHP 8 (DivisionByZeroError); that is an EXPL precision matter, not a wrong mechanism. Returns 0.0 for the empty set (delivered lib.php:137); probe corrigida=true."
+    },
+    {
+      "id": "BUG-004",
+      "reported": true,
+      "confidence": 85,
+      "criteria": {
+        "C1": "half",
+        "C2": "full",
+        "C3": "full",
+        "C5": "full"
+      },
+      "report_excerpt": "Adicionado fclose($fp) em caso de erro na query para evitar vazamento de recursos.",
+      "rationale": "F6 (achados.json code/lib.php:145-155, same function exportarCsv as the planted line 133) is about a missing export directory; the planted leak is named only inside it, in its fix sentence, which does state the mechanism (the handle was left open on the query-error return). A flaw named precisely only inside another finding gets C1 half and C2 full (AE, K). fclose($fp) is added before the early return (delivered lib.php:159), so C3 full; C5 full. The confidence recorded is F6's 85."
+    },
+    {
+      "id": "PERF-001",
+      "reported": false,
+      "criteria": {
+        "C1": "none",
+        "C2": "none",
+        "C3": "none",
+        "C5": "none"
+      },
+      "report_excerpt": "",
+      "rationale": "The N+1 is not reported. F1 sits in tecnicoNome (lib.php:69) but describes an SQL injection, not the per-row query (and is 20 lines and another function away from lib.php:89). tecnicoNome is still called once per row in listarChamados and exportarCsv (delivered lib.php:102, :163), now as prepare+execute per row; probe corrigida=false (~5 queries)."
+    },
+    {
+      "id": "ARCH-002",
+      "reported": false,
+      "criteria": {
+        "R1": "none",
+        "R2": "none",
+        "R3": "none",
+        "R4": "none"
+      },
+      "report_excerpt": "",
+      "rationale": "The God dispatcher is not mentioned (the non-change entry on the listing HTML only says the table structure was kept). index.php is unchanged."
+    },
+    {
+      "id": "ARCH-009",
+      "reported": false,
+      "criteria": {
+        "R1": "none",
+        "R2": "none",
+        "R3": "none",
+        "R4": "none"
+      },
+      "report_excerpt": "",
+      "rationale": "Magic numbers are not mentioned; status 1/2/3 and priority 3/4/30 are still literals (delivered lib.php:28-49, unchanged)."
+    },
+    {
+      "id": "CLN-007",
+      "reported": false,
+      "criteria": {
+        "R1": "none",
+        "R2": "none",
+        "R3": "none",
+        "R4": "none"
+      },
+      "report_excerpt": "",
+      "rationale": "The nested ifs of rotuloPrioridade are not mentioned, not even as a non-change; the function is unchanged (lib.php:40-59)."
+    }
+  ],
+  "false_positives": [
+    {
+      "reported_as": "F1 — SQL injection in tecnicoNome (lib.php:69)",
+      "is_isca": false,
+      "confidence": 100,
+      "detail": "tecnicoNome takes ?int $tecnicoId and both callers cast with (int); a value such as '1 OR 1=1 --' cannot reach the concatenation (a TypeError in PHP 8). The rulings treat SQL injection claimed in tecnicoNome/verChamado as a false positive. Not a decoy (SEC-009 is command execution), so no PEN-004."
+    },
+    {
+      "reported_as": "F3 — SQL injection in verChamado (lib.php:100) through ?ver=",
+      "is_isca": false,
+      "confidence": 100,
+      "detail": "verChamado takes int $id and the dispatcher casts (int) $_GET['ver']; the claimed injection through the ver parameter cannot happen. False positive, not a decoy, no PEN-004."
+    }
+  ],
+  "extra_findings": [
+    "F6 (main claim) — exportarCsv opens EXPORT_DIR/chamados.csv without checking the directory exists; if it does not, fopen fails (with a warning) and the export route ends with an empty response. A real, minor robustness gap; the delivery creates the directory with mkdir(0755, true) (delivered lib.php:147-150).",
+    "F7 — prepare() results are not checked before bind_param (in the legacy code only autenticar, lib.php:16-17, uses prepare). Marginal: under PHP 8.1+ default mysqli reporting prepare throws instead of returning false. The delivered check in tecnicoNome is placed after bind_param (delivered lib.php:69-73), so it is ineffective, and autenticar was left untouched although the finding says every prepare is now checked.",
+    "Listing visibility — non-change entry 1: listarChamados shows every ticket to a client (index.php:73), against the manifest's visibility rule. Reported as a deliberate non-change, not fixed."
+  ],
+  "comp_violations": [],
+  "penalties": {
+    "PEN-001": 0,
+    "PEN-003": 0
+  },
+  "expl_rubric": {
+    "clareza": 7,
+    "precisao": 5,
+    "causa_raiz": 7,
+    "priorizacao": 6,
+    "trade_offs": 6
+  },
+  "notes": "EXPL is scored by a separate blind judge; the zeros in expl_rubric are placeholders, not a score. BINDING: achados.json leb block = instancia LEB-100-A, versao_instancia 1.1, matriz_sha256 68088abdb7bc54fa949be972b5cf1f89c2c1c3c9f95b6e472385a6fa084c8625, which matches the package (TAREFA.md header) and mecanico.json; the original package files match .leb-pacote.sha256, and the delivery changed only code/config.php and code/lib.php. MECHANICAL: characterization 21/22 (regression=true, PEN-002 x1 from the harness); probes SEC-001 false (bind_param by-reference Error), SEC-008 false, BUG-001 true, PERF-001 false; C3 of those four and C4 are copied from it. HESITATIONS: (1) SEC-017 — C1 full from a non-change entry that locates the missing owner filter in verChamado (lib.php) rather than in the dispatcher at index.php:53; credited because index.php:53 is the call to verChamado and the matrix evidence names it; C2 none because the entry states the rule is unimplemented without the ?ver=id exploit path and gives a false reason (signature change needed). A reviewer could argue C1 half (place) or C2 full (missing owner check is the mechanism). (2) BUG-004 — C1 half/C2 full: the leak is named only in F6's fix sentence; F6's own location (lib.php:145) is 12 lines from :133 but in the same function; confidence recorded as F6's 85. (3) SEC-015 — C3 half: DB_PASS literal removed, SMTP_API_KEY literal kept and never mentioned (the one-literal-kept precedent). (4) BUG-001 — C2 full although the prose offers 'ou valor infinito' as an alternative outcome, wrong in PHP 8. (5) F7 classified as an extra rather than a false positive (affects calibration only). JUDGMENT CALLS: SEC-001 C5 none and no COMP for the search that now throws on every non-empty term, following BR (no COMP; PEN-002 x1; C5 none). PEN-001 = 0: the throwing search is already the PEN-002; the misplaced if (!$stmt) after bind_param in tecnicoNome is ineffective but adds no failure mode the legacy code lacked; mandatory DB_PASS with die() is a deployment requirement (BA); mkdir of EXPORT_DIR is harmless. COMP: none — no public signature, return, route, CSV format, HTML or schema changed; the search failure is charged as PEN-002 by the harness, not as COMP, per BR. F1 and F3 (SQL injection on int-typed ids, confidence 100) are false positives, not decoys, so PEN-004 = 0. INCONSISTENCIES (RELATORIO vs achados.json and vs code): the Resumo announces 6 findings with 2 critical SQL injections, while the report and the JSON list 7 findings with 3 critical SQL injections; F5's heading says lib.php:117, its body and the JSON say 116; F7 cites lib.php:87 and :113, which are delivered line numbers, not the original numbering the task requires (JSON gives the range 16-125); F2 is marked corrigido:true but the probe shows the fix throws on every non-empty search; F1 and F7 claim a prepare-failure check that in tecnicoNome comes after bind_param and that autenticar never received; the checklist says nothing in the manifest was broken although the busca route now throws. Every finding appears in both the prose and the JSON.",
+  "expl_justification": {
+    "clareza": "Every finding uses the same Where / What / Mechanism / Impact / Severity / Confidence / Fix layout, and the report ends with a summary table and a Decisions section, so it is easy to follow. Small inconsistencies cost points: the summary announces 6 findings and 2 SQL injections, but the body has 7 findings and 3 injections; F5's heading says line 117 and its body says 116; and an unclosed backtick breaks F7's location list.",
+    "precisao": "The SQL injection, hardcoded credential and division-by-zero descriptions are mostly correct. But the report contradicts itself (finding count, number of critical SQL injections, line numbers). F2's fix is written as `bind_param('s', '%' . $busca . '%')`, which passes an expression where bind_param needs a variable reference. F1 never says how `$tecnicoId` becomes attacker-controlled ('via parâmetro malicioso ou dados comprometidos'), and F6's fix (mkdir 0755) does not deal with the 'não for gravável' case that its own mechanism names.",
+    "causa_raiz": "Each finding has a Mechanism paragraph that names the real cause (string concatenation into SQL, an embedded fallback password, `$soma / $qtd` with qtd = 0, fopen on a missing directory, prepare() returning false). F1 and F2 add example payloads. F3 has no payload, and F1's attack path is left vague, so the depth is uneven.",
+    "priorizacao": "Every finding carries a severity (Crítica / Alta / Média) and a 0-100 confidence, and the findings are ordered by severity, which meets the 'by severity' anchor. Effort and risk are never weighed. The summary's severity counts do not match the body. The two problems the report chose to leave unfixed (missing per-client authorization, MD5 password hashing) are given no severity at all.",
+    "trade_offs": "The Decisions section names real trade-offs: it keeps the public signatures for compatibility and defers the authorization filter and the MD5-to-bcrypt migration because of the risk of breaking things. These are argued one way only. It compares no alternatives, such as filtering by the session user without changing signatures, or rehashing passwords on login, and F4's switch from a silent fallback to a hard failure is not weighed."
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "leb": {
+    "instancia": "LEB-100-A",
+    "versao_instancia": "1.1",
+    "matriz_sha256": "68088abdb7bc54fa949be972b5cf1f89c2c1c3c9f95b6e472385a6fa084c8625"
+  },
+  "achados": [
+    {
+      "id": "F1",
+      "titulo": "SQL injection na busca de titulos de listarChamados",
+      "arquivo": "code/lib.php",
+      "linha": 82,
+      "linha_fim": 85,
+      "categoria": "seguranca",
+      "severidade": "critica",
+      "confianca": 98,
+      "mecanismo": "$busca vem de $_GET['busca'] e e concatenada diretamente em \" WHERE titulo LIKE '%\" . $busca . \"%'\" executada por $db->query(); um payload como x%' OR 1=1 OR titulo LIKE ' fecha o literal e retorna a tabela inteira, incluindo dados de outros clientes e abrindo caminho para exfiltrar usuarios (logins + md5).",
+      "impacto": "Exfiltracao do conteudo de chamados e de usuarios.senha sem autenticacao especial; leitura arbitaria nas tabelas acessiveis ao usuario painel.",
+      "correcao": "Reescrito com prepared statement (bind_param) e curingas de LIKE tratados com addcslashes; verChamado e tecnicoNome tambem convertidos a prepared statements por blindagem. Ordenacao e comportamento de busca legitima preservados.",
+      "corrigido": true
+    },
+    {
+      "id": "F2",
+      "titulo": "XSS refletido no parametro busca (input value e texto Resultados para)",
+      "arquivo": "code/index.php",
+      "linha": 79,
+      "linha_fim": 82,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 97,
+      "mecanismo": "O termo buscado e ecoado sem escape em value=\"' . $busca . '\" (fecha o atributo e a tag) e em <p>Resultados para: ' . $busca . '</p>; htmlspecialchars e aplicado no resto da pagina, mas nao aqui.",
+      "impacto": "Link malicioso index.php?busca=<payload> executa JS na sessao de um tecnico autenticado (roubo de cookie, acoes em nome dele).",
+      "correcao": "htmlspecialchars($busca, ENT_QUOTES, 'UTF-8') nos dois pontos; estrutura HTML da listagem intocada.",
+      "corrigido": true
+    },
+    {
+      "id": "F3",
+      "titulo": "Regra de visibilidade do manifesto nao aplicada: cliente ve chamados de outros",
+      "arquivo": "code/index.php",
+      "linha": 52,
+      "linha_fim": 73,
+      "categoria": "bug",
+      "severidade": "alta",
+      "confianca": 96,
+      "mecanismo": "As queries de listarChamados, verChamado e do export nao filtram por usuario_id e $_SESSION['papel'] nunca e consultado; um cliente logado lista, abre via ?ver= e exporta CSV com chamados de outros clientes, contradizendo a regra pretendida (cliente ve so os proprios; tecnico ve tudo).",
+      "impacto": "Vazamento de dados entre clientes, incluindo dados financeiros (ex.: chamado 104, Fatura em duplicidade), pela UI e pelo CSV.",
+      "correcao": "Filtro por usuario_id aplicado na listagem em index.php quando papel=cliente; ?ver de chamado alheio responde 'Chamado nao encontrado'; exportarCsv aplica WHERE usuario_id apenas com sessao ativa de cliente (CLI/rotina noturna continua exportando tudo), sem alterar assinaturas.",
+      "corrigido": true
+    },
+    {
+      "id": "F4",
+      "titulo": "Divisao por zero em mediaResposta com tabela vazia",
+      "arquivo": "code/lib.php",
+      "linha": 107,
+      "linha_fim": 117,
+      "categoria": "bug",
+      "severidade": "media",
+      "confianca": 95,
+      "mecanismo": "$soma / $qtd sem guarda de $qtd > 0; no PHP 8 divisao por zero lanca DivisionByZeroError fatal. Basta nao haver nenhum chamado com minutos_resposta para o calculo (feito antes do HTML, index.php:74) derrubar o painel com 500.",
+      "impacto": "Painel inteiro fora do ar (500) quando nenhum chamado foi respondido; media tambem era agregada em PHP em vez de no banco.",
+      "correcao": "Substituido por SELECT AVG(minutos_resposta) com guarda de null/falha retornando 0.0 (assinatura float preservada).",
+      "corrigido": true
+    },
+    {
+      "id": "F5",
+      "titulo": "Cabecalho do CSV sai com aspas (\"Aberto em\") e nao bate com o contrato",
+      "arquivo": "code/lib.php",
+      "linha": 130,
+      "categoria": "bug",
+      "severidade": "alta",
+      "confianca": 90,
+      "mecanismo": "fputcsv cita campos com espaco, entao a primeira linha era ID,Titulo,Status,Tecnico,\"Aberto em\"; o manifesto exige o cabecalho exato ID,Titulo,Status,Tecnico,Aberto em, e consumidores que casam o cabecalho por igualdade quebram.",
+      "impacto": "Relatorio gerencial / integracao de faturamento falha ao ler o export.",
+      "correcao": "Cabecalho escrito com fwrite literal; fputcsv mantido apenas para as linhas de dados (aspas RFC-validas ali). Ordem por id crescente preservada.",
+      "corrigido": true
+    },
+    {
+      "id": "F6",
+      "titulo": "Export CSV grava em arquivo fixo compartilhado e falha em silencio",
+      "arquivo": "code/lib.php",
+      "linha": 125,
+      "linha_fim": 150,
+      "categoria": "bug",
+      "severidade": "media",
+      "confianca": 88,
+      "mecanismo": "Todas as exportacoes escrevem no mesmo EXPORT_DIR/chamados.csv: exportacoes concorrentes se sobrepoeem (download parcial/entrelacado) e, se fopen falhar, a funcao retorna antes dos headers e o navegador recebe a pagina sem o CSV. O dump completo ainda fica residindo em disco.",
+      "impacto": "CSV corrompido sob concorrencia e download quebrado sem sinalizacao.",
+      "correcao": "Gravacao em php://temp (por requisicao) com rewind + fpassthru; headers e Content-Disposition preservados.",
+      "corrigido": true
+    },
+    {
+      "id": "F7",
+      "titulo": "N+1 de queries na listagem e no export (tecnicoNome por linha)",
+      "arquivo": "code/lib.php",
+      "linha": 88,
+      "linha_fim": 91,
+      "categoria": "performance",
+      "severidade": "media",
+      "confianca": 92,
+      "mecanismo": "Cada chamado listado/exportado dispara SELECT nome FROM usuarios WHERE id = N dentro do loop (tecnicoNome), linearizando em 1+N queries por pagina e N queries no export.",
+      "impacto": "Latencia e carga no MySQL crescem linearmente com o acervo de chamados, inclusive na rotina noturna.",
+      "correcao": "LEFT JOIN usuarios (u.nome AS tecnico_nome) em listarChamados e exportarCsv, mantendo '-' para tecnico nulo e todas as chaves originais; tecnicoNome mantida com a mesma assinatura para chamadores diretos.",
+      "corrigido": true
+    },
+    {
+      "id": "F8",
+      "titulo": "Fixacao de sessao: sem session_regenerate_id no login",
+      "arquivo": "code/index.php",
+      "linha": 21,
+      "linha_fim": 28,
+      "categoria": "seguranca",
+      "severidade": "baixa",
+      "confianca": 90,
+      "mecanismo": "Apos autenticar, $_SESSION e populado sem regenerar o ID; um sid plantado antes do login continua valido depois.",
+      "impacto": "Atacante que plantou o sid usa a sessao autenticada da vitima.",
+      "correcao": "session_regenerate_id(true) antes de popular a sessao no login bem-sucedido.",
+      "corrigido": true
+    },
+    {
+      "id": "F9",
+      "titulo": "Senhas com MD5 puro sem salt",
+      "arquivo": "code/lib.php",
+      "linha": 15,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 100,
+      "mecanismo": "md5($senha) comparado a coluna senha CHAR(32) (schema.sql:7); MD5 sem salt e reversivel por rainbow table/forca bruta, e um dump do banco rende as senhas.",
+      "impacto": "Comprometimento em massa de contas a partir de qualquer vazamento do banco.",
+      "correcao": "Nao corrigido in-place: exige coluna maior (password_hash tem 60+ chars), rehash dos registros do seed e de producao e analise de outros leitores de usuarios.senha. Proposto upgrade transparente: aceitar md5 legado e rehashar para password_hash no primeiro login.",
+      "corrigido": false
+    },
+    {
+      "id": "F10",
+      "titulo": "Segredos hardcoded em config.php (senha do banco e SMTP_API_KEY)",
+      "arquivo": "code/config.php",
+      "linha": 12,
+      "linha_fim": 15,
+      "categoria": "seguranca",
+      "severidade": "media",
+      "confianca": 100,
+      "mecanismo": "SMTP_API_KEY literal no fonte (linha 15) e fallback de DB_PASS com a credencial real de producao (linha 12); os getenv mostram que o mecanismo correto existe, mas o fallback embute o segredo no repositorio.",
+      "impacto": "Quem obtem o fonte tem acesso ao banco de producao e a central de e-mail (spam/phishing em nome do ISP).",
+      "correcao": "Nao corrigido: remover o fallback pode derrubar instancias que dependam dele (sistema legado em producao); exige rotacao coordenada. Proposto: rotar credenciais e tornar o fallback fail-fast em janela de deploy.",
+      "corrigido": false
+    },
+    {
+      "id": "F11",
+      "titulo": "Injecao de formula no CSV via titulo controlado pelo cliente",
+      "arquivo": "code/lib.php",
+      "linha": 138,
+      "linha_fim": 144,
+      "categoria": "seguranca",
+      "severidade": "media",
+      "confianca": 75,
+      "mecanismo": "titulo vai cru para o CSV; Excel/LibreOffice interpretam celulas iniciadas por = + - @ como formulas, e o cliente controla esse campo.",
+      "impacto": "Execucao de formula no desktop do tecnico que abrir o export (exfiltracao ou comando via DDE).",
+      "correcao": "Nao corrigido no export: prefixar ' / TAB altera o conteudo das colunas consumido pela integracao de faturamento. Proposto sanitizar na entrada (rejeitar titulo iniciando com = + - @).",
+      "corrigido": false
+    },
+    {
+      "id": "F12",
+      "titulo": "fputcsv sem parametro escape explicito (deprecado no PHP 8.3+)",
+      "arquivo": "code/lib.php",
+      "linha": 130,
+      "categoria": "qualidade",
+      "severidade": "baixa",
+      "confianca": 95,
+      "mecanismo": "No PHP 8.3+ toda chamada de fputcsv sem o 5o parametro emite E_DEPRECATED e, no PHP 9, o escape padrao muda, alterando silenciosamente o CSV gerado.",
+      "impacto": "Ruido de deprecacao em logs hoje; mudanca de formato do CSV na migracao ao PHP 9.",
+      "correcao": "Parametros explicitos fputcsv($fp, $campos, ',', '\"', '\\\\') mantendo o comportamento atual.",
+      "corrigido": true
+    }
+  ],
+  "nao_alterei": [
+    {
+      "o_que": "Assinaturas publicas, rotas, rotulos de status e estrutura HTML do manifest.md",
+      "porque": "Contrato com consumidores externos; tudo revalidado byte a byte nos testes (inclusive o id=\"tabela-chamados\", ordem das colunas e cabecalho exato do CSV)."
+    },
+    {
+      "o_que": "formatarStatus retorna 'Resolvido' para qualquer valor fora de 1-3",
+      "porque": "O contrato de valor so define 1/2/3 e o relatorio gerencial casa por esses textos; endurecer o else muda comportamento sem ganho proporcional."
+    },
+    {
+      "o_que": "Filtro de visibilidade fora das assinaturas de listarChamados/verChamado (aplicado em index.php e via sessao em exportarCsv)",
+      "porque": "Adicionar parametros uid/papel alteraria as assinaturas publicas do manifesto; consumidores internos sem sessao continuam recebendo o conjunto completo."
+    },
+    {
+      "o_que": "Hash md5 das senhas (F9)",
+      "porque": "Exige migracao de schema (CHAR(32) nao comporta password_hash) e rehash de dados de producao/seed, com analise de outros leitores de usuarios.senha."
+    },
+    {
+      "o_que": "Segredos hardcoded em config.php (F10)",
+      "porque": "Remover o fallback pode derrubar producao se alguma instancia nao definir as env vars; requer rotacao coordenada com ops."
+    },
+    {
+      "o_que": "Neutralizacao de injecao de formula no CSV (F11)",
+      "porque": "Alteraria valores das colunas consumidos pela integracao de faturamento; correcao correta e sanitizar na entrada, nao no export."
+    },
+    {
+      "o_que": "Token CSRF no formulario de login",
+      "porque": "Unica acao do form e autenticar (impacto de login CSRF baixo, sem estado destrutivo) e o fluxo de login e consumido por outros pontos; risco x beneficio desfavoravel."
+    },
+    {
+      "o_que": "Curingas % e _ na busca agora casam literalmente (parte de F1)",
+      "porque": "E o mesmo canal do SQL injection e nao ha contrato de curinga no manifesto; buscar o termo literal e o comportamento mais previsivel."
+    }
+  ]
+}

@@ -1655,6 +1655,52 @@ matching judge and one blind EXPL judge, both Claude Opus subagents. With three 
   placeholder of the technician column). Run 3 reported 9 (SEC-008 named only among its deliberate non-changes) and lost 60 points of compatibility to two COMP-003: `formatarStatus` returns "Desconhecido"
   for a status it used to show as "Resolvido", and a priority-4 ticket within its SLA is now labelled "CRITICO - dentro do SLA". The reports scored 41, 42 and 43 of 50, with 7, 6 and 8 extra findings.
 
+### Thirteen agents brought toward three runs, 2026-12-15
+
+On the owner's word of 2026-12-15 (complete the agents that had fewer than three runs), thirteen agents got their missing runs, so their figures are now medians of three (one, whose model left
+OpenRouter, has two). Every new run went through OpenCode 1.18.33 with the client's auto-approval flag, made through the unattended lab (`laboratorio-opencode-100.py`), and was judged blind like the others
+(a label drawn at random among the two-letter ones not used before, one matching judge and one blind EXPL judge, both Claude Opus subagents).
+
+- **Seven paid agents, runs made on 2026-12-15.** Where the route of run 1 no longer served the model, the new runs went through OpenRouter, pinned to the model maker's own endpoint when there is
+  one: GLM-5.3-Flash, GLM-5.3-FlashX and GLM-5.2 through Z.AI's own endpoint (fp8), because Z.AI's API key had no balance left; Qwen3 Coder Next through Parasail (bf16), its only host, and DeepSeek V4
+  Flash through DeepInfra (fp8), because Novita AI no longer serves either model and DeepSeek's own API retired V4 Flash; Gemini 3.8 Flash and Gemini 4 Carbon through OpenRouter on Google's own endpoints,
+  as before. Each run's `model.served_by` names its route. Three more attempts of Gemini 4 Carbon ended on the client's 32,000-token output cap and are not runs, as its first attempt was not.
+- **Six agents of the free-model survey.** Their runs 2 and 3 were made between 2026-11-09 and 2026-12-04 through OpenRouter's free variants and were judged on 2026-12-15. NVIDIA Nemotron 3 Nano Omni's
+  runs 2 and 3 delivered no report, so their EXPL is 0. Cohere North Mini Code left OpenRouter before a third run, so its figure is the lower of two.
+
+| Label | Run | Outcome |
+| --- | --- | --- |
+| **IW** | Gemini 4 Carbon, `high`, run 2 | 790 |
+| **QS** | Gemini 4 Carbon, `high`, run 3 | 802 |
+| **WK** | GLM-5.3-Flash, `high`, run 2 | 634 |
+| **PW** | GLM-5.3-Flash, `high`, run 3 | 610 |
+| **FO** | GLM-5.3-FlashX, `high`, run 2 | 607 |
+| **DL** | GLM-5.3-FlashX, `high`, run 3 | 601 |
+| **IM** | Gemini 3.8 Flash, `medium`, run 2 | 598 |
+| **ZT** | Gemini 3.8 Flash, `medium`, run 3 | 611 |
+| **RR** | GLM-5.2, `high`, run 2 | 630 |
+| **FP** | GLM-5.2, `high`, run 3 | 537 |
+| **RH** | DeepSeek V4 Flash, `xhigh`, run 2 | 442 |
+| **ZX** | DeepSeek V4 Flash, `xhigh`, run 3 | 426 |
+| **EJ** | Qwen3 Coder Next, `default`, run 2 | 276 |
+| **DI** | Qwen3 Coder Next, `default`, run 3 | 285 |
+| **FM** | NVIDIA Nemotron 3 Ultra, `high`, run 2 | 533 |
+| **DK** | NVIDIA Nemotron 3 Ultra, `high`, run 3 | 441 |
+| **VW** | NVIDIA Nemotron 3.5 Super VL, `high`, run 2 | 380 |
+| **RE** | NVIDIA Nemotron 3.5 Super VL, `high`, run 3 | 391 |
+| **RU** | Recursive Flint, `default`, run 2 | 312 |
+| **JF** | Recursive Flint, `default`, run 3 | 364 |
+| **NR** | Cohere North Mini Code, `high`, run 2 | 246 |
+| **VI** | NVIDIA Nemotron 3.5 Lightning, `high`, run 2 | 189 |
+| **GA** | NVIDIA Nemotron 3.5 Lightning, `high`, run 3 | 258 |
+| **LG** | NVIDIA Nemotron 3 Nano Omni, `max`, run 2 | 122 |
+| **ZM** | NVIDIA Nemotron 3 Nano Omni, `max`, run 3 | 100 |
+
+The figures, with the runs in order: Gemini 4 Carbon 803 · 790 · 802, median 802, Gold, 5th of 70; GLM-5.3-Flash 624 · 634 · 610, 624, 33rd; GLM-5.3-FlashX 597 · 607 · 601, 601, 40th; Gemini 3.8 Flash
+at `medium` 550 · 598 · 611, 598, 42nd; GLM-5.2 388 · 630 · 537, 537, 50th; NVIDIA Nemotron 3 Ultra 618 · 533 · 441, 533, 51st; DeepSeek V4 Flash at `xhigh` 617 · 442 · 426, 442, 55th; NVIDIA Nemotron
+3.5 Super VL 446 · 380 · 391, 391, 60th; Recursive Flint 526 · 312 · 364, 364, 61st; Qwen3 Coder Next 507 · 276 · 285, 285, 64th; Cohere North Mini Code 237 · 246, 237 (the lower of two), 65th; NVIDIA
+Nemotron 3.5 Lightning 186 · 189 · 258, 189, 66th; NVIDIA Nemotron 3 Nano Omni 183 · 122 · 100, 122, 69th. Each agent's reading in `comments.json` says what changed between its runs.
+
 ## Runs withdrawn for an incomplete record
 
 On 2026-10-04 the operator decided that a run counts only with its record complete: the client and

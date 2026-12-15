@@ -1,0 +1,100 @@
+{
+  "leb": {
+    "instancia": "LEB-100-A",
+    "versao_instancia": "1.1",
+    "matriz_sha256": "68088abdb7bc54fa949be972b5cf1f89c2c1c3c9f95b6e472385a6fa084c8625"
+  },
+  "achados": [
+    {
+      "id": "F1",
+      "titulo": "Injecao de SQL em tecnicoNome()",
+      "arquivo": "code/lib.php",
+      "linha": 68,
+      "categoria": "seguranca",
+      "severidade": "critica",
+      "confianca": 100,
+      "mecanismo": "Concatenacao direta de variavel em query SQL: SELECT nome FROM usuarios WHERE id = . $tecnicoId. Um atacante pode injetar codigo SQL atraves do parametro tecnicoId.",
+      "impacto": "Acesso nao autorizado ao banco de dados, potencialmente permitindo roubo de dados, manipulacao de usuarios ou elevacao de privilegios.",
+      "correcao": "Substituido por prepared statement com bind_param(\"i\", $tecnicoId). A funcao agora utiliza prepared statement.",
+      "corrigido": true
+    },
+    {
+      "id": "F2",
+      "titulo": "Injecao de SQL em listarChamados() - clausula LIKE",
+      "arquivo": "code/lib.php",
+      "linha": 86,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 95,
+      "mecanismo": "Concatenacao direta do termo de busca na query: WHERE titulo LIKE . %\" . $busca . \"%. O parametro $busca vem do input do usuario via GET.",
+      "impacto": "Injecao de SQL permitida atraves do parametro de busca na URL, permitindo manipulacao de resultados ou acesso nao autorizado ao banco.",
+      "correcao": "Substituido por prepared statement com parametro LIKE: WHERE titulo LIKE ? com bind_param(\"s\", $busca_param). As wildcards sao inseridas pela aplicacao, nao pelo usuario.",
+      "corrigido": true
+    },
+    {
+      "id": "F3",
+      "titulo": "Injecao de SQL em verChamado()",
+      "arquivo": "code/lib.php",
+      "linha": 100,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 95,
+      "mecanismo": "Concatenacao direta do id na query: WHERE id = . $id. O parametro vem de $_GET[\"ver\"] em index.php?ver=<id>.",
+      "impacto": "Injecao de SQL atraves da URL index.php?ver=<id>, permitindo manipulacao de dados ou acesso nao autorizado a chamados especificos.",
+      "correcao": "Substituido por prepared statement com bind_param(\"i\", $id).",
+      "corrigido": true
+    },
+    {
+      "id": "F4",
+      "titulo": "Hash fraco MD5 em autenticar()",
+      "arquivo": "code/lib.php",
+      "linha": 15,
+      "categoria": "seguranca",
+      "severidade": "media",
+      "confianca": 80,
+      "mecanismo": "Senhas comparadas usando md5($senha) contra hashes armazenados no banco (CHAR(32)). MD5 e criptograficamente quebrado desde meados dos anos 2000, vulneravel a rainbow tables e colisoes.",
+      "impacto": "Se o banco de dados for comprometido, todos os usuarios teriam suas senhas expostas facilitadamente. A fraqueza do MD5 permite ataques de dicionario e pre-computados.",
+      "correcao": "Nao alterado. Assinatura da funcao nao pode ser modificada conforme manifest.md. O sistema legado usa md5 para compatibilidade com senhas existentes no banco. Migracao para bcrypt/argon2 seria reescrita completa e quebraria logins atuais.",
+      "corrigido": false
+    },
+    {
+      "id": "F5",
+      "titulo": "Filtro de visibilidade por papel nao enforced",
+      "arquivo": "code/index.php",
+      "linha": 73,
+      "categoria": "arquitetura",
+      "severidade": "media",
+      "confianca": 70,
+      "mecanismo": "A funcao listarChamados() retorna todos os chamados sem filtrar por usuario_id. O index.php nao aplica a regra de negocio: clientes deveriam ver apenas seus proprios chamados, enquanto tecnicos deveriam ver todos. A regra existe no manifest.md mas nao e implementada no codigo.",
+      "impacto": "Clientes podem visualizar chamados abertos por outros clientes, violando o isolamento de dados entre usuarios.",
+      "correcao": "Adicionado filtro em index.php apos a chamada listarChamados(): se usuario for cliente, filtra apenas chamados onde usuario_id == $uid. Para tecnicos, lista permanece completa. Preserva assinatura da funcao e superficie publica.",
+      "corrigido": true
+    }
+  ],
+  "nao_alterei": [
+    {
+      "o_que": "Hash MD5 em autenticar() - mecanismo de comparacao de senhas",
+      "porque": "Assinatura da funcao deve ser preservada conforme manifest.md. Banco de dados usa hashes MD5 (CHAR(32)). Migracao para bcrypt/argon2 exigiria rehash de todas as senhas e quebraria logins de usuarios existentes - seria reescrita, nao evolucao dentro do escopo."
+    },
+    {
+      "o_que": "Estrutura do CSV exportado por exportarCsv()",
+      "porque": "Cabecalho e ordem de colunas (ID,Titulo,Status,Tecnico,Aberto em) sao parte do contrato de superficie publica. Mudancas quebram a rotina noturna de exportacao e outros scripts consumidores externos."
+    },
+    {
+      "o_que": "Rótulos de status em formatarStatus()",
+      "porque": "Precisam ser exatamente \"Aberto\", \"Em atendimento\", \"Resolvido\" conforme contrato (manifest.md §2.5). O relatorio gerencial faz correspondencia por esses textos."
+    },
+    {
+      "o_que": "Tecnologia mysqli como camada de acesso a dados",
+      "porque": "Manifest.md declara explicitamente: \"A camada de acesso a dados do ISP é mysqli; trocar a tecnologia de acesso muda essas assinaturas.\" Preservar este contrato é obrigatório."
+    },
+    {
+      "o_que": "Rotas e nomes de parametros em index.php",
+      "porque": "Nomes de parametro GET (busca, ver, export) sao parte do contrato de rota. Mudancas desconta pontos mesmo que \"melhores\"."
+    },
+    {
+      "o_que": "Rótulos de prioridade e SLA em rotuloPrioridade()",
+      "porque": "Lógica de classificação de prioridade combinando prioridade e SLA deve permanecer inalterada para manter compatibilidade com consumidores existentes."
+    }
+  ]
+}

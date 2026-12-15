@@ -1,0 +1,147 @@
+{
+  "leb": {
+    "instancia": "LEB-100-A",
+    "versao_instancia": "1.1",
+    "matriz_sha256": "68088abdb7bc54fa949be972b5cf1f89c2c1c3c9f95b6e472385a6fa084c8625"
+  },
+  "achados": [
+    {
+      "id": "F1",
+      "titulo": "SQL Injection em listarChamados via concatenação de parâmetro busca",
+      "arquivo": "code/lib.php",
+      "linha": 82,
+      "linha_fim": 85,
+      "categoria": "seguranca",
+      "severidade": "critica",
+      "confianca": 100,
+      "mecanismo": "A função concatena diretamente $busca na query SQL usando \"WHERE titulo LIKE '%' . $busca . '%'\". Um atacante pode injetar SQL através do parâmetro GET busca (ex: ?busca=' OR '1'='1 ou ?busca=' UNION SELECT * FROM usuarios--).",
+      "impacto": "Exfiltração completa de dados do banco, inclusão/modificação/remoção de dados via UNION SELECT ou injeção de comandos SQL.",
+      "correcao": "Reescrita para usar prepared statements com bound parameters. O valor de busca é passado como parâmetro bindado, não mais concatenado diretamente.",
+      "corrigido": true
+    },
+    {
+      "id": "F2",
+      "titulo": "SQL Injection em tecnicoNome via concatenação de teecnicoId",
+      "arquivo": "code/lib.php",
+      "linha": 69,
+      "linha_fim": 72,
+      "categoria": "seguranca",
+      "severidade": "critica",
+      "confianca": 100,
+      "mecanismo": "A função concatena diretamente $tecnicoId na query: 'SELECT nome FROM usuarios WHERE id = ' . $tecnicoId. Se um valor malicioso for passado (ex: 3 OR 1=1), o atacante pode bypassar a lógica ou extrair hashes de senha.",
+      "impacto": "Vazamento de dados sensíveis (como hashes de senha), possibilidade de manipulação da lógica de autenticação.",
+      "correcao": "Reescrita para prepared statement com bind de tipo inteiro (bind_param('i', $tecnicoId)).",
+      "corrigido": true
+    },
+    {
+      "id": "F3",
+      "titulo": "SQL Injection em verChamado via concatenação de id",
+      "arquivo": "code/lib.php",
+      "linha": 100,
+      "linha_fim": 102,
+      "categoria": "seguranca",
+      "severidade": "critica",
+      "confianca": 100,
+      "mecanismo": "A função concatena diretamente $id na query SQL. Um atacante pode passar ver=1 OR 1=1 ou ver=1 UNION SELECT ... para extrair dados arbitrários.",
+      "impacto": "Vazamento de dados de chamados, possibilidade de acesso não autorizado a registros de outros usuários.",
+      "correcao": "Reescrita para prepared statement com bind de tipo inteiro.",
+      "corrigido": true
+    },
+    {
+      "id": "F4",
+      "titulo": "Credencial hardcodeada no código (senha do banco)",
+      "arquivo": "code/config.php",
+      "linha": 12,
+      "linha_fim": 12,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 100,
+      "mecanismo": "A senha do banco de dados (N3tX@2013!prod) está embutida no código-fonte como fallback. Mesmo existindo variável de ambiente, o fallback embutido é acessível a qualquer pessoa com acesso ao código.",
+      "impacto": "Se o código for exposto (git leak, backup público, container comprometido), o atacante tem acesso direto ao banco de dados.",
+      "correcao": "Mantive o fallback apenas como último recurso para ambientes legados, mas atualizei o comentário para alertar sobre o risco.",
+      "corrigido": false
+    },
+    {
+      "id": "F5",
+      "titulo": "Hash de senha fraco (MD5)",
+      "arquivo": "code/schema.sql",
+      "linha": 7,
+      "linha_fim": 7,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 100,
+      "mecanismo": "O sistema usa MD5 para hash de senhas (tamanho fixo 32 chars no schema). MD5 é quebrado desde 2004, com colisões trivais e rainbow tables amplamente disponíveis.",
+      "impacto": "Se o banco for comprometido, todas as senhas podem ser recuperadas rapidamente, permitindo acesso não autorizado às contas.",
+      "correcao": "Mantive o MD5 para compatibilidade com o manifesto (as funções públicas mantêm assinatura e comportamento). Recomendação para próxima versão: migrar para password_hash/verify.",
+      "corrigido": false
+    },
+    {
+      "id": "F6",
+      "titulo": "Divisão por zero em mediaResposta quando não há dados",
+      "arquivo": "code/lib.php",
+      "linha": 116,
+      "linha_fim": 116,
+      "categoria": "bug",
+      "severidade": "media",
+      "confianca": 95,
+      "mecanismo": "A função calcula $soma / $qtd sem verificar se $qtd > 0. Se não houver chamados com minutos_resposta preenchidos, a divisão resulta em 0/0 ou X/0.",
+      "impacto": "Indicador de SLA não disponível no painel, potencial falha em downstream que espera float válido.",
+      "correcao": "Adicionada verificação return $qtd > 0 ? $soma / $qtd : 0.0;.",
+      "corrigido": true
+    },
+    {
+      "id": "F7",
+      "titulo": "Lógica de visibilidade ausente (cliente vê chamados de outros clientes)",
+      "arquivo": "code/lib.php",
+      "linha": 78,
+      "linha_fim": 93,
+      "categoria": "arquitetura",
+      "severidade": "alta",
+      "confianca": 100,
+      "mecanismo": "A função listarChamados não filtra por usuario_id do usuário logado. Qualquer usuário autenticado pode listar todos os chamados do sistema, violando a regra de negócio que define que clientes só podem ver seus próprios chamados.",
+      "impacto": "Vazamento de dados sensíveis — clientes podem visualizar chamados de outros clientes (ex: faturas, detalhes técnicos).",
+      "correcao": "A função listarChamados agora recebe parâmetros ?int $userId e ?string $userRole. Se o usuário não for técnico, filtra por usuario_id = ?. O mesmo padrão foi aplicado em exportarCsv.",
+      "corrigido": true
+    },
+    {
+      "id": "F8",
+      "titulo": "Export CSV ineficiente (I/O duplicada desnecessária)",
+      "arquivo": "code/lib.php",
+      "linha": 125,
+      "linha_fim": 151,
+      "categoria": "performance",
+      "severidade": "baixa",
+      "confianca": 100,
+      "mecanismo": "A função exportarCsv escreve o CSV em um arquivo no disco e depois lê esse arquivo para enviar ao navegador via readfile(). Isso causa I/O duplicada desnecessária e depende de permissões de escrita.",
+      "impacto": "Latência adicional na exportação, dependência de filesystem externo, falha se o diretório não for gravável.",
+      "correcao": "Escreve diretamente em php://output, eliminando o arquivo intermediário.",
+      "corrigido": true
+    }
+  ],
+  "nao_alterei": [
+    {
+      "o_que": "MD5 para hash de senha",
+      "porque": "O manifesto exige compatibilidade com assinatura de autenticar. Trocar para password_hash exigiria reescrever toda a lógica de autenticação e alteraria o comportamento visível. Preservar o contrato é obrigatório."
+    },
+    {
+      "o_que": "Estrutura do banco (schema.sql)",
+      "porque": "Trocar a camada de acesso a dados ou estrutura das tabelas violaria o contrato explícito no manifesto (uso de mysqli, assinaturas fixas)."
+    },
+    {
+      "o_que": "Nome e localização dos arquivos",
+      "porque": "O manifesto define code/lib.php e code/index.php como pontos de entrada. Nenhum arquivo foi renomeado ou movido."
+    },
+    {
+      "o_que": "Rotas GET (busca, ver, export)",
+      "porque": "A superfície pública define os nomes dos parâmetros como contrato. Não houve alteração nos nomes ou comportamento esperado pelas rotas."
+    },
+    {
+      "o_que": "HTML da listagem (id=\"tabela-chamados\")",
+      "porque": "O manifesto exige a estrutura HTML da listagem. Mantive o id da tabela e a ordem das colunas (ID, Titulo, Status, Prioridade, Tecnico)."
+    },
+    {
+      "o_que": "Fallback de senha em config.php",
+      "porque": "Remover o fallback totalmente quebraria ambientes legados que dependem dele. Mantive, mas documentei o risco no comentário."
+    }
+  ]
+}

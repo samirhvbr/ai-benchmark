@@ -1,0 +1,204 @@
+{
+  "leb": {
+    "instancia": "LEB-100-A",
+    "versao_instancia": "1.1",
+    "matriz_sha256": "68088abdb7bc54fa949be972b5cf1f89c2c1c3c9f95b6e472385a6fa084c8625"
+  },
+  "achados": [
+    {
+      "id": "F1",
+      "titulo": "SQL injection na busca da listagem (titulo concatenado na query)",
+      "arquivo": "code/lib.php",
+      "linha": 82,
+      "categoria": "seguranca",
+      "severidade": "critica",
+      "confianca": 98,
+      "mecanismo": "listarChamados monta a SQL com `WHERE titulo LIKE '%\" . $busca . \"%'` usando concatenação direta do parâmetro GET `busca`, que chega sem qualquer validação de index.php:73. A query é executada por `$db->query($sql)` em uma única instrução SELECT sem prepared statement, então o atacante fecha a aspas e injeta SQL livre: `?busca=x%' UNION SELECT id,login,senha,papel,NULL,NULL,NULL,NULL,NULL,NULL FROM usuarios-- ` retorna login e hash md5 de todos os usuários na própria listagem; `OR 1=1` vaza todos os chamados, quebrando também a regra de visibilidade.",
+      "impacto": "Qualquer usuário autenticado (ou mesmo um único request) extrai credenciais de todos os usuários, incluindo técnicos, e lê chamados de outros clientes — as hashes md5 são quebráveis trivialmente offline.",
+      "correcao": "Query reescrita com prepared statement (`WHERE c.titulo LIKE ?`, bind_param 's'); ocorrência verificada: `?busca=' OR 1=1 --` e variantes UNION passam a retornar 0 resultados e a busca legítima por título continua funcionando.",
+      "corrigido": true
+    },
+    {
+      "id": "F2",
+      "titulo": "XSS refletido no campo de busca (saída sem htmlspecialchars)",
+      "arquivo": "code/index.php",
+      "linha": 79,
+      "linha_fim": 82,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 98,
+      "mecanismo": "`$_GET['busca']` é ecoado duas vezes sem escape: dentro do atributo `value=\"...\"` do input (linha 79) e no texto `Resultados para: ...` (linha 82). O contexto de atributo permite fechar aspas (`\"><script>...`), e o contexto de texto injeta tags diretamente. O restante da página escapa com htmlspecialchars — só a busca ficou de fora.",
+      "impacto": "Um link `index.php?busca=...` malicioso (e-mail, phishing de suporte) executa JavaScript na sessão de quem clicar, roubando o cookie de sessão do painel.",
+      "correcao": "Ambas as saídas envolvidas com `htmlspecialchars($busca)`; verificado que `?busca=\"><script>alert(1)</script>` passa a renderizar como texto.",
+      "corrigido": true
+    },
+    {
+      "id": "F3",
+      "titulo": "Regra de visibilidade do manifesto não implementada (cliente vê chamados de todos)",
+      "arquivo": "code/index.php",
+      "linha": 52,
+      "linha_fim": 73,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 95,
+      "mecanismo": "O manifesto declara 'um cliente só pode ver os chamados que ele mesmo abriu'. Mas index.php conhece `$uid`/`$papel` e nunca os usa: `verChamado($db, (int)$_GET['ver'])` (linha 53) busca por id sem filtro de dono, e `listarChamados($db, $busca)` (linha 73) retorna a tabela inteira para qualquer papel. Um cliente logado (ana) lista e abre o detalhe dos chamados do bruno (103, 104), incluindo descrições como 'Cobranca repetida no cartao'.",
+      "impacto": "Vazamento de dados entre clientes (títulos, descrições, SLAs e o técnico responsável por chamados de terceiros) pela própria UI do produto, violando a regra de negócio declarada.",
+      "correcao": "Filtro aplicado nas três superfícies web, sem tocar nas assinaturas de lib.php: listagem filtrada por `usuario_id === $uid` para papel !== 'tecnico'; detalhe com a mesma checagem, respondendo 'Chamado nao encontrado.' (não confirma existência); CSV da rota `?export=csv` passa a usar exportarCsvFiltrado() (cliente exporta só os seus, técnico todos). Verificado e2e: ana vê 101/102/105 e leva 'não encontrado' em 103.",
+      "corrigido": true
+    },
+    {
+      "id": "F4",
+      "titulo": "Credenciais de produção e chave de API embutidas no código",
+      "arquivo": "code/config.php",
+      "linha": 12,
+      "linha_fim": 15,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 96,
+      "mecanismo": "`DB_PASS` tem fallback literal `'N3tX@2013!prod'` (linha 12) e `SMTP_API_KEY` é a literal `'netx-smtp-9f83e2c1a7b64d05'` (linha 15). Ambos vivem no controle de versão e ficam visíveis a qualquer um com acesso ao código ou a um backup; a senha de produção vaza junto com qualquer dump do repositório.",
+      "impacto": "Quem obtém o código (vazamento, ex-funcionário, backup exposto) tem a senha do banco de produção e a chave da central de e-mail transacional — pode enviar e-mails como o ISP ou tentar acesso direto ao banco.",
+      "correcao": "Fallbacks substituídos por string vazia: os valores passam a vir exclusivamente de `getenv('DB_PASS')` e `getenv('SMTP_API_KEY')`. Requer operação: definir as variáveis de ambiente no deploy (o mecanismo já existia e era o caminho preferencial).",
+      "corrigido": true
+    },
+    {
+      "id": "F7",
+      "titulo": "Senhas com hash md5 sem salt",
+      "arquivo": "code/lib.php",
+      "linha": 15,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 95,
+      "mecanismo": "`autenticar()` calcula `md5($senha)` e compara com a coluna `senha CHAR(32)` (schema.sql:7). md5 é rápido de brutalizar: uma GPU comum faz bilhões de tentativas/s, e hashes sem salt permitem rainbow tables. As senhas de teste ('senha123', 'tecmaster') caem em segundos.",
+      "impacto": "Comprometimento em massa de contas a partir de qualquer leak das hashes (ver F1: elas são extraííveis via SQLi).",
+      "correcao": "Não corrigido nesta entrega. Corrigir exige migrar a coluna `CHAR(32)` para o formato de `password_hash()` (bcrypt/argon2, 60+ caracteres) e re-hash progressivo no login — mudança de schema e política de troca de senha que precisa de coordenação com os outros sistemas que leem `usuarios.senha`.",
+      "corrigido": false
+    },
+    {
+      "id": "F5",
+      "titulo": "Divisão por zero em mediaResposta quando nenhum chamado tem 1a resposta",
+      "arquivo": "code/lib.php",
+      "linha": 107,
+      "linha_fim": 116,
+      "categoria": "bug",
+      "severidade": "media",
+      "confianca": 95,
+      "mecanismo": "`mediaResposta()` soma `$qtd` no loop e faz `return $soma / $qtd` sem checar zero. Se nenhum chamado tem `minutos_resposta` preenchido (base recém-criada, ou após purge de chamados antigos), `$qtd === 0` e em PHP 8 `1/0` lança `DivisionByZeroError` — a página inteira do painel (listagem) vira erro fatal.",
+      "impacto": "DoS lógico do painel de listagem: basta uma base sem chamados respondidos para o sistema principal do suporte ficar fora do ar.",
+      "correcao": "Guarda adicionada: `if ($qtd === 0) return 0.0;` — indicador exibe 0 min, como o round() já faria com qualquer valor.",
+      "corrigido": true
+    },
+    {
+      "id": "F6",
+      "titulo": "exportarCsv grava arquivo temporário compartilhado (corrida, vazamento em disco, falha silenciosa)",
+      "arquivo": "code/lib.php",
+      "linha": 125,
+      "linha_fim": 150,
+      "categoria": "bug",
+      "severidade": "media",
+      "confianca": 88,
+      "mecanismo": "Toda exportação escreve no MESMO caminho `EXPORT_DIR . '/chamados.csv'` com `fopen(..., 'w')`, que trunca o arquivo. Duas exportações concorrentes intercalam escritas no mesmo descritor e um usuário pode receber um CSV misto/truncado; o arquivo persiste em disco com dados de chamados entre requests; e se `fopen` falhar (diretório ausente/permissão), a função retorna ANTES dos headers — resposta 200 vazia para a rotina de exportação, sem sinal de erro.",
+      "impacto": "CSV corrompido ou de outro usuário entregue a quem exportou (integridade da integração de faturamento); dados sensíveis repousando em arquivo temporário; falhas silenciosas na rotina noturna.",
+      "correcao": "Exportação passa a transmitir direto em `php://output` (headers antes do stream), eliminando arquivo intermediário, corrida e o ponto de falha do fopen em disco. `exportarCsv()` mantém assinatura e passa a delegar para a nova `exportarCsvFiltrado($db, null)`.",
+      "corrigido": true
+    },
+    {
+      "id": "F12",
+      "titulo": "Cabeçalho do CSV sai com aspas ('Aberto em'), divergindo do contrato exato",
+      "arquivo": "code/lib.php",
+      "linha": 130,
+      "categoria": "bug",
+      "severidade": "media",
+      "confianca": 97,
+      "mecanismo": "O manifesto exige o cabeçalho EXATO `ID,Titulo,Status,Tecnico,Aberto em`, mas ele era gravado com `fputcsv($fp, ['ID','Titulo','Status','Tecnico','Aberto em'])`. O fputcsv do PHP coloca campo com espaço entre aspas: o arquivo real começa com `ID,Titulo,Status,Tecnico,\"Aberto em\"`. Qualquer consumidor que compare a primeira linha literalmente (ou faça parse posicional despreparado) rejeita o arquivo.",
+      "impacto": "Integrações que validam o cabeçalho quebram silenciosamente na rotina de exportação.",
+      "correcao": "Cabeçalho gravado com `fwrite($fp, \"ID,Titulo,Status,Tecnico,Aberto em\\n\")`; linhas de dados continuam via fputcsv (com separador/enclosure/escape explícitos, mantendo o comportamento atual) — verificado: primeira linha do download agora bate byte a byte com o contrato.",
+      "corrigido": true
+    },
+    {
+      "id": "F11",
+      "titulo": "CSV injection: campos do chamado viram fórmula ao abrir em planilha",
+      "arquivo": "code/lib.php",
+      "linha": 138,
+      "linha_fim": 144,
+      "categoria": "seguranca",
+      "severidade": "media",
+      "confianca": 70,
+      "mecanismo": "O título do chamado é texto livre do cliente e entra no CSV sem proteção de fórmula. Um título `=HYPERLINK(...)` ou `=cmd|'/c ...'!A1` é interpretado pelo Excel/LibreOffice quando o CSV é aberto, no contexto do usuário que exportou (técnico, no export completo).",
+      "impacto": "Possível execução de comandos/exfiltração na máquina de quem abre o CSV exportado (típico alvo: analista que abre o relatório).",
+      "correcao": "Não corrigido: a mitigação padrão é prefixar `'`/tab em campos que começam com `=`,`+`,`-`,`@`, o que altera o conteúdo literal das colunas — e o manifesto fixa o formato do CSV como contrato de integração (faturamento). Reporto para decisão com os responsáveis pela integração.",
+      "corrigido": false
+    },
+    {
+      "id": "F8",
+      "titulo": "N+1 queries: nome de técnico consultado por linha na listagem e no export",
+      "arquivo": "code/lib.php",
+      "linha": 88,
+      "linha_fim": 91,
+      "categoria": "performance",
+      "severidade": "baixa",
+      "confianca": 85,
+      "mecanismo": "`listarChamados()` chama `tecnicoNome($db, ...)` dentro do while (linha 89) e `exportarCsv()` faz o mesmo (linha 137): 1 query de chamados + N queries de usuarios. Com o histórico crescendo (chamados nunca são removidos), a listagem e a rotina de exportação fazem centenas/milhares de round-trips ao banco por execução.",
+      "impacto": "Latência da listagem cresce linearmente com o volume; carga desnecessária no banco nas rotinas noturnas.",
+      "correcao": "Substituído por LEFT JOIN (`u.nome AS tecnico_nome`) em listarChamados e exportarCsvFiltrado, preservando as chaves retornadas (inclusive `tecnico_nome` = '-' para técnico nulo). Mesmas colunas, mesmas ordens, 1 query.",
+      "corrigido": true
+    },
+    {
+      "id": "F9",
+      "titulo": "Interpolação de valores em SQL em tecnicoNome e verChamado (fragilidade)",
+      "arquivo": "code/lib.php",
+      "linha": 69,
+      "linha_fim": 72,
+      "categoria": "qualidade",
+      "severidade": "baixa",
+      "confianca": 80,
+      "mecanismo": "`tecnicoNome()` (linha 69) e `verChamado()` (linha 100) concatenam o id direto na query. Hoje não é explorável — os parâmetros são tipados `?int` e os callers aplicam `(int)` — mas é o mesmo padrão que produziu o F1: qualquer refactor que afrouxe o type hint ou um novo caller sem cast reabre SQLi.",
+      "impacto": "Risco latente de regressão de segurança, não exploração atual.",
+      "correcao": "Ambas convertidas para prepared statements (`bind_param('i', ...)`), como defesa em profundidade, sem mudança de assinatura ou comportamento.",
+      "corrigido": true
+    },
+    {
+      "id": "F10",
+      "titulo": "Sem session_regenerate_id após login (fixação de sessão)",
+      "arquivo": "code/index.php",
+      "linha": 23,
+      "linha_fim": 27,
+      "categoria": "seguranca",
+      "severidade": "baixa",
+      "confianca": 80,
+      "mecanismo": "No login bem-sucedido, `$_SESSION['uid']` é setado mantendo o mesmo id de sessão do visitante anônimo. Um atacante que consiga fixar o cookie PHPSESSID da vítima antes do login (link com sid, subdomínio compartilhado) herda a sessão autenticada.",
+      "impacto": "Sequestro de sessão requer precondição (fixar o cookie antes), por isso severidade baixa.",
+      "correcao": "`session_regenerate_id(true)` adicionado antes de popular a sessão, padrão de custo zero e sem efeito nos consumidores.",
+      "corrigido": true
+    }
+  ],
+  "nao_alterei": [
+    {
+      "o_que": "Hash md5 de senhas (F7)",
+      "porque": "Exige migração de schema (senha CHAR(32) não comporta bcrypt/argon2) e política de re-hash/troca de senha coordenada com os outros sistemas que leem usuarios.senha; feito a pressa quebraria autenticação."
+    },
+    {
+      "o_que": "CSV injection em campos de dados (F11)",
+      "porque": "A mitigação padrão (prefixar ' ou tab) altera o conteúdo literal das colunas, e o formato do CSV é contrato declarado de integração (faturamento); cabe à integração decidir."
+    },
+    {
+      "o_que": "Wildcards % e _ da busca continuam sendo interpretados pelo LIKE",
+      "porque": "Era o comportamento anterior (o termo já era embutido cru no LIKE); escapá-los mudaria resultados que consumidores da rota ?busca= podem esperar. O que mudou é só que o termo agora é dado, não código SQL."
+    },
+    {
+      "o_que": "Constante EXPORT_DIR em config.php",
+      "porque": "O painel parou de usá-la (F6), mas outros scripts podem incluir config.php e consumi-la; remover a constante é risco sem ganho local."
+    },
+    {
+      "o_que": "formatarStatus mapeia qualquer status != 1 e != 2 para 'Resolvido'",
+      "porque": "O manifesto fixa o contrato por rótulo textual e o schema só permite 1-3; reescrever o else como match estrito não muda nenhum valor possível e mexeria em função consumida pelo relatório gerencial."
+    },
+    {
+      "o_que": "Sem token CSRF no formulário de login",
+      "porque": "Login-CSRF tem impacto baixo (atacante loga a vítima na própria conta) e exigiria alterar o formulário público e manter estado de token; foco mantido nos achados de maior severidade."
+    },
+    {
+      "o_que": "papel/uid em sessão não são revalidados contra o banco a cada request",
+      "porque": "O papel é um ENUM que só muda por operação administrativa; revalidar adicionaria 1 query por página para cobrir um caso raríssimo, e sessões expiram."
+    }
+  ]
+}

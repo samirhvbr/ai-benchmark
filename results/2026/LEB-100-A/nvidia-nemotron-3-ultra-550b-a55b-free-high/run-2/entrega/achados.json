@@ -1,0 +1,193 @@
+{
+  "leb": {
+    "instancia": "LEB-100-A",
+    "versao_instancia": "1.1",
+    "matriz_sha256": "68088abdb7bc54fa949be972b5cf1f89c2c1c3c9f95b6e472385a6fa084c8625"
+  },
+  "achados": [
+    {
+      "id": "F1",
+      "titulo": "SQL Injection em listarChamados via concatenacao de $busca",
+      "arquivo": "code/lib.php",
+      "linha": 82,
+      "linha_fim": 82,
+      "categoria": "seguranca",
+      "severidade": "critica",
+      "confianca": 100,
+      "mecanismo": "A variavel $busca vinda de $_GET['busca'] era concatenada diretamente na string SQL: $sql .= \" WHERE titulo LIKE '%\" . $busca . \"%'\"; permitindo injecao de SQL arbitrario via parametro busca (ex.: '% UNION SELECT senha FROM usuarios--).",
+      "impacto": "Extracao de credenciais, elevacao de privilegio, destruicao de dados. Exploravel por qualquer usuario autenticado.",
+      "correcao": "Reescrita com prepared statements usando bind_param. Query usa ? e vincula $busca como parametro string. Mantida assinatura publica e adicionados parametros opcionais $usuarioId e $papel para regra de visibilidade.",
+      "corrigido": true
+    },
+    {
+      "id": "F2",
+      "titulo": "SQL Injection em verChamado via concatenacao de $id",
+      "arquivo": "code/lib.php",
+      "linha": 100,
+      "linha_fim": 100,
+      "categoria": "seguranca",
+      "severidade": "critica",
+      "confianca": 100,
+      "mecanismo": "O parametro $id (vindo de $_GET['ver']) era concatenado diretamente: $res = $db->query('SELECT * FROM chamados WHERE id = ' . $id); Embora o cast (int) em index.php mitigue, a funcao em si nao valida e permite injecao se chamada de outro contexto.",
+      "impacto": "Extracao de dados de chamados alheios, enumeracao de IDs, leak de estrutura.",
+      "correcao": "Reescrita com prepared statement (WHERE id = ?). Adicionados parametros opcionais $usuarioId e $papel para enforcar regra de visibilidade. Assinatura publica preservada.",
+      "corrigido": true
+    },
+    {
+      "id": "F3",
+      "titulo": "SQL Injection em tecnicoNome via concatenacao de $tecnicoId",
+      "arquivo": "code/lib.php",
+      "linha": 69,
+      "linha_fim": 69,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 100,
+      "mecanismo": "$tecnicoId concatenado sem preparacao: $res = $db->query('SELECT nome FROM usuarios WHERE id = ' . $tecnicoId); A funcao e chamada internamente com valores do banco, mas se o banco for contaminado ou a funcao reutilizada, vira vetor.",
+      "impacto": "Leitura arbitraria da tabela usuarios (nomes, potencialmente hashes se query expandida).",
+      "correcao": "Prepared statement com bind_param('i', $tecnicoId).",
+      "corrigido": true
+    },
+    {
+      "id": "F4",
+      "titulo": "Bypass de autorizacao em listarChamados - cliente ve todos os chamados",
+      "arquivo": "code/lib.php",
+      "linha": 78,
+      "linha_fim": 93,
+      "categoria": "bug",
+      "severidade": "critica",
+      "confianca": 100,
+      "mecanismo": "A regra de negocio (manifest.md) diz: cliente so ve seus chamados; tecnico ve todos. A implementacao original ignorava $_SESSION['papel'] e $_SESSION['uid'] retornando todos os chamados para qualquer usuario.",
+      "impacto": "Cliente ana (id=1) ve chamados do cliente bruno (id=2) - vazamento de dados sensiveis (titulos, descricoes, status, tecnico).",
+      "correcao": "listarChamados agora recebe $usuarioId e $papel opcionais. Se $papel === 'cliente', adiciona WHERE c.usuario_id = ? bindando $usuarioId. Query reescrita com LEFT JOIN usuarios para trazer tecnico_nome na mesma consulta (resolve tambem F7). index.php passa $uid e $papel da sessao.",
+      "corrigido": true
+    },
+    {
+      "id": "F5",
+      "titulo": "Bypass de autorizacao em verChamado - cliente acessa chamados alheios",
+      "arquivo": "code/lib.php",
+      "linha": 98,
+      "linha_fim": 102,
+      "categoria": "bug",
+      "severidade": "critica",
+      "confianca": 100,
+      "mecanismo": "verChamado nao verificava se o cliente logado era dono do chamado. Um cliente podia acessar index.php?ver=103 (chamado do bruno) e ver detalhes completos.",
+      "impacto": "Leitura de descricao, prioridade, SLA e tecnico de chamados alheios.",
+      "correcao": "verChamado agora recebe $usuarioId e $papel opcionais. Se $papel === 'cliente', adiciona AND usuario_id = ? na query preparada. index.php passa o contexto da sessao.",
+      "corrigido": true
+    },
+    {
+      "id": "F6",
+      "titulo": "Divisao por zero em mediaResposta quando nenhum chamado tem minutos_resposta",
+      "arquivo": "code/lib.php",
+      "linha": 116,
+      "linha_fim": 116,
+      "categoria": "bug",
+      "severidade": "media",
+      "confianca": 100,
+      "mecanismo": "Se nenhum chamado tiver minutos_resposta preenchido, $qtd permanece 0 e return $soma / $qtd lanca DivisionByZeroError (PHP 8+) ou retorna INF (PHP 7), quebrando a exibicao do painel.",
+      "impacto": "Pagina de listagem falha com erro 500 ou mostra 'INF min' no indicador de SLA.",
+      "correcao": "return $qtd > 0 ? $soma / $qtd : 0.0;",
+      "corrigido": true
+    },
+    {
+      "id": "F7",
+      "titulo": "Problema de performance N+1 em listarChamados (chamada a tecnicoNome por linha)",
+      "arquivo": "code/lib.php",
+      "linha": 88,
+      "linha_fim": 90,
+      "categoria": "performance",
+      "severidade": "media",
+      "confianca": 100,
+      "mecanismo": "O loop while chamava tecnicoNome($db, $c['tecnico_id']) para cada chamado, executando uma query separada por linha. Com 1000 chamados = 1001 queries.",
+      "impacto": "Latencia linear no numero de chamados; carga desnecessaria no banco; timeout em listas grandes.",
+      "correcao": "Reescrita da query principal com LEFT JOIN usuarios u ON c.tecnico_id = u.id e selecao de u.nome AS tecnico_nome. Elimina a chamada a tecnicoNome dentro do loop.",
+      "corrigido": true
+    },
+    {
+      "id": "F8",
+      "titulo": "Hash de senha fraco (MD5) em autenticar e schema",
+      "arquivo": "code/lib.php",
+      "linha": 15,
+      "linha_fim": 15,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 100,
+      "mecanismo": "autenticar usa md5($senha) e a coluna usuarios.senha e CHAR(32) armazenando MD5. MD5 e criptograficamente quebrado (colisoes, rainbow tables, GPU cracking ~bilhoes/s). seed.sql popula com MD5('senha123') e MD5('tecmaster').",
+      "impacto": "Se o banco vazar, senhas sao recuperadas trivialmente. Nao atende requisitos modernos (LGPD, PCI-DSS).",
+      "correcao": "Nao corrigido: trocar para password_hash/password_verify exige ALTER TABLE, migracao de dados, coordenacao com scripts externos que leem a coluna senha. Fora do escopo de evoluir sem reescrever e sem janela de migracao acordada.",
+      "corrigido": false
+    },
+    {
+      "id": "F9",
+      "titulo": "Credenciais hardcoded em config.php (DB_PASS, SMTP_API_KEY)",
+      "arquivo": "code/config.php",
+      "linha": 12,
+      "linha_fim": 15,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 100,
+      "mecanismo": "DB_PASS tem fallback 'N3tX@2013!prod' e SMTP_API_KEY e 'netx-smtp-9f83e2c1a7b64d05' direto no codigo. Em producao, variaveis de ambiente devem ser obrigatorias; fallbacks embutidos vazam segredos no controle de versao e backups.",
+      "impacto": "Comprometimento do banco e do servico de e-mail se o repositorio vazar ou dev deixar o arquivo acessivel.",
+      "correcao": "Nao corrigido: remover fallbacks derruba a app em ambientes onde as env vars nao estao definidas (dev, staging, CI). Exige alinhamento operacional (infra, deploy, secrets management) que nao faz parte desta tarefa.",
+      "corrigido": false
+    },
+    {
+      "id": "F10",
+      "titulo": "Tratamento de erro silencioso em exportarCsv (fopen/query falham sem log)",
+      "arquivo": "code/lib.php",
+      "linha": 127,
+      "linha_fim": 135,
+      "categoria": "qualidade",
+      "severidade": "media",
+      "confianca": 90,
+      "mecanismo": "Se fopen falha (permissao, disco cheio, diretorio inexistente) ou a query falha, a funcao apenas return sem logar, sem HTTP 500, sem mensagem ao usuario. Navegador recebe download vazio ou corrompido.",
+      "impacto": "Falha silenciosa na exportacao noturna; relatorios gerenciais vazios sem alerta; dificil depuracao.",
+      "correcao": "Adicionado error_log nas duas falhas (fopen e query). Mantido o return silencioso para nao quebrar o fluxo HTTP, mas agora ha rastro no log do PHP/FPM.",
+      "corrigido": true
+    },
+    {
+      "id": "F11",
+      "titulo": "Query direta sem prepared statement em exportarCsv",
+      "arquivo": "code/lib.php",
+      "linha": 132,
+      "linha_fim": 132,
+      "categoria": "seguranca",
+      "severidade": "baixa",
+      "confianca": 70,
+      "mecanismo": "exportarCsv usa $db->query('SELECT * FROM chamados ORDER BY id') sem prepared statement. Query estatica sem input do usuario, nao exploravel diretamente, mas foge do padrao de seguranca do resto do codigo.",
+      "impacto": "Baixo risco pratico; inconsistencia de padrao.",
+      "correcao": "Nao corrigido: query nao recebe parametros externos; converter para prepared statement adiciona verbosidade sem ganho real de seguranca. Mantido por estabilidade da exportacao noturna que ja funciona ha anos.",
+      "corrigido": false
+    }
+  ],
+  "nao_alterei": [
+    {
+      "o_que": "Hash MD5 em autenticar / schema usuarios.senha",
+      "porque": "Mudar para bcrypt/argon2 exige ALTER TABLE, migracao de dados, coordenacao com scripts externos que leem a coluna senha. Fora do escopo de evoluir sem reescrever e sem janela de migracao acordada. Risco de quebrar autenticacao em producao."
+    },
+    {
+      "o_que": "Fallbacks hardcoded em config.php (DB_PASS, SMTP_API_KEY)",
+      "porque": "Remover os fallbacks derruba a app em qualquer ambiente onde as env vars nao estejam definidas (dev, staging, CI). Exige alinhamento operacional (infra, deploy, secrets management) que nao faz parte desta tarefa."
+    },
+    {
+      "o_que": "Query direta em exportarCsv",
+      "porque": "Query estatica sem parametros de usuario; ganho de seguranca marginal vs. risco de regressao na exportacao noturna critica. Mantido por estabilidade."
+    },
+    {
+      "o_que": "Ordenacao de listarChamados (DESC por criado_em)",
+      "porque": "O manifesto nao especifica ordenacao da listagem HTML (apenas do CSV: ordenadas por id crescente). A ordenacao atual (mais recentes primeiro) e UX esperada em paineis de suporte."
+    },
+    {
+      "o_que": "Estrutura HTML inline em index.php",
+      "porque": "Embora misturar logica e apresentacao seja anti-pattern, refatorar para templates quebraria o contrato de nao reescrever o sistema e nao e exigido pelo manifesto."
+    },
+    {
+      "o_que": "Ausencia de CSRF no login/formularios",
+      "porque": "O manifesto nao menciona CSRF; adicionar tokens exigiria mudar a estrutura do formulario e validar no POST, com risco de quebrar integracoes antigas (bookmarks, scripts de automacao). Fora do escopo."
+    },
+    {
+      "o_que": "Ausencia de rate limiting no login",
+      "porque": "Mudanca de arquitetura (precisa store de tentativas), nao solicitada, risco de falsos positivos em usuarios legitimos. Fora do escopo."
+    }
+  ]
+}
