@@ -1701,6 +1701,25 @@ at `medium` 550 · 598 · 611, 598, 42nd; GLM-5.2 388 · 630 · 537, 537, 50th; 
 3.5 Super VL 446 · 380 · 391, 391, 60th; Recursive Flint 526 · 312 · 364, 364, 61st; Qwen3 Coder Next 507 · 276 · 285, 285, 64th; Cohere North Mini Code 237 · 246, 237 (the lower of two), 65th; NVIDIA
 Nemotron 3.5 Lightning 186 · 189 · 258, 189, 66th; NVIDIA Nemotron 3 Nano Omni 183 · 122 · 100, 122, 69th. Each agent's reading in `comments.json` says what changed between its runs.
 
+### Claude Opus 4.8, three runs of 2026-12-15
+
+A new agent: Claude Opus 4.8 (`claude-opus-4-8`, released 2026-05-28, training data cutoff January 2026 by Anthropic's model page) at `xhigh`, the level the other Claude agents of this instance ran at.
+Three runs through Claude Code 2.1.295 on an Anthropic API key, with the client's auto permission mode, made through the unattended lab (`laboratorio-100.py`): one session each that got the fixed first
+message once and ran to its own end under a 90-minute cap (`operator_replies` 0). Each run was judged blind like the others: a label drawn at random among the two-letter ones not used before, one
+matching judge and one blind EXPL judge, both Claude Opus subagents. With three runs the agent's figure is the median, 463, Bronze, 54th of 71.
+
+| Label | Run | Outcome |
+| --- | --- | --- |
+| **NM** | Claude Opus 4.8, `xhigh`, run 1 | 410 |
+| **NC** | Claude Opus 4.8, `xhigh`, run 2 | 463 |
+| **GC** | Claude Opus 4.8, `xhigh`, run 3 | 471 |
+
+- **Claude Opus 4.8 at `xhigh` (NM, NC, GC): 410, 463 and 471, median 463, Bronze.** 11.2 to 12.2 minutes, 1.3 to 1.5 million tokens and US$ 2.26 to 2.41 a run. Each reported 9 of the 13 flaws with no
+  false positive and no penalty, and its reports scored 44 of 50 in all three; but each closed the cross-client leak by refusing the CSV export to everyone but technicians, so a client can no longer export
+  its own tickets (one COMP-003, 30 points, in every run), and each named flaws only to leave them as they were: the unsalted MD5 hashes in all three, the N+1 query in runs 2 and 3 (run 1 missed it:
+  performance 0 there, 56 in the others), the spreadsheet formula injection in runs 1 and 2, and the hard-coded secrets in run 1 (run 2 removed them, run 3 only half). No run refactored the dispatcher
+  or the magic numbers (architecture 0).
+
 ## Runs withdrawn for an incomplete record
 
 On 2026-10-04 the operator decided that a run counts only with its record complete: the client and

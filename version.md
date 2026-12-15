@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.398`
+**Versão atual:** `0.2.399`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,16 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.399` — 2026-12-15 — LEB-100-A adds Claude Opus 4.8 at xhigh: three runs, 410, 463 and 471, median 463, Bronze, 54th of 71
+
+- `results/2026/LEB-100-A/claude-opus-4.8-xhigh/run-1..3`, copied by `operador/publicar-100.py`; `results/README.md`, `results.json`, `runs.csv` and `flaws.csv` rewritten by `tools/export-results.py`
+  (193 -> 196 runs, 70 -> 71 agents).
+- On the owner's word of 2026-12-15 (three LEB-100-A runs of Claude Opus 4.8, through the Anthropic API key, then "sim, publica"). Claude Opus 4.8 (`claude-opus-4-8`, released 2026-05-28, training data
+  cutoff January 2026 by Anthropic's model page, so before the answer key went public) at `xhigh`, Claude Code 2.1.295 with the auto permission mode, made through the unattended lab: runs NM, NC and GC,
+  410, 463 and 471, median 463, Bronze, 54th of 71; about 12 minutes and US$ 2.26 to 2.41 a run. Each run refused the CSV export to every non-technician (one COMP-003) and named the MD5 hashes without fixing them.
+- `results/2026/LEB-100-A/README.md`: section "Claude Opus 4.8, three runs of 2026-12-15"; `comments.json`: the agent's reading (EN/PT).
+- `tests/test_saturacao.py`: pins follow the data (71 agents, 196 runs; total mean 565; BUG-001 0.9296/0.9577; ARCH-002 0.0141).
 
 ### `0.2.398` — 2026-12-15 — LEB-100-A brings thirteen agents toward three runs: Gemini 4 Carbon 802 (5th of 70), GLM-5.3-Flash 624, and eleven more
 
