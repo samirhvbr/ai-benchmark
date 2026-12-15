@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.396`
+**Versão atual:** `0.2.397`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,14 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.397` — 2026-12-15 — LEB-S-300-A adds DeepSeek V4.1 Flash 1214 at max: five runs, 981, Platinum, 10th of 44
+
+- `results/2026/LEB-S-300-A/aggregate.json` gains `deepseek-v4.1-flash-1214-max` (43 -> 44 configurations; every other entry byte-identical), with `results/README.md` and `results.json` rewritten by
+  `operador/pipeline/publish-s.py --write --only deepseek-v4.1-flash-1214-max` (a new row in the lab's `archive-s-all.py`; the reading is the generated one).
+- On the owner's word of 2026-12-14 (the DeepSeek V4.1 Flash 1214 round). At `max`, through OpenCode 1.18.33 on DeepSeek's own API (alias `deepseek-flash`, badge 1214 on that day), five runs through
+  the unattended lab: 971, 991, 991, 992 and 958, all completed, mean 981 (interval 967 to 991), Platinum, 10th of 44; about US$ 0.09 and 28 minutes a run. The four judges agreed on every run.
+- `instances/LEB-S-300-A/README.md`: one dated sentence in the Results section.
 
 ### `0.2.396` — 2026-12-15 — LEB-D-300-A adds DeepSeek V4.1 Flash 1214 at max: five runs, 611, Silver, 21st of 66
 
