@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.399`
+**Versão atual:** `0.2.400`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,15 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.400` — 2026-12-15 — LEB-S-300-A adds Claude Opus 4.8 at xhigh: five runs, 882, Gold, 33rd of 45
+
+- `results/2026/LEB-S-300-A/aggregate.json` gains `claude-opus-4.8-xhigh` (44 -> 45 configurations; every other entry byte-identical), with `results/README.md` and `results.json` rewritten by
+  `operador/pipeline/publish-s.py --write --only claude-opus-4.8-xhigh` (a new row in the lab's `archive-s-all.py`; the reading is the generated one without its route sentence, through `comments.hand.json`).
+- On the owner's word of 2026-12-15 ("vamos rodar o opus 4.8 no leb-s no mesmo effort que fez o leb-100", and to publish as soon as the judges finish). Claude Opus 4.8 at `xhigh`, Claude Code 2.1.295
+  with the auto permission mode, made through the unattended lab: 880, 891, 919, 908 and 810, all completed, mean 882 (interval 846 to 909), Gold, 33rd of 45; about 33 minutes and US$ 13 a run. The four
+  judges agreed on every run.
+- `instances/LEB-S-300-A/README.md`: one dated sentence in the Results section.
 
 ### `0.2.399` — 2026-12-15 — LEB-100-A adds Claude Opus 4.8 at xhigh: three runs, 410, 463 and 471, median 463, Bronze, 54th of 71
 

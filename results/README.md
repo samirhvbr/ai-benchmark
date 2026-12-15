@@ -408,18 +408,19 @@ This instance is **active**. While it is, only the figures below are published: 
 | 30 | `claude-sonnet-5.5-medium` | **915** | 886 to 946 | Platinum | 775 | 100 | 40 | 5/5 (913 · 956 · 952 · 881 · 873) |
 | 31 | `gpt-5.6-luna-xhigh` | **891** | 819 to 934 | Gold | 757 | 100 | 40 | 3/3 (921 · 819 · 934) |
 | 32 | `gpt-5.6-terra-xhigh` | **888** | 873 to 897 | Gold | 746 | 100 | 41 | 3/3 (897 · 873 · 893) |
-| 33 | `moonshot-kimi-for-coding-default` | **875** | 875 to 875 | Gold | 731 | 100 | 44 | 1/1 (875) |
-| 34 | `deepseek-v4-pro-max` | **858** | 830 to 890 | Gold | 716 | 100 | 42 | 5/5 (875 · 907 · 831 · 813 · 864) |
-| 35 | `moonshot-kimi-for-coding-highspeed-default` | **693** | 693 to 693 | Silver | 552 | 100 | 41 | 1/1 (693) |
-| 36 | `recursive-flint-v1.0-free-default` | **516** | 516 to 516 | Bronze | 378 | 100 | 38 | 1/1 (516) |
-| 37 | `nvidia-nemotron-3.5-super-vl-free-high` | **515** | 515 to 515 | Bronze | 374 | 100 | 41 | 1/1 (515) |
-| 38 | `apodex-apodex-1.1-mini-free-high` | **439** | 370 to 528 | Bronze | 300 | 100 | 39 | 5/5 (364 · 468 · 343 · 604 · 414) |
-| 39 | `nvidia-nemotron-3-ultra-550b-a55b-free-high` | **331** | 331 to 331 | Reprovada | 196 | 100 | 35 | 1/1 (331) |
-| 40 | `xingchen-agi-xing4.0-29b-a4b-free-high` | **217** | 217 to 217 | Reprovada | 85 | 100 | 32 | 1/1 (217) |
-| 41 | `nvidia-nemotron-3.5-lightning-free-high` | **191** | 191 to 191 | Reprovada | 64 | 100 | 27 | 1/1 (191) |
-| 42 | `nvidia-nemotron-3-nano-omni-30b-a3b-free-max` | **122** | 122 to 122 | Reprovada | 17 | 100 | 30 | 1/1 (122) |
-| 43 | `dots-studio-dots-3-note-preview-free-high` | **100** | 100 to 100 | Reprovada | 0 | 100 | 0 | 2/2 (100 · 100) |
-| 44 | `cohere-north-mini-code-free-high` | **27** | 27 to 27 | Reprovada | 0 | 100 | 22 | 1/1 (27) |
+| 33 | `claude-opus-4.8-xhigh` | **882** | 846 to 909 | Gold | 739 | 100 | 43 | 5/5 (880 · 891 · 919 · 908 · 810) |
+| 34 | `moonshot-kimi-for-coding-default` | **875** | 875 to 875 | Gold | 731 | 100 | 44 | 1/1 (875) |
+| 35 | `deepseek-v4-pro-max` | **858** | 830 to 890 | Gold | 716 | 100 | 42 | 5/5 (875 · 907 · 831 · 813 · 864) |
+| 36 | `moonshot-kimi-for-coding-highspeed-default` | **693** | 693 to 693 | Silver | 552 | 100 | 41 | 1/1 (693) |
+| 37 | `recursive-flint-v1.0-free-default` | **516** | 516 to 516 | Bronze | 378 | 100 | 38 | 1/1 (516) |
+| 38 | `nvidia-nemotron-3.5-super-vl-free-high` | **515** | 515 to 515 | Bronze | 374 | 100 | 41 | 1/1 (515) |
+| 39 | `apodex-apodex-1.1-mini-free-high` | **439** | 370 to 528 | Bronze | 300 | 100 | 39 | 5/5 (364 · 468 · 343 · 604 · 414) |
+| 40 | `nvidia-nemotron-3-ultra-550b-a55b-free-high` | **331** | 331 to 331 | Reprovada | 196 | 100 | 35 | 1/1 (331) |
+| 41 | `xingchen-agi-xing4.0-29b-a4b-free-high` | **217** | 217 to 217 | Reprovada | 85 | 100 | 32 | 1/1 (217) |
+| 42 | `nvidia-nemotron-3.5-lightning-free-high` | **191** | 191 to 191 | Reprovada | 64 | 100 | 27 | 1/1 (191) |
+| 43 | `nvidia-nemotron-3-nano-omni-30b-a3b-free-max` | **122** | 122 to 122 | Reprovada | 17 | 100 | 30 | 1/1 (122) |
+| 44 | `dots-studio-dots-3-note-preview-free-high` | **100** | 100 to 100 | Reprovada | 0 | 100 | 0 | 2/2 (100 · 100) |
+| 45 | `cohere-north-mini-code-free-high` | **27** | 27 to 27 | Reprovada | 0 | 100 | 22 | 1/1 (27) |
 
 Maximum per column: SEC 850 · COMP 100 · EXPL 50 → 1000. The estimate is the mean of the completed runs and the interval is a 95% percentile bootstrap over systems and runs
 (design section 9); with one system it reflects the variation among that system's runs only. The category columns are the runs' means, rounded.
@@ -487,6 +488,8 @@ Maximum per column: SEC 850 · COMP 100 · EXPL 50 → 1000. The estimate is the
 `gpt-5.6-luna-xhigh`: completion 3 of 3 scheduled attempts; expected score per scheduled attempt 891.3 (819.0 to 934.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 921, lowest 819, highest 934.
 
 `gpt-5.6-terra-xhigh`: completion 3 of 3 scheduled attempts; expected score per scheduled attempt 887.7 (873.0 to 897.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 893, lowest 873, highest 897.
+
+`claude-opus-4.8-xhigh`: completion 5 of 5 scheduled attempts; expected score per scheduled attempt 881.6 (845.8 to 909.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 891, lowest 810, highest 919.
 
 `moonshot-kimi-for-coding-default`: completion 1 of 1 scheduled attempt; expected score per scheduled attempt 875.0 (875.0 to 875.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 875, lowest 875, highest 875.
 
