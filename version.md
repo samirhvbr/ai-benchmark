@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.400`
+**Versão atual:** `0.2.401`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,16 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.401` — 2026-12-15 — LEB-D-300-A adds Claude Opus 4.8 at xhigh: five runs, 423, Bronze, 49th of 67
+
+- `results/2026/LEB-D-300-A/aggregate.json` gains `claude-opus-4.8-xhigh` (66 -> 67 entries; every other entry byte-identical), with `results/README.md` and `results.json` rewritten by
+  `tools/export-results.py --publish-aggregate LEB-D-300-A --edition 2026`; the agent's archive was built by `operador/pipeline/archive-config.py` from the judge parents jz-fi, jz-fk, jz-fj, jz-fl and jz-fm.
+- On the owner's word of 2026-12-15 (Claude Opus 4.8 at the effort of its LEB-100-A runs on every LEB, and to publish as soon as the judges finish). Claude Opus 4.8 at `xhigh`, Claude Code 2.1.295
+  with the auto permission mode, made through the unattended lab: 379, 420, 412, 422 and 482, mean 423 (95% interval 396 to 456), Bronze, 49th of 67; all five completed, about US$ 10.28 and 28 minutes
+  each. Four runs' verdicts agreed on everything; in run 2, CLN-002 (named only in the report's list of deliberate non-changes) was settled as not reported by the owner's ruling of 2026-10-15 on that
+  class (recorded in `decisoes-A.json`).
+- The reading (EN/PT) is the generated one with the sentence on the judges rewritten and the route sentence removed.
 
 ### `0.2.400` — 2026-12-15 — LEB-S-300-A adds Claude Opus 4.8 at xhigh: five runs, 882, Gold, 33rd of 45
 
