@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.393`
+**Versão atual:** `0.2.394`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,18 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.394` — 2026-12-15 — LEB-100-A adds DeepSeek V4.1 Flash 1214 at max: three runs, 705, 647 and 607, median 647, Silver, 21st of 70
+
+- `results/2026/LEB-100-A/deepseek-v4.1-flash-1214-max/run-1..3`, copied by `operador/publicar-100.py` from the lab's private archive; `results/README.md`, `results.json`, `runs.csv` and `flaws.csv`
+  rewritten by `tools/export-results.py`.
+- On the owner's word of 2026-12-14 (a round of the new DeepSeek V4.1 Flash 1214 on LEB-100-A, LEB-300-A, LEB-D-300-A and LEB-S-300-A, through DeepSeek's own API). At `max`, through OpenCode 1.18.33
+  with the auto-approval flag, made through the unattended lab. DeepSeek's API serves the build under the alias `deepseek-flash`; its update note of 2026-12-14 moved the alias to V4.1-Flash-1214 and the API's
+  model list carried the badge 1214 that day (recorded in each run's `model.served_by`).
+- Runs OL, QR and KA: 705, 647 and 607, median 647, Silver, 21st of 70 (the 1017 build at `max` stands at 671). Run 2 took one PEN-001 (the export's formula guard also changed the `-` placeholder of the
+  technician column); run 3 lost 60 points to two COMP-003 (`formatarStatus` "Desconhecido", the priority-4 label).
+- `results/2026/LEB-100-A/README.md`: section "DeepSeek V4.1 Flash 1214, three runs of 2026-12-14"; `comments.json`: the agent's reading (EN/PT).
+- `tests/test_saturacao.py`: pins follow the data (70 agents, 168 runs; at_max PERF 53, COMP 41; total mean 574; BUG-001 0.9286/0.9714; ARCH-002 0.0143; SEC-014 44%).
 
 ### `0.2.393` — 2026-12-11 — LEB-100-A completes GPT-5.3-Codex and GPT-6.1-sol pro at three runs: medians 584 (46th of 69) and 654 (20th)
 
