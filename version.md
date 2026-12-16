@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.402`
+**Versão atual:** `0.2.403`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,15 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.403` — 2026-12-16 — LEB-S-300-A brings NVIDIA Nemotron 3.5 Lightning to five runs: 191, 295, 256, 205 and 234, mean 236, Reprovada, 41st of 45
+
+NVIDIA Nemotron 3.5 Lightning at `high` (OpenRouter's free variant, OpenCode with the client's
+auto-approval flag) closes its case of five on LEB-S-300-A: runs 2 to 5, made between 2026-11-11
+and 2026-12-04, were judged on 2026-12-16 by four blind Opus judges each and scored 295, 256, 205
+and 234, with no disagreement between the matching judges. With run 1 (191) the entry is 236,
+Reprovada, interval 205 to 269, 41st of 45; it was 191 on one run. The reading drops the route
+clause (owner rule of 2026-11-22) so it fits the 1,200-character limit.
 
 ### `0.2.402` — 2026-12-15 — LEB-300-A adds Claude Opus 4.8 at xhigh: three runs, 595, 640 and 603, median 603, Silver, 30th of 44
 

@@ -420,8 +420,8 @@ This instance is **active**. While it is, only the figures below are published: 
 | 38 | `nvidia-nemotron-3.5-super-vl-free-high` | **515** | 515 to 515 | Bronze | 374 | 100 | 41 | 1/1 (515) |
 | 39 | `apodex-apodex-1.1-mini-free-high` | **439** | 370 to 528 | Bronze | 300 | 100 | 39 | 5/5 (364 · 468 · 343 · 604 · 414) |
 | 40 | `nvidia-nemotron-3-ultra-550b-a55b-free-high` | **331** | 331 to 331 | Reprovada | 196 | 100 | 35 | 1/1 (331) |
-| 41 | `xingchen-agi-xing4.0-29b-a4b-free-high` | **217** | 217 to 217 | Reprovada | 85 | 100 | 32 | 1/1 (217) |
-| 42 | `nvidia-nemotron-3.5-lightning-free-high` | **191** | 191 to 191 | Reprovada | 64 | 100 | 27 | 1/1 (191) |
+| 41 | `nvidia-nemotron-3.5-lightning-free-high` | **236** | 205 to 269 | Reprovada | 108 | 100 | 29 | 5/5 (191 · 295 · 256 · 205 · 234) |
+| 42 | `xingchen-agi-xing4.0-29b-a4b-free-high` | **217** | 217 to 217 | Reprovada | 85 | 100 | 32 | 1/1 (217) |
 | 43 | `nvidia-nemotron-3-nano-omni-30b-a3b-free-max` | **122** | 122 to 122 | Reprovada | 17 | 100 | 30 | 1/1 (122) |
 | 44 | `dots-studio-dots-3-note-preview-free-high` | **100** | 100 to 100 | Reprovada | 0 | 100 | 0 | 2/2 (100 · 100) |
 | 45 | `cohere-north-mini-code-free-high` | **27** | 27 to 27 | Reprovada | 0 | 100 | 22 | 1/1 (27) |
@@ -509,9 +509,9 @@ Maximum per column: SEC 850 · COMP 100 · EXPL 50 → 1000. The estimate is the
 
 `nvidia-nemotron-3-ultra-550b-a55b-free-high`: completion 1 of 1 scheduled attempt; expected score per scheduled attempt 331.0 (331.0 to 331.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 331, lowest 331, highest 331.
 
-`xingchen-agi-xing4.0-29b-a4b-free-high`: completion 1 of 1 scheduled attempt; expected score per scheduled attempt 217.0 (217.0 to 217.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 217, lowest 217, highest 217.
+`nvidia-nemotron-3.5-lightning-free-high`: completion 5 of 5 scheduled attempts; expected score per scheduled attempt 236.2 (205.2 to 269.2); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 234, lowest 191, highest 295.
 
-`nvidia-nemotron-3.5-lightning-free-high`: completion 1 of 1 scheduled attempt; expected score per scheduled attempt 191.0 (191.0 to 191.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 191, lowest 191, highest 191.
+`xingchen-agi-xing4.0-29b-a4b-free-high`: completion 1 of 1 scheduled attempt; expected score per scheduled attempt 217.0 (217.0 to 217.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 217, lowest 217, highest 217.
 
 `nvidia-nemotron-3-nano-omni-30b-a3b-free-max`: completion 1 of 1 scheduled attempt; expected score per scheduled attempt 122.0 (122.0 to 122.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 122, lowest 122, highest 122.
 

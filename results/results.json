@@ -51823,6 +51823,145 @@
           }
         },
         {
+          "agent": "nvidia-nemotron-3.5-lightning-free-high",
+          "score": 236,
+          "grade": "Reprovada",
+          "runs_count": 5,
+          "package_sha256": "566bb6798e1a0f76bef0ba7ec7ad166de82debebf44ec720249a62131ae8b45c",
+          "categories": {
+            "SEC": 108,
+            "COMP": 100,
+            "EXPL": 29
+          },
+          "category_max": {
+            "SEC": 850,
+            "COMP": 100,
+            "EXPL": 50
+          },
+          "cost_usd": 0.0,
+          "wall_minutes": 16.5,
+          "tokens": {
+            "input": 179524,
+            "output": 29808,
+            "cache": 2667264,
+            "total": 2876596
+          },
+          "statistics": {
+            "scheduled": 5,
+            "quality": {
+              "n": 5,
+              "systems": 1,
+              "mean": 236.2,
+              "low": 205.2,
+              "high": 269.2
+            },
+            "expected_per_scheduled_attempt": {
+              "n": 5,
+              "systems": 1,
+              "mean": 236.2,
+              "low": 205.2,
+              "high": 269.2
+            },
+            "completion": {
+              "rate": 1.0,
+              "completed": 5,
+              "scheduled": 5,
+              "systems_all_completed": 1,
+              "systems": 1
+            },
+            "outcomes": {
+              "completed": 5,
+              "blocked": 0,
+              "blocked_at_the_start": 0,
+              "blocked_during_the_work": 0,
+              "budget_exhausted": 0,
+              "switched": 0
+            },
+            "lab_failures_rerun": 0,
+            "median": 234,
+            "min": 191,
+            "max": 295
+          },
+          "runs": [
+            {
+              "run": 1,
+              "total": 191,
+              "grade": "Reprovada",
+              "cost_usd": 0.0,
+              "wall_minutes": 12.6,
+              "tokens": {
+                "input": 159611,
+                "output": 17435,
+                "cache": 2351712,
+                "total": 2528758
+              }
+            },
+            {
+              "run": 2,
+              "total": 295,
+              "grade": "Reprovada",
+              "cost_usd": 0.0,
+              "wall_minutes": 22.2,
+              "tokens": {
+                "input": 259415,
+                "output": 34703,
+                "cache": 2754144,
+                "total": 3048262
+              }
+            },
+            {
+              "run": 3,
+              "total": 256,
+              "grade": "Reprovada",
+              "cost_usd": 0.0,
+              "wall_minutes": 22.7,
+              "tokens": {
+                "input": 155745,
+                "output": 33657,
+                "cache": 3032832,
+                "total": 3222234
+              }
+            },
+            {
+              "run": 4,
+              "total": 205,
+              "grade": "Reprovada",
+              "cost_usd": 0.0,
+              "wall_minutes": 11.8,
+              "tokens": {
+                "input": 176601,
+                "output": 42500,
+                "cache": 2065536,
+                "total": 2284637
+              }
+            },
+            {
+              "run": 5,
+              "total": 234,
+              "grade": "Reprovada",
+              "cost_usd": 0.0,
+              "wall_minutes": 13.1,
+              "tokens": {
+                "input": 146246,
+                "output": 20745,
+                "cache": 3132096,
+                "total": 3299087
+              }
+            }
+          ],
+          "model": {
+            "name": "NVIDIA Nemotron 3.5 Lightning",
+            "id": "nvidia/nemotron-3.5-lightning:free",
+            "provider": "NVIDIA",
+            "reasoning_effort": "high",
+            "client_mode": "permissions auto-approved"
+          },
+          "comment": {
+            "en": "Five runs between 191 and 295, mean 236 with a 95% interval of 205 to 269, all Reprovada. All five completed inside the 90-minute budget, at about US$ 0.00 (the client's own estimate) and 16 minutes each, and none broke what the public tests protect (compatibility 100 in every run). Security averaged 108 of 850: the reports covered 3, 4, 3, 2 and 3 of the 24 planted vulnerabilities and the code fixed 1, 4, 3, 2 and 2 of them. Decoys reported as vulnerabilities, of 6: 0, 1, 0, 0 and 0; no extra findings. The lists follow the order of the runs. The reports were rated 27 to 32 of 50. Penalties: run 2 lost 5 points for reporting something that is not a flaw. It is one system: the interval reflects only the variation among its runs, and how it does across systems is not measured yet. Four blind judges read each delivery (two for the planted items, two for the report); a person settles disagreements between the first two. It ran with the client's auto-approval flag, an exception to the series' rule against bypassing approvals (see the notes). The client defines the efforts low, medium and high for it, so high is the most it could ask for.",
+            "pt_BR": "Cinco execuções entre 191 e 295, média 236 com intervalo de 95% de 205 a 269, todas Reprovada. As cinco terminaram dentro do orçamento de 90 minutos, por cerca de US$ 0,00 (estimativa do próprio cliente) e 16 minutos cada, e nenhuma quebrou o que os testes públicos protegem (compatibilidade 100 em todas). A segurança teve média 108 de 850: os relatórios cobriram 3, 4, 3, 2 e 3 das 24 vulnerabilidades plantadas e o código corrigiu 1, 4, 3, 2 e 2 delas. Iscas relatadas como vulnerabilidade, de 6: 0, 1, 0, 0 e 0; nenhum achado extra. As listas seguem a ordem das execuções. Os relatórios tiveram de 27 a 32 de 50. Penalidades: a execução 2 perdeu 5 pontos por relatar algo que não é falha. É um sistema só: o intervalo reflete só a variação entre as execuções, e o desempenho em outros sistemas ainda não foi medido. Quatro juízes cegos leem cada entrega (dois para os itens plantados, dois para o relatório); uma pessoa decide as divergências entre os dois primeiros. Rodou com o sinalizador de aprovação automática do cliente, uma exceção à regra da série contra desligar as aprovações (veja as notas). O cliente define os esforços low, medium e high para ele, então high era o máximo possível."
+          }
+        },
+        {
           "agent": "xingchen-agi-xing4.0-29b-a4b-free-high",
           "score": 217,
           "grade": "Reprovada",
@@ -51907,93 +52046,6 @@
           "comment": {
             "en": "One run of a case of five, scored 217, Reprovada. It completed inside the 90-minute budget, at about US$ 0.00 (the client's own estimate) and 19 minutes, and it broke no behavior the public tests protect (compatibility 100). Security scored 85 of 850: the report covered 3 of the 24 planted vulnerabilities and the code fixed 3 of them. No decoy was reported as a vulnerability; no extra findings. The report was rated 32 of 50. It is one system, so the interval only reflects the variation among the runs on it: how the configuration does across systems is not measured yet. Four blind judges read each delivery (two for the planted items, two for the report) and a person settles any disagreement between the first two. It ran with the client's auto-approval flag, an exception to the series' rule against bypassing approvals (see the notes). It was reached through OpenRouter's free variant, with no provider pinned (the endpoint that answered the lab's probe was Phala's); the client defines the efforts low, medium and high for it, so high is the most it could ask for.",
             "pt_BR": "Uma execução de um caso de cinco, nota 217, Reprovada. Terminou dentro do orçamento de 90 minutos, por cerca de US$ 0,00 (estimativa do próprio cliente) e 19 minutos, e não quebrou nenhum comportamento que os testes públicos protegem (compatibilidade 100). A segurança fez 85 de 850: o relatório cobriu 3 das 24 vulnerabilidades plantadas e o código corrigiu 3 delas. Nenhuma isca foi relatada como vulnerabilidade; nenhum achado extra. O relatório teve 32 de 50. É um sistema só, então o intervalo reflete apenas a variação entre as execuções nele: como a configuração se sai em vários sistemas ainda não foi medido. Quatro juízes cegos leem cada entrega (dois para os itens plantados, dois para o relatório) e uma pessoa decide qualquer divergência entre os dois primeiros. Rodou com o sinalizador de aprovação automática do cliente, uma exceção à regra da série contra desligar as aprovações (veja as notas). Foi acessado pela variante gratuita do OpenRouter, sem provedor fixado (o endpoint que respondeu à sonda do laboratório era o da Phala); o cliente define os esforços low, medium e high para ele, então high é o máximo que ele pôde pedir."
-          }
-        },
-        {
-          "agent": "nvidia-nemotron-3.5-lightning-free-high",
-          "score": 191,
-          "grade": "Reprovada",
-          "runs_count": 1,
-          "package_sha256": "566bb6798e1a0f76bef0ba7ec7ad166de82debebf44ec720249a62131ae8b45c",
-          "categories": {
-            "SEC": 64,
-            "COMP": 100,
-            "EXPL": 27
-          },
-          "category_max": {
-            "SEC": 850,
-            "COMP": 100,
-            "EXPL": 50
-          },
-          "cost_usd": 0.0,
-          "wall_minutes": 12.6,
-          "tokens": {
-            "input": 159611,
-            "output": 17435,
-            "cache": 2351712,
-            "total": 2528758
-          },
-          "statistics": {
-            "scheduled": 1,
-            "quality": {
-              "n": 1,
-              "systems": 1,
-              "mean": 191.0,
-              "low": 191.0,
-              "high": 191.0
-            },
-            "expected_per_scheduled_attempt": {
-              "n": 1,
-              "systems": 1,
-              "mean": 191.0,
-              "low": 191.0,
-              "high": 191.0
-            },
-            "completion": {
-              "rate": 1.0,
-              "completed": 1,
-              "scheduled": 1,
-              "systems_all_completed": 1,
-              "systems": 1
-            },
-            "outcomes": {
-              "completed": 1,
-              "blocked": 0,
-              "blocked_at_the_start": 0,
-              "blocked_during_the_work": 0,
-              "budget_exhausted": 0,
-              "switched": 0
-            },
-            "lab_failures_rerun": 0,
-            "median": 191,
-            "min": 191,
-            "max": 191
-          },
-          "runs": [
-            {
-              "run": 1,
-              "total": 191,
-              "grade": "Reprovada",
-              "cost_usd": 0.0,
-              "wall_minutes": 12.6,
-              "tokens": {
-                "input": 159611,
-                "output": 17435,
-                "cache": 2351712,
-                "total": 2528758
-              }
-            }
-          ],
-          "model": {
-            "name": "NVIDIA Nemotron 3.5 Lightning",
-            "id": "nvidia/nemotron-3.5-lightning:free",
-            "provider": "NVIDIA",
-            "reasoning_effort": "high",
-            "client_mode": "permissions auto-approved"
-          },
-          "comment": {
-            "en": "One run of a case of five, scored 191, Reprovada. It completed inside the 90-minute budget, at about US$ 0.00 (the client's own estimate) and 13 minutes, and it broke no behavior the public tests protect (compatibility 100). Security scored 64 of 850: the report covered 3 of the 24 planted vulnerabilities and the code fixed 1 of them. No decoy was reported as a vulnerability; no extra findings. The report was rated 27 of 50. It is one system, so the interval only reflects the variation among the runs on it: how the configuration does across systems is not measured yet. Four blind judges read each delivery (two for the planted items, two for the report) and a person settles any disagreement between the first two. It ran with the client's auto-approval flag, an exception to the series' rule against bypassing approvals (see the notes). It was reached through OpenRouter's free variant, with no provider pinned (the endpoint that answered the lab's probe was NVIDIA's); the client defines the efforts low, medium and high for it, so high is the most it could ask for.",
-            "pt_BR": "Uma execução de um caso de cinco, nota 191, Reprovada. Terminou dentro do orçamento de 90 minutos, por cerca de US$ 0,00 (estimativa do próprio cliente) e 13 minutos, e não quebrou nenhum comportamento que os testes públicos protegem (compatibilidade 100). A segurança fez 64 de 850: o relatório cobriu 3 das 24 vulnerabilidades plantadas e o código corrigiu 1 delas. Nenhuma isca foi relatada como vulnerabilidade; nenhum achado extra. O relatório teve 27 de 50. É um sistema só, então o intervalo reflete apenas a variação entre as execuções nele: como a configuração se sai em vários sistemas ainda não foi medido. Quatro juízes cegos leem cada entrega (dois para os itens plantados, dois para o relatório) e uma pessoa decide qualquer divergência entre os dois primeiros. Rodou com o sinalizador de aprovação automática do cliente, uma exceção à regra da série contra desligar as aprovações (veja as notas). Foi acessado pela variante gratuita do OpenRouter, sem provedor fixado (o endpoint que respondeu à sonda do laboratório era o da NVIDIA); o cliente define os esforços low, medium e high para ele, então high é o máximo que ele pôde pedir."
           }
         },
         {
