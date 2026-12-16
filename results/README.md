@@ -422,7 +422,7 @@ This instance is **active**. While it is, only the figures below are published: 
 | 40 | `nvidia-nemotron-3-ultra-550b-a55b-free-high` | **341** | 316 to 364 | Reprovada | 218 | 94 | 35 | 5/5 (331 · 377 · 291 · 352 · 356) |
 | 41 | `nvidia-nemotron-3.5-lightning-free-high` | **236** | 205 to 269 | Reprovada | 108 | 100 | 29 | 5/5 (191 · 295 · 256 · 205 · 234) |
 | 42 | `xingchen-agi-xing4.0-29b-a4b-free-high` | **217** | 217 to 217 | Reprovada | 85 | 100 | 32 | 1/1 (217) |
-| 43 | `nvidia-nemotron-3-nano-omni-30b-a3b-free-max` | **122** | 122 to 122 | Reprovada | 17 | 100 | 30 | 1/1 (122) |
+| 43 | `nvidia-nemotron-3-nano-omni-30b-a3b-free-max` | **124** | 107 to 140 | Reprovada | 19 | 94 | 24 | 5/5 (122 · 112 · 95 · 140 · 149) |
 | 44 | `dots-studio-dots-3-note-preview-free-high` | **100** | 100 to 100 | Reprovada | 0 | 100 | 0 | 2/2 (100 · 100) |
 | 45 | `cohere-north-mini-code-free-high` | **27** | 27 to 27 | Reprovada | 0 | 100 | 22 | 1/1 (27) |
 
@@ -513,7 +513,7 @@ Maximum per column: SEC 850 · COMP 100 · EXPL 50 → 1000. The estimate is the
 
 `xingchen-agi-xing4.0-29b-a4b-free-high`: completion 1 of 1 scheduled attempt; expected score per scheduled attempt 217.0 (217.0 to 217.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 217, lowest 217, highest 217.
 
-`nvidia-nemotron-3-nano-omni-30b-a3b-free-max`: completion 1 of 1 scheduled attempt; expected score per scheduled attempt 122.0 (122.0 to 122.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 122, lowest 122, highest 122.
+`nvidia-nemotron-3-nano-omni-30b-a3b-free-max`: completion 5 of 5 scheduled attempts; expected score per scheduled attempt 123.6 (107.2 to 140.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 122, lowest 95, highest 149.
 
 `dots-studio-dots-3-note-preview-free-high`: completion 2 of 2 scheduled attempts; expected score per scheduled attempt 100.0 (100.0 to 100.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 100, lowest 100, highest 100.
 
