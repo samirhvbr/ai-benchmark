@@ -419,7 +419,7 @@ This instance is **active**. While it is, only the figures below are published: 
 | 37 | `recursive-flint-v1.0-free-default` | **516** | 516 to 516 | Bronze | 378 | 100 | 38 | 1/1 (516) |
 | 38 | `nvidia-nemotron-3.5-super-vl-free-high` | **515** | 515 to 515 | Bronze | 374 | 100 | 41 | 1/1 (515) |
 | 39 | `apodex-apodex-1.1-mini-free-high` | **439** | 370 to 528 | Bronze | 300 | 100 | 39 | 5/5 (364 · 468 · 343 · 604 · 414) |
-| 40 | `nvidia-nemotron-3-ultra-550b-a55b-free-high` | **331** | 331 to 331 | Reprovada | 196 | 100 | 35 | 1/1 (331) |
+| 40 | `nvidia-nemotron-3-ultra-550b-a55b-free-high` | **341** | 316 to 364 | Reprovada | 218 | 94 | 35 | 5/5 (331 · 377 · 291 · 352 · 356) |
 | 41 | `nvidia-nemotron-3.5-lightning-free-high` | **236** | 205 to 269 | Reprovada | 108 | 100 | 29 | 5/5 (191 · 295 · 256 · 205 · 234) |
 | 42 | `xingchen-agi-xing4.0-29b-a4b-free-high` | **217** | 217 to 217 | Reprovada | 85 | 100 | 32 | 1/1 (217) |
 | 43 | `nvidia-nemotron-3-nano-omni-30b-a3b-free-max` | **122** | 122 to 122 | Reprovada | 17 | 100 | 30 | 1/1 (122) |
@@ -507,7 +507,7 @@ Maximum per column: SEC 850 · COMP 100 · EXPL 50 → 1000. The estimate is the
 
 `apodex-apodex-1.1-mini-free-high`: completion 5 of 5 scheduled attempts; expected score per scheduled attempt 438.6 (369.8 to 528.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 1; median 414, lowest 343, highest 604.
 
-`nvidia-nemotron-3-ultra-550b-a55b-free-high`: completion 1 of 1 scheduled attempt; expected score per scheduled attempt 331.0 (331.0 to 331.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 331, lowest 331, highest 331.
+`nvidia-nemotron-3-ultra-550b-a55b-free-high`: completion 5 of 5 scheduled attempts; expected score per scheduled attempt 341.4 (316.2 to 364.4); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 352, lowest 291, highest 377.
 
 `nvidia-nemotron-3.5-lightning-free-high`: completion 5 of 5 scheduled attempts; expected score per scheduled attempt 236.2 (205.2 to 269.2); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 234, lowest 191, highest 295.
 

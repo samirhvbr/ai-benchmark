@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.403`
+**Versão atual:** `0.2.404`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,15 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.404` — 2026-12-16 — LEB-S-300-A brings NVIDIA Nemotron 3 Ultra to five runs: 331, 377, 291, 352 and 356, mean 341, Reprovada, 40th of 45
+
+NVIDIA Nemotron 3 Ultra at `high` (OpenRouter's free variant, OpenCode with the client's
+auto-approval flag) closes its case of five on LEB-S-300-A: runs 2 to 5, made between 2026-11-11
+and 2026-12-04, were judged on 2026-12-16 by four blind Opus judges each and scored 377, 291, 352
+and 356, with no disagreement between the matching judges (run 3: COMP-003 once, PEN-001 and one
+decoy). With run 1 (331) the entry is 341, Reprovada, interval 316 to 364, 40th of 45; it was 331
+on one run. The reading drops the route clause (owner rule of 2026-11-22) to fit 1,200 characters.
 
 ### `0.2.403` — 2026-12-16 — LEB-S-300-A brings NVIDIA Nemotron 3.5 Lightning to five runs: 191, 295, 256, 205 and 234, mean 236, Reprovada, 41st of 45
 
