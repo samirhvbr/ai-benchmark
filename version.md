@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.401`
+**Versão atual:** `0.2.402`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,16 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.402` — 2026-12-15 — LEB-300-A adds Claude Opus 4.8 at xhigh: three runs, 595, 640 and 603, median 603, Silver, 30th of 44
+
+- `results/2026/LEB-300-A/aggregate.json` gains `claude-opus-4.8-xhigh` (43 -> 44 entries; every other entry byte-identical), with `results/README.md` and `results.json` rewritten by
+  `tools/export-results.py --publish-aggregate LEB-300-A --edition 2026` from the private results tree.
+- On the owner's word of 2026-12-15 (Claude Opus 4.8 at the effort of its LEB-100-A runs on every LEB, and to publish as soon as the judges finish). Claude Opus 4.8 at `xhigh`, Claude Code 2.1.295,
+  made through the unattended lab: 595, 640 and 603, median 603, Silver, 30th of 44; all three completed in 60 to 65 minutes, US$ 16.47 to 28.22 each. Each run was scored by one blind matching judge
+  and one blind EXPL judge, as on every LEB-300-A run.
+- Each run's note gains sentence (4): the machine was restored from the snapshot `ready-codex-1211-c1771`, because `ready` refuses the lab's SSH key since its rotation on 2026-11-27.
+- The reading (EN/PT) is hand-written from the three scorecards.
 
 ### `0.2.401` — 2026-12-15 — LEB-D-300-A adds Claude Opus 4.8 at xhigh: five runs, 423, Bronze, 49th of 67
 
