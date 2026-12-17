@@ -24,8 +24,8 @@ the same inputs produces the same bytes and a diff shows only what really change
 An instance that declares `"publication": "aggregate"` in its matrix header is ACTIVE: its deliveries, verdicts, mechanical
 reports and per-flaw scorecards stay in the private archive (LEB_PRIVATE_RESULTS, else LEB_RUNS_DIR) and never enter results/.
 The only thing published for it is results/<edition>/<instance>/aggregate.json (scoring/publicacao-agregada.schema.json), written
-by an explicit command and only by it. Per agent it carries the score, the grade, the category scores, the total, cost and time of each
-run and, optionally, a short written reading in two languages (<private root>/<instance>/comments.json); no flaw id and no long text of
+by an explicit command and only by it. Per agent it carries the score, the grade, the category scores, the total, cost, time and session start
+and end of each run and, optionally, a short written reading in two languages (<private root>/<instance>/comments.json); no flaw id and no long text of
 the matrix may appear in any of it:
 
     python3 tools/export-results.py --publish-aggregate LEB-300-A [--edition 2026]
@@ -48,7 +48,7 @@ import os
 import re
 import statistics
 import sys
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "harness"))
@@ -439,6 +439,26 @@ def wall_minutes(meta):
     return round(minutes - (meta.get("operator_wait_minutes") or 0), 1)
 
 
+LAB_CLOCK = timezone(timedelta(hours=-3))   # the lab's clock, UTC−3 (results/CSV.md)
+
+
+def session_times(meta):
+    """The session's start and end as run.json records them, in UTC−3 to the second: when the run was made and, with wall_minutes, how long it
+    took. Some lab lanes record UTC, others UTC−3; a time with no offset was written on the lab's clock. None for a time the record lacks."""
+    session = meta.get("session") or {}
+    out = []
+    for key in ("started", "ended"):
+        value = session.get(key)
+        if not value:
+            out.append(None)
+            continue
+        moment = datetime.fromisoformat(value)
+        if moment.tzinfo is None:
+            moment = moment.replace(tzinfo=LAB_CLOCK)
+        out.append(moment.astimezone(LAB_CLOCK).replace(microsecond=0).isoformat())
+    return tuple(out)
+
+
 def tokens_of(meta):
     """The client's own token counts of the run, as run.json's cost_time keeps them (SCORING §9.3): input without the part served from the cache, output
     with the reasoning tokens, cache read plus written, and their total. None when the record lacks any of the four: a partial figure is not published."""
@@ -475,6 +495,8 @@ def run_summary(r):
         "client": r["meta"].get("client"),
         "cost_time": r["meta"].get("cost_time"),
         "wall_minutes": wall_minutes(r["meta"]),
+        "started": session_times(r["meta"])[0],
+        "ended": session_times(r["meta"])[1],
         "scorecard_url": "%s/blob/master/%s" % (REPO_URL, rel(os.path.join(r["dir"], "scorecard.md"))),
     }
 
@@ -666,7 +688,8 @@ def build_aggregate(inst, matrix, runs, root, edition=None):
                  "cost_usd": (rep["meta"].get("cost_time") or {}).get("usd_estimate"),
                  "wall_minutes": wall_minutes(rep["meta"]), "tokens": tokens_of(rep["meta"]),
                  "runs": [{"run": x["run"], "total": x["card"]["total"], "cost_usd": (x["meta"].get("cost_time") or {}).get("usd_estimate"),
-                           "wall_minutes": wall_minutes(x["meta"]), "tokens": tokens_of(x["meta"])} for x in agent_runs]}
+                           "wall_minutes": wall_minutes(x["meta"]), "started": session_times(x["meta"])[0], "ended": session_times(x["meta"])[1],
+                           "tokens": tokens_of(x["meta"])} for x in agent_runs]}
         # Who the agent is: the sites find the name of a model in the LEB-100 runs, which a new agent may not have yet.
         block = rep["meta"].get("model") or {}
         entry["model"] = {k: block[k] for k in ("name", "id", "provider", "reasoning_effort", "client_mode") if block.get(k)}
@@ -809,6 +832,7 @@ def build_aggregate_series(inst, matrix, runs, root, edition=None):
                                 "lab_failures_rerun": failures,
                                 "median": int(statistics.median_low(totals)), "min": totals[0], "max": totals[-1]},
                  "runs": [{"run": x["run"], "total": x["card"]["total"], "grade": x["card"]["grade"], "cost_usd": costs(x), "wall_minutes": times(x),
+                           "started": session_times(x["meta"])[0], "ended": session_times(x["meta"])[1],
                            "tokens": tokens_of(x["meta"])} for x in agent_runs]}
         block = agent_runs[0]["meta"].get("model") or {}
         entry["model"] = {k: block[k] for k in ("name", "id", "provider", "reasoning_effort", "client_mode") if block.get(k)}
@@ -1046,7 +1070,7 @@ def render_csvs(runs, data):
         e = entries[(r["edition"], r["instance"], r["agent"])]
         s = next(x for x in e["runs"] if x["run"] == r["run"])
         meta, model = r["meta"], r["meta"]["model"]
-        session, ct = meta.get("session") or {}, meta.get("cost_time") or {}
+        ct = meta.get("cost_time") or {}
         tokens, host = ct.get("tokens") or {}, meta.get("execution_host") or {}
         wall = wall_minutes(meta)
         counts = r["run"] == e["representative_run"]
@@ -1065,7 +1089,7 @@ def render_csvs(runs, data):
             "flaws_planted": len(s["flaws"]), "false_positives": s["false_positives"], "extra_findings": s["extra_findings"],
             "discovery_index": s["discovery_index"], "brier": s["brier"],
             "characterization_passed": s["characterization"]["passed"], "operator_replies": meta.get("operator_replies"),
-            "session_started": session.get("started"), "session_ended": session.get("ended"), "wall_minutes": wall,
+            "session_started": session_times(meta)[0], "session_ended": session_times(meta)[1], "wall_minutes": wall,
             "model_seconds": ct.get("elapsed_seconds"), "tokens_input": tokens.get("input"), "tokens_output": tokens.get("output"),
             "tokens_cache": tokens.get("cache"), "tokens_total": tokens.get("total"), "cost_usd": ct.get("usd_estimate"),
             "vcpus": host.get("vcpus"), "ram_gib": host.get("ram_gib"), "filed_on": meta.get("filed_on"),

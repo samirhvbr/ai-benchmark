@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.405`
+**Versão atual:** `0.2.406`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,27 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.406` — 2026-12-17 — Every published run carries when its session started and ended, on the lab's clock (UTC−3), next to how long it took
+
+On the owner's word of 2026-12-17 ("vamos registrar as datas das runs ... a data de quando foi feito o teste e quanto
+tempo levou"), every published run now says when it was made, next to how long it took:
+
+- `tools/export-results.py` writes `started` and `ended` on every run: on each line of `runs` in the three aggregate
+  instances (LEB-300-A, LEB-D-300-A, LEB-S-300-A) and on every LEB-100-A run in `results/results.json`. They are the
+  session's start and end as the run record keeps them, put on the lab's clock (UTC−3) to the second, the clock
+  `results/CSV.md` already names: some lab lanes record UTC (the D and S lanes), others UTC−3, so without this the same
+  hour would read two ways. `runs.csv` keeps its `session_started` and `session_ended` columns, now through the same
+  conversion (no value changes: every LEB-100-A record was already on UTC−3).
+- `scoring/publicacao-agregada.schema.json` accepts the two fields on each run, as a string with the UTC−3 offset or null.
+- The three published `aggregate.json` files gain the two fields on all 524 runs, read from the private run records: a
+  run got them only where its record gives the published total and session time, and all 524 did (LEB-300-A's dots.3
+  Note Preview run 1 comes from the record kept as run 2, as when it was published on 2026-11-19). No other value
+  changed; `results/results.json` gains the same 1,048 lines plus 392 for the 196 LEB-100-A runs.
+
+Nothing was missing: every published run already had its session start and end recorded, which is where its session
+time came from. Duration stays `wall_minutes` (a two-stage LEB-300-A run leaves out the operator's wait between the
+stages, so its `ended` minus `started` can be longer).
 
 ### `0.2.405` — 2026-12-16 — LEB-S-300-A brings NVIDIA Nemotron 3 Nano Omni to five runs: 122, 112, 95, 140 and 149, mean 124, Reprovada, 43rd of 45
 

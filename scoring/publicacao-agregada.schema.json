@@ -148,7 +148,7 @@
           },
           "runs": {
             "type": "array",
-            "description": "One line per run of the agent, by run number: its total, its cost, its session time and its tokens. The same numbers the score is the lower median of.",
+            "description": "One line per run of the agent, by run number: its total, its cost, its session time, when its session started and ended, and its tokens. The same numbers the score is the lower median of.",
             "minItems": 1,
             "maxItems": 6,
             "items": {
@@ -178,6 +178,22 @@
                     "number",
                     "null"
                   ]
+                },
+                "started": {
+                  "description": "When the run's session started, on the lab's clock (UTC−3), to the second: the date the run was made. Null when the run record lacks it.",
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}-03:00$"
+                },
+                "ended": {
+                  "description": "When the run's session ended, on the same clock.",
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}-03:00$"
                 },
                 "tokens": {
                   "description": "The client's own token counts of the run: input without the part served from the cache, output with the reasoning tokens, cache read plus written, and the total. Null when the run record lacks them.",
