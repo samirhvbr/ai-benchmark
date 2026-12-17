@@ -387,7 +387,7 @@ This instance is **active**. While it is, only the figures below are published: 
 | 5 | `claude-opus-5.5-xhigh` | **989** | 984 to 995 | Platinum | 845 | 100 | 45 | 5/5 (995 · 995 · 995 · 981 · 981) |
 | 6 | `claude-fable-5.2-xhigh` | **988** | 975 to 995 | Platinum | 780 | 100 | 36 | 4/5 (968 · 995 · 995 · 627 · 994) |
 | 7 | `claude-sonnet-5.5-xhigh` | **988** | 976 to 995 | Platinum | 844 | 100 | 44 | 5/5 (964 · 995 · 995 · 995 · 992) |
-| 8 | `deepseek-v4.1-flash-1017-max` | **987** | 976 to 992 | Platinum | 845 | 100 | 42 | 6/6 (991 · 993 · 992 · 992 · 961 · 992) |
+| 8 | `deepseek-v4.1-flash-1017-max` | **986** | 973 to 992 | Platinum | 844 | 100 | 42 | 5/5 (991 · 993 · 992 · 992 · 961) |
 | 9 | `claude-opus-5.5-high` | **984** | 972 to 994 | Platinum | 841 | 100 | 43 | 5/5 (994 · 977 · 963 · 992 · 994) |
 | 10 | `deepseek-v4.1-flash-1214-max` | **981** | 967 to 991 | Platinum | 839 | 100 | 42 | 5/5 (971 · 991 · 991 · 992 · 958) |
 | 11 | `deepseek-v4.1-flash-1017-high` | **969** | 950 to 985 | Platinum | 827 | 100 | 42 | 5/5 (959 · 936 · 981 · 979 · 992) |
@@ -443,7 +443,7 @@ Maximum per column: SEC 850 · COMP 100 · EXPL 50 → 1000. The estimate is the
 
 `claude-sonnet-5.5-xhigh`: completion 5 of 5 scheduled attempts; expected score per scheduled attempt 988.2 (975.8 to 995.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 995, lowest 964, highest 995.
 
-`deepseek-v4.1-flash-1017-max`: completion 6 of 6 scheduled attempts; expected score per scheduled attempt 986.8 (976.3 to 992.3); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 992, lowest 961, highest 993.
+`deepseek-v4.1-flash-1017-max`: completion 5 of 5 scheduled attempts; expected score per scheduled attempt 985.8 (973.4 to 992.4); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 992, lowest 961, highest 993.
 
 `claude-opus-5.5-high`: completion 5 of 5 scheduled attempts; expected score per scheduled attempt 984.0 (972.0 to 993.6); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 992, lowest 963, highest 994.
 

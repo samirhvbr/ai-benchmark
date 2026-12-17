@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.409`
+**Versão atual:** `0.2.410`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,16 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.410` — 2026-12-17 — LEB-S-300-A keeps DeepSeek V4.1 Flash 1017 at max to its five-run case, mean 986, Platinum, with run 6 in its details
+
+By the owner's decision of 2026-12-17 (PROTOCOL §4 item 6, design 6.3, 0.2.408), DeepSeek V4.1 Flash 1017 at `max` on
+LEB-S-300-A goes back to its case of five, the runs of 2026-11-05: 991, 993, 992, 992 and 961, mean 986 with a 95%
+interval of 973 to 992, Platinum (it was 987 with all six runs counted). Run 6 (992, 2026-10-30), which was its own entry
+until the merge of 2026-11-26, is now listed under `extra_runs` and enters no figure; its place in the ranking does not
+change. `archive-s-all.py` names the run with `--outside 6:beyond_case` (the archiver writes `outside-case.json`), and the
+hand reading in `comments.hand.json` is the generated five-run text, tightened to fit, with one sentence on run 6.
+`instances/LEB-S-300-A/README.md` says the same. No other entry changed.
 
 ### `0.2.409` — 2026-12-17 — LEB-D-300-A keeps DeepSeek V4.1 Flash 1017 at max to its five-run case, mean 538, Bronze, 31st of 67, with runs 6 to 8 in its details
 
