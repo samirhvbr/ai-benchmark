@@ -329,11 +329,14 @@ within the subagent).
 Five scheduled runs per case, all counted, with no early stop and no replacement outside the rule above. A configuration then has
 (systems × 5) attempts per track: 30 with 6 systems.
 
-The one exception is a merge. When two published entries turn out to be one model, the owner may have every run of both counted in
-one entry rather than drop any. The private archive then holds his decision (`runs-decided.json`: the count, who decided and why),
-the exporter refuses more runs than it names, and the entry's reading says so. DeepSeek V4.1 Flash 1017 at max on LEB-S-300-A has
-six runs this way (2026-11-26), and on LEB-D-300-A eight (2026-12-04): there the owner split two entries that mixed runs from before
-and after the 1017 release by date, and the later runs of one joined the five of the other.
+A run past the five never enters the case (the owner's decision of 2026-12-17). When two published entries turn out to be one model
+and are merged, the runs past the case of five are listed in the entry's details, with their dates, and enter no figure: not the
+estimate, the interval, the completion, the averages or the run count. The private archive names them with who decided and why
+(`outside-case.json`, kind `beyond_case`), the exporter publishes them under `extra_runs` and refuses a case of more than five, and
+the entry's reading says so. A revisit (PROTOCOL §4 item 6, kind `revisit`) is shown the same way. DeepSeek V4.1 Flash 1017 at max
+is the case: merged with all runs counted on LEB-S-300-A (six, 2026-11-26) and LEB-D-300-A (eight, 2026-12-04, where the owner split
+two entries that mixed runs from before and after the 1017 release by date), it keeps its five runs of 2026-11-05 in the case on both
+since 2026-12-17, and the merged runs are in its details.
 
 ## 7. Traceability
 

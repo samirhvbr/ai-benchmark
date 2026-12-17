@@ -165,10 +165,11 @@ initial model had done all the work. The record names no cause for the switch an
    and `ended`, on the lab's clock, UTC−3), so a configuration can be measured again later and the two times compared: a
    provider may change a model behind the same name, and a client its version. A revisit is **one** run of a configuration
    that already has a published case (the same model, effort and client), made from a list the owner gives each time. It is
-   published apart from the case, with its date, and never enters the score, the median, the interval or the run count of
-   item 4 (nor the case of five of the new series), so it is not the retry of item 3: the record shows it as revisited on
-   that date, with its total, next to the case it revisits. A revisit made on another client version says so. Its field in
-   the results and its line on the site are built with the first revisit.
+   shown in the entry's details only, with its date and total, and never enters the score, the median, the interval, the
+   averages or the run count of item 4 (nor the case of five of the new series), so it is not the retry of item 3. A
+   revisit made on another client version says so. A run past the case of a merged entry is shown the same way (design 6.3).
+   The private archive names such runs, with who decided and why, in `outside-case.json`; the aggregate publishes them
+   under `extra_runs`.
 
 ## 5. Pipeline de avaliação
 

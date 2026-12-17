@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.407`
+**Versão atual:** `0.2.408`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,26 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.408` — 2026-12-17 — Runs outside a case of five, a revisit or a run past a merged entry's five, are listed in the details and enter no figure
+
+The owner's decision of 2026-12-17: "Essas revisitadas podemos mostrar só nos detalhes, inclusive o deepseek que tem mais de
+5 deixamos o ultimo run só nos detalhes, não precisa fazer parte do calculo".
+
+- `tools/export-results.py`: a configuration of the new series may name runs outside its case in `outside-case.json`
+  (private archive: `{"entries": [{"runs", "kind", "decided_by", "reason"}]}`, kind `beyond_case` for a run past the five
+  of a merged entry, `revisit` for PROTOCOL §4 item 6). Those runs enter no figure (estimate, interval, completion,
+  statistics, averages, run count, package check) and are published under the agent's `extra_runs`, each with its kind,
+  date, duration, cost and tokens. The case itself may not exceed five runs. `runs-decided.json`, the merge rule until
+  today (every run counted), is refused with a message pointing to `outside-case.json`.
+- `scoring/publicacao-agregada.schema.json`: `extra_runs` (the run line plus `kind`), and `runs_count` now describes the case.
+- `docs/new-series-design.md` 6.3 and `protocol/PROTOCOL.md` §4 item 6 say a run past the case and a revisit are shown in
+  the details only.
+- `tests/test_agregado.py`: the runs-decided test becomes two, one for a run listed outside the case (and its who/why), one
+  for the old file being refused.
+
+No published aggregate changes by this version; DeepSeek V4.1 Flash 1017 at max moves to its five-run case on LEB-D-300-A
+and LEB-S-300-A in the next two.
 
 ### `0.2.407` — 2026-12-17 — PROTOCOL §4 defines a revisit: one dated run of a published configuration, from the owner's list, kept apart from the score
 

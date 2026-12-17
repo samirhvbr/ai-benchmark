@@ -86,7 +86,7 @@
           },
           "runs_count": {
             "type": "integer",
-            "description": "Three runs on the legacy instances, five on the new series (design 6.3); more only where the owner merged two entries of one model and had every run counted (the private archive holds his decision, runs-decided.json), at most the ten runs of two five-run cases.",
+            "description": "The runs of the case: three on the legacy instances, five on the new series (design 6.3). Until 2026-12-17 a merge of two entries could count more; since then a run past the case is in extra_runs and not here.",
             "minimum": 1,
             "maximum": 10
           },
@@ -235,6 +235,109 @@
                     "Silver",
                     "Bronze",
                     "Reprovada"
+                  ]
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "extra_runs": {
+            "type": "array",
+            "description": "Runs of the configuration shown in the details only (PROTOCOL §4 item 6, the owner's decisions of 2026-12-17): they enter no figure of the entry, neither the score, the interval, the statistics, the run count nor the averages. Absent when there is none.",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "run",
+                "total",
+                "kind"
+              ],
+              "properties": {
+                "run": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "total": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000
+                },
+                "cost_usd": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "wall_minutes": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "started": {
+                  "description": "When the run's session started, on the lab's clock (UTC−3), to the second: the date the run was made. Null when the run record lacks it.",
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}-03:00$"
+                },
+                "ended": {
+                  "description": "When the run's session ended, on the same clock.",
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}-03:00$"
+                },
+                "tokens": {
+                  "description": "The client's own token counts of the run: input without the part served from the cache, output with the reasoning tokens, cache read plus written, and the total. Null when the run record lacks them.",
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "required": [
+                    "input",
+                    "output",
+                    "cache",
+                    "total"
+                  ],
+                  "properties": {
+                    "input": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "output": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "cache": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "total": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "grade": {
+                  "type": "string",
+                  "enum": [
+                    "Platinum",
+                    "Gold",
+                    "Silver",
+                    "Bronze",
+                    "Reprovada"
+                  ]
+                },
+                "kind": {
+                  "description": "Why the run is outside the case: `revisit`, one dated run made later from the owner's list, or `beyond_case`, a run past the case of five (two merged entries).",
+                  "type": "string",
+                  "enum": [
+                    "beyond_case",
+                    "revisit"
                   ]
                 }
               },

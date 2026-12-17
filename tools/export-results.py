@@ -716,33 +716,52 @@ def track_weights(track):
     return load(path)["weights"]
 
 
-def series_runs_allowed(base, where):
-    """Five, or the count the owner decided for one configuration: a runs-decided.json in its archive folder, with runs above five,
-    decided_by and reason (design 6.3: two entries of one model merged, every run counted rather than one dropped)."""
-    path = os.path.join(base, where, "runs-decided.json")
+OUTSIDE_KINDS = ("beyond_case", "revisit")
+
+
+def outside_runs(base, where):
+    """{run: kind} for the runs of one configuration that are shown in the details only and enter no figure (PROTOCOL §4 item 6, the owner's
+    decisions of 2026-12-17), from outside-case.json in its archive folder: {"entries": [{"runs": [n, ...], "kind", "decided_by", "reason"}]}.
+    `revisit` is one dated run made later from the owner's list; `beyond_case` is a run past the case of five, such as those a merge of two
+    entries brought in (DeepSeek V4.1 Flash 1017 at max). A runs-decided.json (every run of a merge counted, the rule until 2026-12-17) is
+    refused: the folder has to say which runs leave the case."""
+    if os.path.exists(os.path.join(base, where, "runs-decided.json")):
+        sys.exit("[export] %s holds a runs-decided.json: since 2026-12-17 runs beyond the case of five are named in outside-case.json and shown "
+                 "in the details only (PROTOCOL §4 item 6)" % where)
+    path = os.path.join(base, where, "outside-case.json")
     if not os.path.exists(path):
-        return SERIES_RUNS
-    decided = load(path)
-    runs = decided.get("runs")
-    if not (isinstance(runs, int) and runs > SERIES_RUNS and str(decided.get("decided_by") or "").strip() and str(decided.get("reason") or "").strip()):
-        sys.exit("[export] %s: runs-decided.json needs runs above %d, decided_by and reason" % (where, SERIES_RUNS))
-    return runs
+        return {}
+    out = {}
+    for e in load(path).get("entries") or [None]:
+        if not (isinstance(e, dict) and isinstance(e.get("runs"), list) and e["runs"] and all(isinstance(n, int) and n > 0 for n in e["runs"])
+                and e.get("kind") in OUTSIDE_KINDS and str(e.get("decided_by") or "").strip() and str(e.get("reason") or "").strip()):
+            sys.exit("[export] %s: each entry of outside-case.json needs runs (run numbers), kind (%s), decided_by and reason"
+                     % (where, " or ".join(OUTSIDE_KINDS)))
+        for n in e["runs"]:
+            if n in out:
+                sys.exit("[export] %s: outside-case.json names run %d twice" % (where, n))
+            out[n] = e["kind"]
+    return out
 
 
-def check_series_runs(where, agent_runs, base):
-    """The scheduled runs of one configuration of the new series: numbered from 1 with no gap, except where a lab-failure-<n> folder holds
-    the number (an attempt the lab lost, rerun under design 6.2, never scored), at most five unless the owner decided more for it
-    (series_runs_allowed), and no two with the same report."""
+def check_series_runs(where, agent_runs, base, outside=None):
+    """The runs of one configuration of the new series: numbered from 1 with no gap, except where a lab-failure-<n> folder holds the number
+    (an attempt the lab lost, rerun under design 6.2, never scored), at most five scheduled runs in the case once the runs shown outside it
+    (outside_runs) are set apart, and no two with the same report."""
+    outside = outside or {}
     numbers = [x["run"] for x in agent_runs]
     failed = {int(m.group(1)) for m in (re.fullmatch(r"lab-failure-(\d+)", d) for d in os.listdir(os.path.join(base, where))) if m}
     expected = [n for n in range(1, len(numbers) + len(failed) + 1) if n not in failed]
     if numbers != expected:
         sys.exit("[export] %s has %s: runs are numbered run-1 to run-N with no gap, except where a lab-failure-<n> folder holds the number"
                  % (where, ", ".join("run-%d" % n for n in numbers)))
-    allowed = series_runs_allowed(base, where)
-    if len(numbers) > allowed:
-        sys.exit("[export] %s has %d runs; a case of the new series is %d scheduled runs (design 6.3)%s"
-                 % (where, len(numbers), SERIES_RUNS, "" if allowed == SERIES_RUNS else ", and the owner decided %d for it" % allowed))
+    missing = sorted(set(outside) - set(numbers))
+    if missing:
+        sys.exit("[export] %s: outside-case.json names %s, which the folder does not hold" % (where, ", ".join("run-%d" % n for n in missing)))
+    case = [n for n in numbers if n not in outside]
+    if len(case) > SERIES_RUNS:
+        sys.exit("[export] %s has %d runs in its case; a case of the new series is %d scheduled runs (design 6.3), and a run past them is named "
+                 "in outside-case.json" % (where, len(case), SERIES_RUNS))
     reports = {}
     for x in agent_runs:
         if x["meta"].get("run") != x["run"]:
@@ -781,7 +800,9 @@ def build_aggregate_series(inst, matrix, runs, root, edition=None):
         by_agent.setdefault(r["agent"], []).append(r)
     # The package is the one a configuration's runs received: the runs of one case share it, and two cases of the instance may differ (the first
     # case ran on the package of version 1.0, a later one on the package of 1.1, which differs from it in the lines that name the version).
+    outside_of = {agent: outside_runs(root, "%s/%s" % (inst.name, agent)) for agent in by_agent}
     for agent, agent_runs in by_agent.items():
+        agent_runs = [x for x in agent_runs if x["run"] not in outside_of[agent]]   # a revisit may run on a later package
         for r in agent_runs:
             if r["meta"].get("package_sha256") != agent_runs[0]["meta"].get("package_sha256"):
                 sys.exit("[export] %s/%s/run-%d: package_sha256 is %r, the first run of this agent says %r — runs of one case share it"
@@ -798,9 +819,18 @@ def build_aggregate_series(inst, matrix, runs, root, edition=None):
         values = [v for v in values if v is not None]
         return round(sum(values) / len(values), digits) if values else None
 
+    def run_line(x):
+        return {"run": x["run"], "total": x["card"]["total"], "grade": x["card"]["grade"], "cost_usd": costs(x), "wall_minutes": times(x),
+                "started": session_times(x["meta"])[0], "ended": session_times(x["meta"])[1], "tokens": tokens_of(x["meta"])}
+
+    times = lambda x: wall_minutes(x["meta"])  # noqa: E731
+    costs = lambda x: (x["meta"].get("cost_time") or {}).get("usd_estimate")  # noqa: E731
     agents = []
-    for agent, agent_runs in by_agent.items():
-        failures = check_series_runs("%s/%s" % (inst.name, agent), agent_runs, root)
+    for agent, all_runs in by_agent.items():
+        outside = outside_of[agent]
+        failures = check_series_runs("%s/%s" % (inst.name, agent), all_runs, root, outside)
+        # Every figure below is the case's: a run shown outside it (a revisit, or a run past the five) is listed in the details and nothing else.
+        agent_runs = [x for x in all_runs if x["run"] not in outside]
         attempts = [{"configuration": agent, "track": x["card"]["track"], "system": system, "run": x["run"],
                      "outcome": x["meta"].get("outcome") or x["card"].get("outcome") or "completed", "blocked_at": x["meta"].get("blocked_at"),
                      "score": x["card"]["total"]} for x in agent_runs]
@@ -813,8 +843,6 @@ def build_aggregate_series(inst, matrix, runs, root, edition=None):
         totals = sorted(x["card"]["total"] for x in agent_runs)
         score = int(round(quality["mean"]))
         cats = {c: [x["card"]["categories"][c]["score"] for x in agent_runs] for c in first["card"]["categories"]}
-        times = lambda x: wall_minutes(x["meta"])  # noqa: E731
-        costs = lambda x: (x["meta"].get("cost_time") or {}).get("usd_estimate")  # noqa: E731
         token_rows = [tokens_of(x["meta"]) for x in agent_runs]
         completion = rep["completion"]
         entry = {"agent": agent, "score": score, "grade": grade_of(score), "runs_count": len(agent_runs), "package_sha256": agent_runs[0]["meta"]["package_sha256"],
@@ -831,9 +859,10 @@ def build_aggregate_series(inst, matrix, runs, root, edition=None):
                                                                             "budget_exhausted", "switched")},
                                 "lab_failures_rerun": failures,
                                 "median": int(statistics.median_low(totals)), "min": totals[0], "max": totals[-1]},
-                 "runs": [{"run": x["run"], "total": x["card"]["total"], "grade": x["card"]["grade"], "cost_usd": costs(x), "wall_minutes": times(x),
-                           "started": session_times(x["meta"])[0], "ended": session_times(x["meta"])[1],
-                           "tokens": tokens_of(x["meta"])} for x in agent_runs]}
+                 "runs": [run_line(x) for x in agent_runs]}
+        extra = [dict(run_line(x), kind=outside[x["run"]]) for x in all_runs if x["run"] in outside]
+        if extra:
+            entry["extra_runs"] = extra
         block = agent_runs[0]["meta"].get("model") or {}
         entry["model"] = {k: block[k] for k in ("name", "id", "provider", "reasoning_effort", "client_mode") if block.get(k)}
         if agent in side["comments"]:

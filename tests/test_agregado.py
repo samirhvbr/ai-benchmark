@@ -438,25 +438,31 @@ class SeriesPublishing(unittest.TestCase):
         self.assertNotEqual(code, 0)
         self.assertIn("5 scheduled runs", err)
 
-    def test_a_sixth_run_needs_the_owners_decision_with_who_and_why(self):
+    def test_a_run_past_the_case_is_listed_outside_it_and_enters_no_figure(self):
         self.build(failed=())
         self.run_folder(2, 500)
-        decision = os.path.join(self.archive, "runs-decided.json")
-        write_json(decision, {"runs": 6, "decided_by": "the owner, in chat", "reason": ""})
+        outside = os.path.join(self.archive, "outside-case.json")
+        write_json(outside, {"entries": [{"runs": [6], "kind": "beyond_case", "decided_by": "the owner, in chat", "reason": ""}]})
         code, err = self.export("--publish-aggregate", self.INSTANCE)
         self.assertNotEqual(code, 0)
         self.assertIn("decided_by and reason", err)
-        write_json(decision, {"runs": 6, "decided_by": "the owner, in chat", "reason": "two entries of one model merged"})
-        self.run_folder(7, 500)
-        code, err = self.export("--publish-aggregate", self.INSTANCE)
-        self.assertNotEqual(code, 0)
-        self.assertIn("the owner decided 6", err)
-        shutil.rmtree(os.path.join(self.archive, "run-7"))
+        write_json(outside, {"entries": [{"runs": [6], "kind": "beyond_case", "decided_by": "the owner, in chat", "reason": "two entries of one model merged"}]})
         code, err = self.export("--publish-aggregate", self.INSTANCE)
         self.assertEqual(code, 0, err)
         agg = read_json(os.path.join(self.t, "results", "2026", self.INSTANCE, "aggregate.json"))
         self.assertEqual(validate(agg, read_json(os.path.join(ROOT, "scoring", "publicacao-agregada.schema.json"))), [])
-        self.assertEqual((agg["agents"][0]["runs_count"], agg["agents"][0]["statistics"]["scheduled"]), (6, 6))
+        entry = agg["agents"][0]
+        self.assertEqual((entry["runs_count"], entry["statistics"]["scheduled"]), (5, 5))
+        self.assertEqual([r["run"] for r in entry["runs"]], [1, 2, 3, 4, 5])
+        self.assertEqual([(r["run"], r["kind"]) for r in entry["extra_runs"]], [(6, "beyond_case")])
+
+    def test_the_old_every_run_counted_decision_is_refused(self):
+        self.build(failed=())
+        self.run_folder(2, 500)
+        write_json(os.path.join(self.archive, "runs-decided.json"), {"runs": 6, "decided_by": "the owner, in chat", "reason": "two entries of one model merged"})
+        code, err = self.export("--publish-aggregate", self.INSTANCE)
+        self.assertNotEqual(code, 0)
+        self.assertIn("outside-case.json", err)
 
     def test_the_same_report_filed_twice_is_one_delivery(self):
         self.build()
