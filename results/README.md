@@ -395,7 +395,7 @@ This instance is **active**. While it is, only the figures below are published: 
 | 13 | `xiaomi-mimo-v2.6-pro-high` | **969** | 969 to 969 | Platinum | 824 | 100 | 45 | 1/1 (969) |
 | 14 | `gpt-6-astra-xhigh` | **968** | 961 to 973 | Platinum | 824 | 100 | 43 | 5/5 (967 · 972 · 968 · 976 · 956) |
 | 15 | `xiaomi-mimo-v2.6-pro-ultraspeed-high` | **966** | 966 to 966 | Platinum | 824 | 100 | 42 | 1/1 (966) |
-| 16 | `grok-4.7-xhigh` | **961** | 961 to 961 | Platinum | 816 | 100 | 45 | 1/1 (961) |
+| 16 | `grok-4.7-xhigh` | **962** | 961 to 963 | Platinum | 715 | 100 | 29 | 2/3 (961 · 610 · 963) |
 | 17 | `minimax-m3-thinking` | **958** | 934 to 983 | Platinum | 816 | 100 | 42 | 5/5 (991 · 994 · 925 · 939 · 943) |
 | 18 | `gpt-6.1-sol-xhigh` | **954** | 947 to 960 | Platinum | 811 | 100 | 43 | 4/5 (944 · 954 · 962 · 956 · 956) |
 | 19 | `moonshot-kimi-k3-1-pro-max` | **954** | 954 to 954 | Platinum | 812 | 100 | 42 | 1/1 (954) |
@@ -459,7 +459,7 @@ Maximum per column: SEC 850 · COMP 100 · EXPL 50 → 1000. The estimate is the
 
 `xiaomi-mimo-v2.6-pro-ultraspeed-high`: completion 1 of 1 scheduled attempt; expected score per scheduled attempt 966.0 (966.0 to 966.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 966, lowest 966, highest 966.
 
-`grok-4.7-xhigh`: completion 1 of 1 scheduled attempt; expected score per scheduled attempt 961.0 (961.0 to 961.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 961, lowest 961, highest 961.
+`grok-4.7-xhigh`: completion 2 of 3 scheduled attempts; expected score per scheduled attempt 844.7 (610.0 to 963.0); blocked 1, budget exhausted 0, switched 0; lab failures rerun 0; median 961, lowest 610, highest 963.
 
 `minimax-m3-thinking`: completion 5 of 5 scheduled attempts; expected score per scheduled attempt 958.4 (934.2 to 983.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 943, lowest 925, highest 994.
 

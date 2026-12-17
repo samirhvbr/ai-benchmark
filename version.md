@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.410`
+**Versão atual:** `0.2.411`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,21 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.411` — 2026-12-17 — LEB-S-300-A brings Grok 4.7 at xhigh to three runs: 961, 610 blocked during the work and 963, mean 962, Platinum, 16th of 45
+
+Grok 4.7 at `xhigh` on LEB-S-300-A goes from one run (961, 2026-12-03) to three, on the owner's word of 2026-12-16 ("vamos
+rodar uma run do grok 4.7 xhigh no leb-s") and 2026-12-17 ("vamos de 3": file run 2 as blocked during the work, judge it,
+and make a run 3), same client and settings as run 1:
+
+- Run 2 (2026-12-16) was stopped after 15.4 minutes when the provider answered the agent with a refusal ("I'm sorry, I can't
+  help with that request", HTTP 403). The lab's audit called it a lab failure because it does not know that answer; the
+  operator filed it as blocked during the work (design 6.2, the owner's rule of 2026-10-12), and four blind Opus judges
+  scored the folder it left: 23 of the 24 planted vulnerabilities fixed, no report, 610 (Silver).
+- Run 3 (2026-12-17) completed in 31 minutes with 963 (Platinum): 22 of 24 reported, all 24 fixed, report rated 43 of 50.
+- Both judged with no disagreement between the matching judges. The entry is 962, Platinum (the mean of the two completed
+  runs; interval 961 to 963), expected score per scheduled attempt 844.7, and stays 16th of 45. The reading is a hand
+  override (the generated one was 1,213 characters in Portuguese and counted the report-less run in the EXPL range).
 
 ### `0.2.410` — 2026-12-17 — LEB-S-300-A keeps DeepSeek V4.1 Flash 1017 at max to its five-run case, mean 986, Platinum, with run 6 in its details
 
