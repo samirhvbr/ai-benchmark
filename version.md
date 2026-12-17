@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.406`
+**Versão atual:** `0.2.407`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,20 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.407` — 2026-12-17 — PROTOCOL §4 defines a revisit: one dated run of a published configuration, from the owner's list, kept apart from the score
+
+`protocol/PROTOCOL.md` §4 gains item 6, the owner's decision of 2026-12-17 ("quero fazer um outro teste, revisitar os
+testes de tempo em tempo", then, asked how: a separate dated round, a list he gives each time, one run per entry):
+
+- A revisit is one run of a configuration that already has a published case (the same model, effort and client), made
+  from a list the owner gives each time, to see whether the configuration still does what it did: a provider may change
+  a model behind the same name, and a client its version. It is possible to compare because every run now publishes
+  when its session started and ended (0.2.406).
+- It is published apart from the case, with its date, and never enters the score, the median, the interval or the run
+  count (PROTOCOL §4 item 4, or the new series' case of five), so it is not the selective retry of item 3. A revisit made
+  on another client version says so.
+- Its field in the results and its line on the site are built with the first revisit; none has been made yet.
 
 ### `0.2.406` — 2026-12-17 — Every published run carries when its session started and ended, on the lab's clock (UTC−3), next to how long it took
 
