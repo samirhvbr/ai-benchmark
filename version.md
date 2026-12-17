@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.408`
+**Versão atual:** `0.2.409`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,17 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.409` — 2026-12-17 — LEB-D-300-A keeps DeepSeek V4.1 Flash 1017 at max to its five-run case, mean 538, Bronze, 31st of 67, with runs 6 to 8 in its details
+
+By the owner's decision of 2026-12-17 (PROTOCOL §4 item 6, design 6.3, 0.2.408), DeepSeek V4.1 Flash 1017 at `max` on
+LEB-D-300-A goes back to its case of five, the runs of 2026-11-05: 566, 530, 519, 545 and 530, mean 538 with a 95% interval
+of 526 to 553, Bronze (it was 555 with all eight runs counted). Runs 6 to 8 (2026-10-18: 555, 597 and 596), which the
+owner's split of 2026-12-04 had brought from the DeepSeek V4.1 Flash at `max` entry, are now listed under `extra_runs` and
+enter no figure. The entry moves from 26th to 31st of 67; Claude Haiku 5.5 at `high`, GPT-6-sol at `xhigh`, Xiaomi MiMo V2.6
+Flash at `high`, DeepSeek V4.1 Flash 1017 at `high` and GPT-5.6-sol at `xhigh` each move up one place. The reading says
+the same; no other entry changed (exported from a stage tree that keeps Apodex 1.1 Mini's held run 5 out, as published).
+The private archive holds the decision in `outside-case.json`; its old `runs-decided.json` is kept outside the instance.
 
 ### `0.2.408` — 2026-12-17 — Runs outside a case of five, a revisit or a run past a merged entry's five, are listed in the details and enter no figure
 
