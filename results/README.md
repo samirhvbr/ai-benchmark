@@ -244,9 +244,9 @@ This instance is **active**. While it is, only the figures below are published: 
 Maximum per column: ARCH 283 · BUG 213 · PERF 213 · CLN 141 · COMP 100 · EXPL 50 → 1000. The estimate is the mean of the completed runs and the interval is a 95% percentile bootstrap over systems and runs
 (design section 9); with one system it reflects the variation among that system's runs only. The category columns are the runs' means, rounded.
 
-`claude-opus-5.6-xhigh`: completion 1 of 1 scheduled attempt; expected score per scheduled attempt 954.0 (954.0 to 954.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 954, lowest 954, highest 954.
+`claude-opus-5.6-xhigh`: completion 1 of 1 scheduled attempt; expected score per scheduled attempt 954.0 (954.0 to 954.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 2; median 954, lowest 954, highest 954.
 
-`claude-opus-5.6-medium`: completion 1 of 1 scheduled attempt; expected score per scheduled attempt 953.0 (953.0 to 953.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 953, lowest 953, highest 953.
+`claude-opus-5.6-medium`: completion 1 of 1 scheduled attempt; expected score per scheduled attempt 953.0 (953.0 to 953.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 3; median 953, lowest 953, highest 953.
 
 `gpt-6.3-astra-max`: completion 4 of 4 scheduled attempts; expected score per scheduled attempt 907.8 (892.5 to 925.2); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 902, lowest 887, highest 933.
 
@@ -260,13 +260,13 @@ Maximum per column: ARCH 283 · BUG 213 · PERF 213 · CLN 141 · COMP 100 · EX
 
 `claude-sonnet-5.5-max`: completion 5 of 5 scheduled attempts; expected score per scheduled attempt 825.6 (796.6 to 854.6); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 827, lowest 785, highest 874.
 
-`claude-sonnet-5.6-xhigh`: completion 1 of 1 scheduled attempt; expected score per scheduled attempt 825.0 (825.0 to 825.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 825, lowest 825, highest 825.
+`claude-sonnet-5.6-xhigh`: completion 1 of 1 scheduled attempt; expected score per scheduled attempt 825.0 (825.0 to 825.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 2; median 825, lowest 825, highest 825.
 
 `claude-sonnet-5.5-max-ultracode`: completion 1 of 5 scheduled attempts; expected score per scheduled attempt 659.8 (554.2 to 765.4); blocked 0, budget exhausted 4, switched 0; lab failures rerun 0; median 573, lowest 544, highest 815.
 
 `claude-sonnet-5.5-xhigh`: completion 5 of 5 scheduled attempts; expected score per scheduled attempt 785.2 (764.0 to 812.2); blocked 0, budget exhausted 0, switched 0; lab failures rerun 1; median 781, lowest 752, highest 836.
 
-`claude-sonnet-5.6-medium`: completion 1 of 1 scheduled attempt; expected score per scheduled attempt 749.0 (749.0 to 749.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 749, lowest 749, highest 749.
+`claude-sonnet-5.6-medium`: completion 1 of 1 scheduled attempt; expected score per scheduled attempt 749.0 (749.0 to 749.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 3; median 749, lowest 749, highest 749.
 
 `claude-fable-5.1-high`: completion 5 of 5 scheduled attempts; expected score per scheduled attempt 747.4 (718.2 to 774.6); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 763, lowest 699, highest 781.
 

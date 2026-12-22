@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.419`
+**Versão atual:** `0.2.420`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,11 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.420` — 2026-12-22 — LEB-D-300-A counts the ten Claude 5.6 attempts lost to the lab's context window fault: 2 at xhigh and 3 at medium for each model
+
+0.2.418 said in the readings that earlier attempts had been set aside and made again, and the statistics next to them still counted no attempt lost to the lab. They now count them: 2 for each model at
+`xhigh` and 3 at `medium`. As in every other case of the series, a lost attempt keeps its number, so the published runs are run 3 at `xhigh` and run 4 at `medium`. No score, rank or reading changes.
 
 ### `0.2.419` — 2026-12-22 — The design records how a model newer than the client gets its own context window: pinned as <id>[1m], and checked in the smoke before each case
 
