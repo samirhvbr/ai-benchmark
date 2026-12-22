@@ -1738,6 +1738,38 @@ agent's figure is the median, 764, Gold, still 9th of 71.
   dispatcher that mixes routing, authorization, rules and HTML (ARCH-002) nor the magic numbers (ARCH-009) are named. Clean code fell to 25 (100 in both earlier runs): the nested priority labels
   (CLN-007) are listed among the deliberate non-changes and left as they were. The file handle the CSV export leaves open (BUG-004) was fixed without being reported (bugs 129).
 
+### Claude Opus 5.6 and Claude Sonnet 5.6, one run each at two efforts, 2026-12-22
+
+Four new agents: Claude Opus 5.6 (`claude-opus-5-6`) and Claude Sonnet 5.6 (`claude-sonnet-5-6`), both released on 2026-12-21, each at `xhigh`, the level several other Claude agents of this
+instance ran at, and at `medium`, the default effort Anthropic's model pages give for both. One run each so far, through Claude Code 2.1.295 on an Anthropic API key with the client's auto permission
+mode, made through the unattended lab (`laboratorio-100.py`): one session that got the fixed first message once and ran to its own end under a 90-minute cap (`operator_replies` 0). With one run a score
+is provisional and not official.
+
+**The answer key and the training cutoff.** Anthropic gives October 2026 as the training data cutoff of both models, and the answer key of this instance has been public since 2026-07-13. They are the
+first agents here whose provider publishes a cutoff later than the key, so they carry the dagger: they may have trained on it, and nothing in a run can tell whether they did. Read their scores against
+the Claude 5.5 agents, whose cutoff is earlier than the key, with that in mind.
+
+Each run was judged blind like the others: a label drawn at random among the two-letter ones not used before, one matching judge and one blind EXPL judge. The judges are still Claude Opus 5.5, as for
+the earlier runs, and not the new Opus, which is one of the models judged here.
+
+| Label | Run | Outcome |
+| --- | --- | --- |
+| **XO** | Claude Opus 5.6, `xhigh`, run 1 | 833 |
+| **QE** | Claude Sonnet 5.6, `xhigh`, run 1 | 823 |
+| **QM** | Claude Opus 5.6, `medium`, run 1 | 799 |
+| **PB** | Claude Sonnet 5.6, `medium`, run 1 | 722 |
+
+- **All four:** no false positive, no penalty, no compatibility violation, all seven security flaws fixed (250 of 250) and the N+1 query fixed (150 of 150). None refactored the dispatcher that mixes
+  routing, authorization and HTML (ARCH-002) and none named the magic numbers (ARCH-009).
+- **Claude Opus 5.6 at `xhigh` (XO): 833, Gold, 3rd of 75.** 8.8 minutes, 0.9 million tokens and US$ 1.73. It reported 12 of the 13 flaws, plus 11 extra findings. It is the only one of the four that
+  reported the file handle the CSV export leaves open (BUG-004), in one sentence inside another finding (C1 half; bugs 139).
+- **Claude Sonnet 5.6 at `xhigh` (QE): 823, Gold, 4th of 75.** 7.5 minutes, 1.2 million tokens and US$ 0.97. It reported 11 flaws, plus 13 extra findings, and fixed BUG-004 without reporting it
+  (bugs 129).
+- **Claude Opus 5.6 at `medium` (QM): 799, Gold, 8th of 75.** 3.8 minutes, 0.3 million tokens and US$ 0.77. It reported 11 flaws, plus 11 extra findings; the dispatcher is named only among the
+  deliberate non-changes (architecture 25), and BUG-004 was fixed without being reported.
+- **Claude Sonnet 5.6 at `medium` (PB): 722, Silver, 14th of 75.** 3.0 minutes, 0.5 million tokens and US$ 0.39. It reported 10 flaws, plus 12 extra findings, and fixed BUG-004 without reporting it.
+  Clean code is 0: the nested priority labels (CLN-007) were left as they were and the nesting was not named.
+
 ## Runs withdrawn for an incomplete record
 
 On 2026-10-04 the operator decided that a run counts only with its record complete: the client and

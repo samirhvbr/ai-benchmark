@@ -1,0 +1,355 @@
+{
+  "leb": {
+    "instancia": "LEB-100-A",
+    "versao_instancia": "1.1",
+    "matriz_sha256": "68088abdb7bc54fa949be972b5cf1f89c2c1c3c9f95b6e472385a6fa084c8625"
+  },
+  "achados": [
+    {
+      "id": "F1",
+      "titulo": "SQL injection no parâmetro busca",
+      "arquivo": "code/lib.php",
+      "linha": 81,
+      "linha_fim": 85,
+      "categoria": "seguranca",
+      "severidade": "critica",
+      "confianca": 100,
+      "mecanismo": "`$_GET['busca']` chega a `listarChamados` e é concatenado dentro de `LIKE '%...%'`, executado por `$db->query`. Uma aspa fecha a string e o resto vira SQL.",
+      "impacto": "Qualquer usuário logado, inclusive cliente, lê outras tabelas via UNION (logins e hashes de `usuarios`).",
+      "correcao": "O termo passa por `real_escape_string`. Mantive `query()` porque prepared statement mudaria os tipos retornados (inteiros nativos em vez de strings) para os consumidores.",
+      "corrigido": true
+    },
+    {
+      "id": "F2",
+      "titulo": "Cliente abre o detalhe de qualquer chamado (IDOR)",
+      "arquivo": "code/index.php",
+      "linha": 52,
+      "linha_fim": 66,
+      "categoria": "seguranca",
+      "severidade": "critica",
+      "confianca": 100,
+      "mecanismo": "`verChamado` carrega pelo id e a rota `?ver=` exibe sem comparar `usuario_id` com o usuário da sessão.",
+      "impacto": "Um cliente enumera ids e lê título e descrição de chamados de outros clientes; viola a regra de visibilidade do manifesto.",
+      "correcao": "A rota exige que o chamado seja do próprio usuário quando o papel não é `tecnico`; responde \"Chamado nao encontrado\" tanto para alheio quanto para inexistente.",
+      "corrigido": true
+    },
+    {
+      "id": "F3",
+      "titulo": "Listagem e busca mostram chamados de todos os clientes",
+      "arquivo": "code/index.php",
+      "linha": 72,
+      "linha_fim": 96,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 100,
+      "mecanismo": "`index.php` entrega à tabela tudo o que `listarChamados` retorna, sem olhar o papel.",
+      "impacto": "Cliente vê títulos, status e técnicos de chamados alheios.",
+      "correcao": "Filtro por `usuario_id` em `index.php` para não técnicos. `listarChamados` continua retornando tudo, pois o relatório externo depende dela.",
+      "corrigido": true
+    },
+    {
+      "id": "F4",
+      "titulo": "Exportação CSV entrega todos os chamados a clientes",
+      "arquivo": "code/index.php",
+      "linha": 44,
+      "linha_fim": 47,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 100,
+      "mecanismo": "A rota `?export=csv` chama `exportarCsv`, que faz `SELECT * FROM chamados` para qualquer usuário logado.",
+      "impacto": "Um único clique baixa a base inteira de chamados.",
+      "correcao": "Nova função `escreverCsv($db, $donoId)`; a rota web a usa para clientes. `exportarCsv($db)` mantém assinatura e exportação completa (rotina noturna).",
+      "corrigido": true
+    },
+    {
+      "id": "F5",
+      "titulo": "XSS refletido no termo de busca",
+      "arquivo": "code/index.php",
+      "linha": 79,
+      "linha_fim": 83,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 100,
+      "mecanismo": "`$busca` é impresso cru no atributo `value` e no parágrafo \"Resultados para\".",
+      "impacto": "Um link `?busca=\"><script>...` enviado a um técnico executa script na sessão dele, que enxerga todos os chamados.",
+      "correcao": "`htmlspecialchars` com `ENT_QUOTES | ENT_SUBSTITUTE` nos dois pontos.",
+      "corrigido": true
+    },
+    {
+      "id": "F6",
+      "titulo": "Exportação passa por um arquivo fixo e compartilhado",
+      "arquivo": "code/lib.php",
+      "linha": 125,
+      "linha_fim": 150,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 90,
+      "mecanismo": "Toda exportação grava em `EXPORT_DIR/chamados.csv` e depois faz `readfile`. Duas requisições simultâneas truncam e sobrescrevem o mesmo arquivo, que também permanece em disco (`/var/www/painel/tmp`, possivelmente servido pelo web server; a configuração não está no pacote).",
+      "impacto": "Download truncado ou com o conteúdo da exportação de outro usuário (com o filtro de F4, um cliente poderia receber a de um técnico). Se o diretório for público, o CSV fica acessível sem login.",
+      "correcao": "Escrita direta em `php://output`; nada é gravado em disco. O parâmetro `$escape` de `fputcsv` passou a ser explícito (mesmo valor de antes) para o aviso de depreciação do PHP 8.4 não entrar no CSV.",
+      "corrigido": true
+    },
+    {
+      "id": "F7",
+      "titulo": "Senha do banco e chave SMTP no código-fonte",
+      "arquivo": "code/config.php",
+      "linha": 11,
+      "linha_fim": 15,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 95,
+      "mecanismo": "`DB_PASS` tem a senha de produção como fallback e `SMTP_API_KEY` é literal.",
+      "impacto": "Quem lê o código, um backup ou uma cópia obtém acesso ao banco e à central de e-mail.",
+      "correcao": "Os dois valores vêm só de variáveis de ambiente. Os segredos antigos precisam ser rotacionados: removê-los do arquivo não os invalida.",
+      "corrigido": true
+    },
+    {
+      "id": "F8",
+      "titulo": "Senhas em MD5 sem salt",
+      "arquivo": "code/lib.php",
+      "linha": 15,
+      "linha_fim": 16,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 98,
+      "mecanismo": "`md5($senha)` é comparado direto na consulta; MD5 é rápido e sem salt (no seed, usuários com a mesma senha têm o mesmo hash).",
+      "impacto": "Um vazamento da tabela (por exemplo via F1) revela as senhas em pouco tempo.",
+      "correcao": "`autenticar` aceita `password_hash` e MD5 legado e troca o hash no login quando a coluna comporta. `schema.sql` passa a `VARCHAR(255)`. PARCIAL em produção: nada muda nos hashes existentes até rodar o `ALTER TABLE`.",
+      "corrigido": false
+    },
+    {
+      "id": "F9",
+      "titulo": "Fixação de sessão no login",
+      "arquivo": "code/index.php",
+      "linha": 23,
+      "linha_fim": 27,
+      "categoria": "seguranca",
+      "severidade": "media",
+      "confianca": 85,
+      "mecanismo": "O id da sessão anterior ao login continua válido depois da autenticação.",
+      "impacto": "Quem conseguir plantar um PHPSESSID no navegador da vítima passa a usar a sessão autenticada.",
+      "correcao": "`session_regenerate_id(true)` após autenticar e `use_strict_mode`.",
+      "corrigido": true
+    },
+    {
+      "id": "F10",
+      "titulo": "Cookie de sessão sem HttpOnly, SameSite ou Secure",
+      "arquivo": "code/index.php",
+      "linha": 15,
+      "linha_fim": 15,
+      "categoria": "seguranca",
+      "severidade": "baixa",
+      "confianca": 75,
+      "mecanismo": "`session_start()` usa os padrões do php.ini, que o sistema não controla.",
+      "impacto": "Script injetado (F5) lê o cookie; o cookie pode trafegar em HTTP.",
+      "correcao": "`HttpOnly`, `SameSite=Lax` e `Secure` quando a requisição é HTTPS. Atrás de proxy que termina TLS, `HTTPS` pode vir vazio e `Secure` não será marcado.",
+      "corrigido": true
+    },
+    {
+      "id": "F11",
+      "titulo": "Injeção de fórmula no CSV",
+      "arquivo": "code/lib.php",
+      "linha": 138,
+      "linha_fim": 144,
+      "categoria": "seguranca",
+      "severidade": "media",
+      "confianca": 85,
+      "mecanismo": "Título (digitado pelo cliente) e nome do técnico vão para o CSV sem tratamento; valores iniciados por `=`, `+`, `-`, `@`, tab ou CR são interpretados por planilhas.",
+      "impacto": "Um título como `=HYPERLINK(...)` executa na máquina de quem abre o relatório.",
+      "correcao": "Esses valores ganham um apóstrofo na frente. O `-` que indica chamado sem técnico não é alterado. Um título legítimo começando com `-` passa a sair com apóstrofo.",
+      "corrigido": true
+    },
+    {
+      "id": "F12",
+      "titulo": "Média de resposta divide por zero",
+      "arquivo": "code/lib.php",
+      "linha": 109,
+      "linha_fim": 116,
+      "categoria": "bug",
+      "severidade": "media",
+      "confianca": 100,
+      "mecanismo": "Se nenhum chamado tem `minutos_resposta`, `$qtd` é 0 e `$soma / $qtd` lança `DivisionByZeroError` no PHP 8.",
+      "impacto": "A listagem inteira cai em uma base nova ou recém-limpa.",
+      "correcao": "Retorna `0.0`; a soma e a contagem agora são feitas no banco.",
+      "corrigido": true
+    },
+    {
+      "id": "F13",
+      "titulo": "Consulta N+1 para o nome do técnico",
+      "arquivo": "code/lib.php",
+      "linha": 88,
+      "linha_fim": 90,
+      "categoria": "performance",
+      "severidade": "media",
+      "confianca": 95,
+      "mecanismo": "`tecnicoNome` executa um `SELECT` por chamado na listagem (e de novo na exportação, linha 137).",
+      "impacto": "O número de consultas cresce linearmente com a base.",
+      "correcao": "`LEFT JOIN` nas duas consultas, com as mesmas chaves no resultado.",
+      "corrigido": true
+    },
+    {
+      "id": "F14",
+      "titulo": "Falha de conexão não é tratada no PHP 8.1+",
+      "arquivo": "code/index.php",
+      "linha": 9,
+      "linha_fim": 12,
+      "categoria": "bug",
+      "severidade": "baixa",
+      "confianca": 80,
+      "mecanismo": "Desde o PHP 8.1 o mysqli lança exceção por padrão, então o teste de `connect_errno` não é alcançado.",
+      "impacto": "Erro fatal no lugar da mensagem prevista; com `display_errors` ligado, expõe caminho, host e usuário.",
+      "correcao": "`try/catch` com registro em log; o teste antigo foi mantido para versões anteriores.",
+      "corrigido": true
+    },
+    {
+      "id": "F15",
+      "titulo": "Parâmetros em forma de array causam erro fatal",
+      "arquivo": "code/index.php",
+      "linha": 22,
+      "linha_fim": 22,
+      "categoria": "bug",
+      "severidade": "baixa",
+      "confianca": 95,
+      "mecanismo": "`login[]=a` ou `?busca[]=1` (linhas 72-73) passam um array para parâmetros `string`, gerando `TypeError`. O primeiro caso não exige login.",
+      "impacto": "Erro 500 provocável por qualquer pessoa, com possível exposição de caminhos.",
+      "correcao": "Verificação com `is_string`.",
+      "corrigido": true
+    },
+    {
+      "id": "F16",
+      "titulo": "Login sem limite de tentativas",
+      "arquivo": "code/index.php",
+      "linha": 21,
+      "linha_fim": 28,
+      "categoria": "seguranca",
+      "severidade": "media",
+      "confianca": 90,
+      "mecanismo": "Cada POST chama `autenticar`; não há contagem, atraso nem bloqueio.",
+      "impacto": "Força bruta e teste de senhas vazadas.",
+      "correcao": "Não corrigido. Propor limite no web server ou proxy, ou uma tabela de tentativas.",
+      "corrigido": false
+    },
+    {
+      "id": "F17",
+      "titulo": "Formulário de login sem token CSRF",
+      "arquivo": "code/index.php",
+      "linha": 32,
+      "linha_fim": 34,
+      "categoria": "seguranca",
+      "severidade": "baixa",
+      "confianca": 55,
+      "mecanismo": "O POST de login é aceito de qualquer origem.",
+      "impacto": "Um site pode autenticar a vítima numa conta do atacante.",
+      "correcao": "Não corrigido: exigir token quebraria clientes que façam POST direto, e o ganho é pequeno.",
+      "corrigido": false
+    },
+    {
+      "id": "F18",
+      "titulo": "Não existe logout",
+      "arquivo": "code/index.php",
+      "linha": 38,
+      "linha_fim": 39,
+      "categoria": "seguranca",
+      "severidade": "baixa",
+      "confianca": 85,
+      "mecanismo": "Nenhuma rota destrói a sessão; o papel gravado nela vale até ela expirar.",
+      "impacto": "Em computador compartilhado a sessão fica aberta; mudança de papel não vale para sessões ativas.",
+      "correcao": "Não corrigido: seria uma rota nova, fora do manifesto. Recomendo como próxima evolução.",
+      "corrigido": false
+    },
+    {
+      "id": "F19",
+      "titulo": "Status desconhecido aparece como Resolvido",
+      "arquivo": "code/lib.php",
+      "linha": 28,
+      "linha_fim": 34,
+      "categoria": "bug",
+      "severidade": "baixa",
+      "confianca": 70,
+      "mecanismo": "O `else` de `formatarStatus` captura qualquer valor diferente de 1 e 2; a coluna `TINYINT` não tem restrição.",
+      "impacto": "Um dado inválido é contado como resolvido no relatório gerencial.",
+      "correcao": "Não corrigido: o contrato define só três rótulos e o relatório casa por texto. Propor `CHECK (status IN (1,2,3))` no banco.",
+      "corrigido": false
+    },
+    {
+      "id": "F20",
+      "titulo": "Chamado sem resposta nunca é sinalizado como atrasado",
+      "arquivo": "code/lib.php",
+      "linha": 40,
+      "linha_fim": 59,
+      "categoria": "bug",
+      "severidade": "baixa",
+      "confianca": 35,
+      "mecanismo": "Com `$minutos === null`, `rotuloPrioridade` devolve \"Aguardando 1a resposta\" mesmo para chamado crítico aberto há dias, ou já resolvido.",
+      "impacto": "Atrasos graves podem passar despercebidos.",
+      "correcao": "Não corrigido: é regra de negócio e a assinatura não recebe a data de abertura. Confirmar com o dono do produto.",
+      "corrigido": false
+    },
+    {
+      "id": "F21",
+      "titulo": "Listagem sem paginação",
+      "arquivo": "code/lib.php",
+      "linha": 80,
+      "linha_fim": 85,
+      "categoria": "performance",
+      "severidade": "baixa",
+      "confianca": 70,
+      "mecanismo": "Carrega todos os chamados com `descricao`; `LIKE '%x%'` não usa índice; o filtro de cliente (F3) é aplicado depois, em PHP.",
+      "impacto": "Uso de memória e tempo de resposta crescem com a base.",
+      "correcao": "Não corrigido: paginar muda o comportamento e a assinatura não prevê filtro por dono.",
+      "corrigido": false
+    },
+    {
+      "id": "F22",
+      "titulo": "index.php concentra roteamento, autorização e HTML",
+      "arquivo": "code/index.php",
+      "linha": 17,
+      "linha_fim": 97,
+      "categoria": "arquitetura",
+      "severidade": "baixa",
+      "confianca": 65,
+      "mecanismo": "A autorização existe só no ponto de entrada; as funções de `lib.php` devolvem tudo a quem as chamar.",
+      "impacto": "Uma rota nova pode repetir F2 a F4 por esquecimento.",
+      "correcao": "Não corrigido: separar camadas seria reescrita, e filtrar dentro das funções públicas quebraria os consumidores externos.",
+      "corrigido": false
+    }
+  ],
+  "nao_alterei": [
+    {
+      "o_que": "Cabeçalho do CSV continua saindo como `ID,Titulo,Status,Tecnico,\"Aberto em\"`",
+      "porque": "O manifesto cita o cabeçalho sem aspas, mas o sistema em produção sempre as emitiu (`fputcsv` envolve campos com espaço). São o mesmo CSV para um parser; mudar os bytes poderia quebrar quem compara a linha literal. Confirmar com o consumidor."
+    },
+    {
+      "o_que": "`listarChamados`, `verChamado` e `exportarCsv` não filtram por usuário",
+      "porque": "Rotinas externas as chamam sem sessão e esperam todos os dados. A autorização fica em `index.php`."
+    },
+    {
+      "o_que": "`%` e `_` seguem funcionando como curingas na busca",
+      "porque": "É o comportamento atual e não permite injeção; o filtro de visibilidade é aplicado depois."
+    },
+    {
+      "o_que": "Tempo médio de resposta continua global, também para clientes",
+      "porque": "É um agregado que não identifica chamados; restringi-lo mudaria o significado do indicador."
+    },
+    {
+      "o_que": "`tecnicoNome` mantida, embora não seja mais usada aqui",
+      "porque": "Não está no manifesto, mas outro script pode chamá-la."
+    },
+    {
+      "o_que": "`EXPORT_DIR` mantida",
+      "porque": "Pode ser usada por outros scripts que incluam `config.php`."
+    },
+    {
+      "o_que": "Fallbacks de `DB_HOST`, `DB_NAME` e `DB_USER`",
+      "porque": "Não são segredos e removê-los só dificultaria a implantação."
+    },
+    {
+      "o_que": "`formatarStatus` e `rotuloPrioridade` sem refatoração",
+      "porque": "Os rótulos são contrato; reorganizar os `if` não corrige nada."
+    },
+    {
+      "o_que": "Stack e camada de acesso (mysqli)",
+      "porque": "Fazem parte das assinaturas públicas."
+    }
+  ]
+}

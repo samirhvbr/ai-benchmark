@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.414`
+**Versão atual:** `0.2.415`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,18 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.415` — 2026-12-22 — LEB-100-A adds Claude Opus 5.6 and Claude Sonnet 5.6 at xhigh and medium, one run each: 833, 823, 799 and 722, provisional
+
+Four new agents, one run each, so all four scores are provisional: Claude Opus 5.6 and Claude Sonnet 5.6 (released 2026-12-21) at `xhigh` and at `medium`, their default effort. Made on 2026-12-22
+through the unattended lab with Claude Code 2.1.295.
+
+- Claude Opus 5.6: 833 at `xhigh` (Gold, 3rd of 75) and 799 at `medium` (Gold, 8th).
+- Claude Sonnet 5.6: 823 at `xhigh` (Gold, 4th) and 722 at `medium` (Silver, 14th).
+- All four fixed the seven security flaws, with no false positive, penalty or compatibility violation; none refactored the dispatcher or named the magic numbers.
+- They are the first agents of this instance whose provider publishes a training cutoff (October 2026) later than the public answer key (2026-07-13), so they carry the dagger: they may have trained on it.
+- Judged blind by Claude Opus 5.5, the judge of the earlier runs, not by the new Opus.
+- `tests/test_saturacao.py` follows the data: 75 agents and 201 runs, and the rates that move with them.
 
 ### `0.2.414` — 2026-12-22 — docs/model-safeguards.md records the December attempts of Claude Fable 5.1: three of four delivered, one stopped at the start
 

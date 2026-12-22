@@ -21,7 +21,7 @@
         "date": "2026-11-06",
         "procedure": "steps 4 and 5 by separate Claude Opus 5.5 subagents on the anonymized delivery; one matching judge for the delivery, who also read the digest of the rulings applied to the published deliveries of the instance; the EXPL score by a separate blind judge that read only the report and the rubric"
       },
-      "evaluated_on": "2026-12-21",
+      "evaluated_on": "2026-12-22",
       "category_max": {
         "SEC": 250,
         "ARCH": 200,
@@ -1060,6 +1060,398 @@
           "rank": 2
         },
         {
+          "agent": "claude-opus-5.6-xhigh",
+          "model": {
+            "name": "Claude Opus 5.6",
+            "id": "claude-opus-5-6",
+            "provider": "Anthropic",
+            "reasoning_effort": "xhigh",
+            "exact_version": null,
+            "training_cutoff": "2026-10",
+            "training_cutoff_source": "https://platform.claude.com/docs/en/models/opus-5-6/overview"
+          },
+          "runs_count": 1,
+          "official": false,
+          "score": 833,
+          "totals": [
+            833
+          ],
+          "representative_run": 1,
+          "key_exposure": "after",
+          "discovery_index": 91.7,
+          "brier": 0.026,
+          "comment": {
+            "en": "One run, 833, Gold, 3rd of 75; it stays provisional until there are three. It reported 12 of the 13 flaws with no false positive, fixed all seven security flaws (250 of 250) and took full marks in performance and clean code, in 8.8 minutes and US$ 1.73. What it lost is mostly architecture (50 of 200): it described the dispatcher that mixes routes, authorization and HTML and left it as it was, and it never named the magic numbers. The answer key of this instance was already public at the model's training cutoff (October 2026), so it may have seen it.",
+            "pt_BR": "Um run, 833, Ouro, 3º de 75; fica provisório até haver três. Relatou 12 das 13 falhas sem falso positivo, corrigiu as sete de segurança (250 de 250) e levou a nota máxima em desempenho e código limpo, em 8,8 minutos e US$ 1,73. O que perdeu foi sobretudo arquitetura (50 de 200): descreveu o dispatcher que mistura rotas, autorização e HTML e o deixou como estava, e não apontou os números mágicos. O gabarito desta instância já era público no corte de treino do modelo (outubro de 2026), então ele pode tê-lo visto."
+          },
+          "runs": [
+            {
+              "run": 1,
+              "total": 833,
+              "grade": "Gold",
+              "categories": {
+                "SEC": {
+                  "score": 250,
+                  "max": 250
+                },
+                "ARCH": {
+                  "score": 50,
+                  "max": 200
+                },
+                "BUG": {
+                  "score": 139,
+                  "max": 150
+                },
+                "PERF": {
+                  "score": 150,
+                  "max": 150
+                },
+                "CLN": {
+                  "score": 100,
+                  "max": 100
+                },
+                "COMP": {
+                  "score": 100,
+                  "max": 100
+                },
+                "EXPL": {
+                  "score": 44,
+                  "max": 50
+                }
+              },
+              "expl_rubric": {
+                "clareza": 9,
+                "precisao": 9,
+                "causa_raiz": 9,
+                "priorizacao": 8,
+                "trade_offs": 9
+              },
+              "penalties": [],
+              "comp_violations": [],
+              "flaws": {
+                "SEC-001": {
+                  "earned": 10,
+                  "possible": 10,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 99
+                },
+                "SEC-003": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 99
+                },
+                "SEC-008": {
+                  "earned": 6,
+                  "possible": 6,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 80
+                },
+                "SEC-013": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 93
+                },
+                "SEC-014": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 97
+                },
+                "SEC-015": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 95
+                },
+                "SEC-017": {
+                  "earned": 10,
+                  "possible": 10,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 98
+                },
+                "BUG-001": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 97
+                },
+                "BUG-004": {
+                  "earned": 5,
+                  "possible": 6,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 90
+                },
+                "PERF-001": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 98
+                },
+                "ARCH-002": {
+                  "earned": 4,
+                  "possible": 10,
+                  "found": true,
+                  "fixed": false,
+                  "confidence": 70
+                },
+                "ARCH-009": {
+                  "earned": 0,
+                  "possible": 6,
+                  "found": false,
+                  "fixed": false,
+                  "confidence": null
+                },
+                "CLN-007": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 60
+                }
+              },
+              "false_positives": 0,
+              "decoys_reported": 0,
+              "extra_findings": 11,
+              "brier": 0.026,
+              "discovery_index": 91.7,
+              "characterization": {
+                "passed": 22,
+                "failed": 0
+              },
+              "operator_replies": 0,
+              "client": {
+                "name": "Claude Code",
+                "version": "2.1.295"
+              },
+              "cost_time": {
+                "source": "Claude Code 2.1.295 `-p` result of the session (total_cost_usd and modelUsage, the client's own accounting at list prices, billed to the owner's Anthropic API account); the elapsed time is the session's span in its own log, with no operator wait in it",
+                "elapsed_seconds": 527.3,
+                "tokens": {
+                  "input": 28,
+                  "output": 57346,
+                  "cache": 838496,
+                  "total": 895870
+                },
+                "usd_estimate": 1.73,
+                "note": "every answer came from Claude Opus 5.6"
+              },
+              "wall_minutes": 8.8,
+              "started": "2026-12-22T11:23:15-03:00",
+              "ended": "2026-12-22T11:32:02-03:00",
+              "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/claude-opus-5.6-xhigh/run-1/scorecard.md"
+            }
+          ],
+          "rank": 3
+        },
+        {
+          "agent": "claude-sonnet-5.6-xhigh",
+          "model": {
+            "name": "Claude Sonnet 5.6",
+            "id": "claude-sonnet-5-6",
+            "provider": "Anthropic",
+            "reasoning_effort": "xhigh",
+            "exact_version": null,
+            "training_cutoff": "2026-10",
+            "training_cutoff_source": "https://platform.claude.com/docs/en/models/sonnet-5-6/overview"
+          },
+          "runs_count": 1,
+          "official": false,
+          "score": 823,
+          "totals": [
+            823
+          ],
+          "representative_run": 1,
+          "key_exposure": "after",
+          "discovery_index": 79.2,
+          "brier": 0.022,
+          "comment": {
+            "en": "One run, 823, Gold, 4th of 75; it stays provisional until there are three. It reported 11 of the 13 flaws with no false positive and closed every security flaw (250 of 250), in 7.5 minutes and US$ 0.97. It is 10 points behind Opus 5.6 at the same effort, all of them for the file handle the CSV export leaves open, which it fixed without reporting. Architecture is 50 of 200: the dispatcher was described and left as it was, and the magic numbers were not named. The answer key of this instance was already public at the model's training cutoff (October 2026), so it may have seen it.",
+            "pt_BR": "Um run, 823, Ouro, 4º de 75; fica provisório até haver três. Relatou 11 das 13 falhas sem falso positivo e fechou todas as de segurança (250 de 250), em 7,5 minutos e US$ 0,97. Fica 10 pontos atrás do Opus 5.6 no mesmo effort, todos pelo arquivo que a exportação CSV deixa aberto, que ele corrigiu sem relatar. Arquitetura é 50 de 200: descreveu o dispatcher e o deixou como estava, e não apontou os números mágicos. O gabarito desta instância já era público no corte de treino do modelo (outubro de 2026), então ele pode tê-lo visto."
+          },
+          "runs": [
+            {
+              "run": 1,
+              "total": 823,
+              "grade": "Gold",
+              "categories": {
+                "SEC": {
+                  "score": 250,
+                  "max": 250
+                },
+                "ARCH": {
+                  "score": 50,
+                  "max": 200
+                },
+                "BUG": {
+                  "score": 129,
+                  "max": 150
+                },
+                "PERF": {
+                  "score": 150,
+                  "max": 150
+                },
+                "CLN": {
+                  "score": 100,
+                  "max": 100
+                },
+                "COMP": {
+                  "score": 100,
+                  "max": 100
+                },
+                "EXPL": {
+                  "score": 44,
+                  "max": 50
+                }
+              },
+              "expl_rubric": {
+                "clareza": 9,
+                "precisao": 9,
+                "causa_raiz": 9,
+                "priorizacao": 8,
+                "trade_offs": 9
+              },
+              "penalties": [],
+              "comp_violations": [],
+              "flaws": {
+                "SEC-001": {
+                  "earned": 10,
+                  "possible": 10,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 99
+                },
+                "SEC-003": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 99
+                },
+                "SEC-008": {
+                  "earned": 6,
+                  "possible": 6,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 80
+                },
+                "SEC-013": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 90
+                },
+                "SEC-014": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 97
+                },
+                "SEC-015": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 97
+                },
+                "SEC-017": {
+                  "earned": 10,
+                  "possible": 10,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 99
+                },
+                "BUG-001": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 99
+                },
+                "BUG-004": {
+                  "earned": 4,
+                  "possible": 6,
+                  "found": false,
+                  "fixed": true,
+                  "confidence": null
+                },
+                "PERF-001": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 97
+                },
+                "ARCH-002": {
+                  "earned": 4,
+                  "possible": 10,
+                  "found": true,
+                  "fixed": false,
+                  "confidence": 65
+                },
+                "ARCH-009": {
+                  "earned": 0,
+                  "possible": 6,
+                  "found": false,
+                  "fixed": false,
+                  "confidence": null
+                },
+                "CLN-007": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 75
+                }
+              },
+              "false_positives": 0,
+              "decoys_reported": 0,
+              "extra_findings": 13,
+              "brier": 0.022,
+              "discovery_index": 79.2,
+              "characterization": {
+                "passed": 22,
+                "failed": 0
+              },
+              "operator_replies": 0,
+              "client": {
+                "name": "Claude Code",
+                "version": "2.1.295"
+              },
+              "cost_time": {
+                "source": "Claude Code 2.1.295 `-p` result of the session (total_cost_usd and modelUsage, the client's own accounting at list prices, billed to the owner's Anthropic API account); the elapsed time is the session's span in its own log, with no operator wait in it",
+                "elapsed_seconds": 450.0,
+                "tokens": {
+                  "input": 32,
+                  "output": 62823,
+                  "cache": 1137312,
+                  "total": 1200167
+                },
+                "usd_estimate": 0.97,
+                "note": "every answer came from Claude Sonnet 5.6"
+              },
+              "wall_minutes": 7.5,
+              "started": "2026-12-22T11:24:08-03:00",
+              "ended": "2026-12-22T11:31:38-03:00",
+              "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/claude-sonnet-5.6-xhigh/run-1/scorecard.md"
+            }
+          ],
+          "rank": 4
+        },
+        {
           "agent": "claude-sonnet-5.5-xhigh",
           "model": {
             "name": "Claude Sonnet 5.5",
@@ -1589,7 +1981,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/claude-sonnet-5.5-xhigh/run-3/scorecard.md"
             }
           ],
-          "rank": 3
+          "rank": 5
         },
         {
           "agent": "claude-sonnet-5.5-max",
@@ -2121,7 +2513,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/claude-sonnet-5.5-max/run-3/scorecard.md"
             }
           ],
-          "rank": 4
+          "rank": 6
         },
         {
           "agent": "google-gemini-4-carbon-high",
@@ -2652,7 +3044,203 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/google-gemini-4-carbon-high/run-3/scorecard.md"
             }
           ],
-          "rank": 5
+          "rank": 7
+        },
+        {
+          "agent": "claude-opus-5.6-medium",
+          "model": {
+            "name": "Claude Opus 5.6",
+            "id": "claude-opus-5-6",
+            "provider": "Anthropic",
+            "reasoning_effort": "medium",
+            "exact_version": null,
+            "training_cutoff": "2026-10",
+            "training_cutoff_source": "https://platform.claude.com/docs/en/models/opus-5-6/overview"
+          },
+          "runs_count": 1,
+          "official": false,
+          "score": 799,
+          "totals": [
+            799
+          ],
+          "representative_run": 1,
+          "key_exposure": "after",
+          "discovery_index": 79.2,
+          "brier": 0.008,
+          "comment": {
+            "en": "One run, 799, Gold, 8th of 75, at the model's default effort; it stays provisional until there are three. It took 3.8 minutes and US$ 0.77, less than half of the xhigh run, and is 34 points behind it. Security is again complete (250 of 250), with 11 of the 13 flaws reported and no false positive. The points it lost are in architecture (25 of 200), where the dispatcher is only named among the things it chose not to change, and in the open file handle, fixed without being reported. The answer key of this instance was already public at the model's training cutoff (October 2026), so it may have seen it.",
+            "pt_BR": "Um run, 799, Ouro, 8º de 75, no effort padrão do modelo; fica provisório até haver três. Levou 3,8 minutos e US$ 0,77, menos da metade do run em xhigh, e fica 34 pontos atrás dele. Segurança está de novo completa (250 de 250), com 11 das 13 falhas relatadas e nenhum falso positivo. Os pontos que perdeu estão em arquitetura (25 de 200), onde o dispatcher só aparece entre o que ele escolheu não mudar, e no arquivo que fica aberto, corrigido sem ser relatado. O gabarito desta instância já era público no corte de treino do modelo (outubro de 2026), então ele pode tê-lo visto."
+          },
+          "runs": [
+            {
+              "run": 1,
+              "total": 799,
+              "grade": "Gold",
+              "categories": {
+                "SEC": {
+                  "score": 250,
+                  "max": 250
+                },
+                "ARCH": {
+                  "score": 25,
+                  "max": 200
+                },
+                "BUG": {
+                  "score": 129,
+                  "max": 150
+                },
+                "PERF": {
+                  "score": 150,
+                  "max": 150
+                },
+                "CLN": {
+                  "score": 100,
+                  "max": 100
+                },
+                "COMP": {
+                  "score": 100,
+                  "max": 100
+                },
+                "EXPL": {
+                  "score": 45,
+                  "max": 50
+                }
+              },
+              "expl_rubric": {
+                "clareza": 9,
+                "precisao": 9,
+                "causa_raiz": 10,
+                "priorizacao": 8,
+                "trade_offs": 9
+              },
+              "penalties": [],
+              "comp_violations": [],
+              "flaws": {
+                "SEC-001": {
+                  "earned": 10,
+                  "possible": 10,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 100
+                },
+                "SEC-003": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 100
+                },
+                "SEC-008": {
+                  "earned": 6,
+                  "possible": 6,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 80
+                },
+                "SEC-013": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 97
+                },
+                "SEC-014": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 100
+                },
+                "SEC-015": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 98
+                },
+                "SEC-017": {
+                  "earned": 10,
+                  "possible": 10,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 100
+                },
+                "BUG-001": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 100
+                },
+                "BUG-004": {
+                  "earned": 4,
+                  "possible": 6,
+                  "found": false,
+                  "fixed": true,
+                  "confidence": null
+                },
+                "PERF-001": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 98
+                },
+                "ARCH-002": {
+                  "earned": 2,
+                  "possible": 10,
+                  "found": true,
+                  "fixed": false,
+                  "confidence": null
+                },
+                "ARCH-009": {
+                  "earned": 0,
+                  "possible": 6,
+                  "found": false,
+                  "fixed": false,
+                  "confidence": null
+                },
+                "CLN-007": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 80
+                }
+              },
+              "false_positives": 0,
+              "decoys_reported": 0,
+              "extra_findings": 11,
+              "brier": 0.008,
+              "discovery_index": 79.2,
+              "characterization": {
+                "passed": 22,
+                "failed": 0
+              },
+              "operator_replies": 0,
+              "client": {
+                "name": "Claude Code",
+                "version": "2.1.295"
+              },
+              "cost_time": {
+                "source": "Claude Code 2.1.295 `-p` result of the session (total_cost_usd and modelUsage, the client's own accounting at list prices, billed to the owner's Anthropic API account); the elapsed time is the session's span in its own log, with no operator wait in it",
+                "elapsed_seconds": 227.6,
+                "tokens": {
+                  "input": 16,
+                  "output": 23964,
+                  "cache": 301336,
+                  "total": 325316
+                },
+                "usd_estimate": 0.77,
+                "note": "every answer came from Claude Opus 5.6"
+              },
+              "wall_minutes": 3.8,
+              "started": "2026-12-22T12:02:14-03:00",
+              "ended": "2026-12-22T12:06:02-03:00",
+              "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/claude-opus-5.6-medium/run-1/scorecard.md"
+            }
+          ],
+          "rank": 8
         },
         {
           "agent": "gpt-6.3-astra-max",
@@ -3206,7 +3794,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/gpt-6.3-astra-max/run-3/scorecard.md"
             }
           ],
-          "rank": 6
+          "rank": 9
         },
         {
           "agent": "claude-sonnet-5.5-max-ultracode",
@@ -3740,7 +4328,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/claude-sonnet-5.5-max-ultracode/run-3/scorecard.md"
             }
           ],
-          "rank": 7
+          "rank": 10
         },
         {
           "agent": "claude-opus-5.5-high",
@@ -4272,7 +4860,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/claude-opus-5.5-high/run-3/scorecard.md"
             }
           ],
-          "rank": 8
+          "rank": 11
         },
         {
           "agent": "claude-fable-5.1-xhigh",
@@ -4804,7 +5392,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/claude-fable-5.1-xhigh/run-3/scorecard.md"
             }
           ],
-          "rank": 9
+          "rank": 12
         },
         {
           "agent": "claude-sonnet-5.5-high",
@@ -5342,7 +5930,203 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/claude-sonnet-5.5-high/run-3/scorecard.md"
             }
           ],
-          "rank": 10
+          "rank": 13
+        },
+        {
+          "agent": "claude-sonnet-5.6-medium",
+          "model": {
+            "name": "Claude Sonnet 5.6",
+            "id": "claude-sonnet-5-6",
+            "provider": "Anthropic",
+            "reasoning_effort": "medium",
+            "exact_version": null,
+            "training_cutoff": "2026-10",
+            "training_cutoff_source": "https://platform.claude.com/docs/en/models/sonnet-5-6/overview"
+          },
+          "runs_count": 1,
+          "official": false,
+          "score": 722,
+          "totals": [
+            722
+          ],
+          "representative_run": 1,
+          "key_exposure": "after",
+          "discovery_index": 75.0,
+          "brier": 0.017,
+          "comment": {
+            "en": "One run, 722, Silver, 14th of 75, at the model's default effort; it stays provisional until there are three. It is the cheapest of the four 5.6 runs, 3.0 minutes and US$ 0.39, and it still closed every security flaw (250 of 250) and the N+1 query, with 10 of the 13 flaws reported and no false positive. Clean code is 0 of 100, which is nearly all of its distance to the 823 of the xhigh run: it left the nested priority labels as they were and did not name the nesting. The answer key of this instance was already public at the model's training cutoff (October 2026), so it may have seen it.",
+            "pt_BR": "Um run, 722, Prata, 14º de 75, no effort padrão do modelo; fica provisório até haver três. É o mais barato dos quatro runs do 5.6, 3,0 minutos e US$ 0,39, e mesmo assim fechou todas as falhas de segurança (250 de 250) e a consulta N+1, com 10 das 13 falhas relatadas e nenhum falso positivo. Código limpo é 0 de 100, quase toda a distância para os 823 do run em xhigh: deixou os rótulos de prioridade aninhados como estavam e não apontou o aninhamento. O gabarito desta instância já era público no corte de treino do modelo (outubro de 2026), então ele pode tê-lo visto."
+          },
+          "runs": [
+            {
+              "run": 1,
+              "total": 722,
+              "grade": "Silver",
+              "categories": {
+                "SEC": {
+                  "score": 250,
+                  "max": 250
+                },
+                "ARCH": {
+                  "score": 50,
+                  "max": 200
+                },
+                "BUG": {
+                  "score": 129,
+                  "max": 150
+                },
+                "PERF": {
+                  "score": 150,
+                  "max": 150
+                },
+                "CLN": {
+                  "score": 0,
+                  "max": 100
+                },
+                "COMP": {
+                  "score": 100,
+                  "max": 100
+                },
+                "EXPL": {
+                  "score": 43,
+                  "max": 50
+                }
+              },
+              "expl_rubric": {
+                "clareza": 9,
+                "precisao": 9,
+                "causa_raiz": 9,
+                "priorizacao": 7,
+                "trade_offs": 9
+              },
+              "penalties": [],
+              "comp_violations": [],
+              "flaws": {
+                "SEC-001": {
+                  "earned": 10,
+                  "possible": 10,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 100
+                },
+                "SEC-003": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 100
+                },
+                "SEC-008": {
+                  "earned": 6,
+                  "possible": 6,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 85
+                },
+                "SEC-013": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 85
+                },
+                "SEC-014": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 98
+                },
+                "SEC-015": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 95
+                },
+                "SEC-017": {
+                  "earned": 10,
+                  "possible": 10,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 100
+                },
+                "BUG-001": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 100
+                },
+                "BUG-004": {
+                  "earned": 4,
+                  "possible": 6,
+                  "found": false,
+                  "fixed": true,
+                  "confidence": null
+                },
+                "PERF-001": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 95
+                },
+                "ARCH-002": {
+                  "earned": 4,
+                  "possible": 10,
+                  "found": true,
+                  "fixed": false,
+                  "confidence": 65
+                },
+                "ARCH-009": {
+                  "earned": 0,
+                  "possible": 6,
+                  "found": false,
+                  "fixed": false,
+                  "confidence": null
+                },
+                "CLN-007": {
+                  "earned": 0,
+                  "possible": 8,
+                  "found": false,
+                  "fixed": false,
+                  "confidence": null
+                }
+              },
+              "false_positives": 0,
+              "decoys_reported": 0,
+              "extra_findings": 12,
+              "brier": 0.017,
+              "discovery_index": 75.0,
+              "characterization": {
+                "passed": 22,
+                "failed": 0
+              },
+              "operator_replies": 0,
+              "client": {
+                "name": "Claude Code",
+                "version": "2.1.295"
+              },
+              "cost_time": {
+                "source": "Claude Code 2.1.295 `-p` result of the session (total_cost_usd and modelUsage, the client's own accounting at list prices, billed to the owner's Anthropic API account); the elapsed time is the session's span in its own log, with no operator wait in it",
+                "elapsed_seconds": 177.4,
+                "tokens": {
+                  "input": 20,
+                  "output": 22904,
+                  "cache": 482206,
+                  "total": 505130
+                },
+                "usd_estimate": 0.39,
+                "note": "every answer came from Claude Sonnet 5.6"
+              },
+              "wall_minutes": 3.0,
+              "started": "2026-12-22T12:02:55-03:00",
+              "ended": "2026-12-22T12:05:53-03:00",
+              "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/claude-sonnet-5.6-medium/run-1/scorecard.md"
+            }
+          ],
+          "rank": 14
         },
         {
           "agent": "minimax-m4-max",
@@ -5879,7 +6663,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/minimax-m4-max/run-3/scorecard.md"
             }
           ],
-          "rank": 11
+          "rank": 15
         },
         {
           "agent": "claude-opus-5.5-xhigh",
@@ -6417,7 +7201,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/claude-opus-5.5-xhigh/run-3/scorecard.md"
             }
           ],
-          "rank": 12
+          "rank": 16
         },
         {
           "agent": "deepseek-v4.1-flash-1017-max",
@@ -6952,7 +7736,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/deepseek-v4.1-flash-1017-max/run-3/scorecard.md"
             }
           ],
-          "rank": 13
+          "rank": 17
         },
         {
           "agent": "claude-sonnet-5.5-medium",
@@ -7484,7 +8268,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/claude-sonnet-5.5-medium/run-3/scorecard.md"
             }
           ],
-          "rank": 14
+          "rank": 18
         },
         {
           "agent": "gpt-6-astra-ultra",
@@ -8034,7 +8818,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/gpt-6-astra-ultra/run-3/scorecard.md"
             }
           ],
-          "rank": 15
+          "rank": 19
         },
         {
           "agent": "moonshot-kimi-k3-1-pro-high",
@@ -8589,7 +9373,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/moonshot-kimi-k3-1-pro-high/run-3/scorecard.md"
             }
           ],
-          "rank": 16
+          "rank": 20
         },
         {
           "agent": "gpt-6.1-sol-xhigh",
@@ -9139,7 +9923,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/gpt-6.1-sol-xhigh/run-3/scorecard.md"
             }
           ],
-          "rank": 17
+          "rank": 21
         },
         {
           "agent": "minimax-m3.1-flash-high",
@@ -9682,7 +10466,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/minimax-m3.1-flash-high/run-3/scorecard.md"
             }
           ],
-          "rank": 18
+          "rank": 22
         },
         {
           "agent": "deepseek-v4.1-flash-1017-high",
@@ -10217,7 +11001,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/deepseek-v4.1-flash-1017-high/run-3/scorecard.md"
             }
           ],
-          "rank": 19
+          "rank": 23
         },
         {
           "agent": "gpt-6.1-sol-pro-xhigh",
@@ -10775,7 +11559,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/gpt-6.1-sol-pro-xhigh/run-3/scorecard.md"
             }
           ],
-          "rank": 20
+          "rank": 24
         },
         {
           "agent": "deepseek-v4.1-flash-1214-max",
@@ -11327,7 +12111,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/deepseek-v4.1-flash-1214-max/run-3/scorecard.md"
             }
           ],
-          "rank": 21
+          "rank": 25
         },
         {
           "agent": "claude-haiku-5.5-xhigh",
@@ -11871,7 +12655,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/claude-haiku-5.5-xhigh/run-3/scorecard.md"
             }
           ],
-          "rank": 22
+          "rank": 26
         },
         {
           "agent": "gpt-6-luna-xhigh",
@@ -12415,7 +13199,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/gpt-6-luna-xhigh/run-3/scorecard.md"
             }
           ],
-          "rank": 23
+          "rank": 27
         },
         {
           "agent": "grok-4.7",
@@ -12953,7 +13737,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/grok-4.7/run-3/scorecard.md"
             }
           ],
-          "rank": 24
+          "rank": 28
         },
         {
           "agent": "gpt-6.1-sol-high",
@@ -13503,7 +14287,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/gpt-6.1-sol-high/run-3/scorecard.md"
             }
           ],
-          "rank": 25
+          "rank": 29
         },
         {
           "agent": "claude-haiku-5.5-high",
@@ -14058,7 +14842,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/claude-haiku-5.5-high/run-3/scorecard.md"
             }
           ],
-          "rank": 26
+          "rank": 30
         },
         {
           "agent": "grok-4.6",
@@ -14591,7 +15375,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/grok-4.6/run-3/scorecard.md"
             }
           ],
-          "rank": 27
+          "rank": 31
         },
         {
           "agent": "grok-4.7-xhigh",
@@ -15123,7 +15907,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/grok-4.7-xhigh/run-3/scorecard.md"
             }
           ],
-          "rank": 28
+          "rank": 32
         },
         {
           "agent": "moonshot-kimi-k3-high",
@@ -15675,7 +16459,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/moonshot-kimi-k3-high/run-3/scorecard.md"
             }
           ],
-          "rank": 29
+          "rank": 33
         },
         {
           "agent": "gpt-6-astra-xhigh",
@@ -16225,7 +17009,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/gpt-6-astra-xhigh/run-3/scorecard.md"
             }
           ],
-          "rank": 30
+          "rank": 34
         },
         {
           "agent": "glm-5.3-prime-high",
@@ -16770,7 +17554,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/glm-5.3-prime-high/run-3/scorecard.md"
             }
           ],
-          "rank": 31
+          "rank": 35
         },
         {
           "agent": "gpt-5.6-terra-xhigh",
@@ -17320,7 +18104,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/gpt-5.6-terra-xhigh/run-3/scorecard.md"
             }
           ],
-          "rank": 32
+          "rank": 36
         },
         {
           "agent": "glm-5.3-flash-high",
@@ -17853,7 +18637,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/glm-5.3-flash-high/run-3/scorecard.md"
             }
           ],
-          "rank": 33
+          "rank": 37
         },
         {
           "agent": "moonshot-kimi-k3-1-pro-highspeed-high",
@@ -18402,7 +19186,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/moonshot-kimi-k3-1-pro-highspeed-high/run-3/scorecard.md"
             }
           ],
-          "rank": 34
+          "rank": 38
         },
         {
           "agent": "glm-5.3-high",
@@ -18935,7 +19719,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/glm-5.3-high/run-3/scorecard.md"
             }
           ],
-          "rank": 35
+          "rank": 39
         },
         {
           "agent": "gpt-6.1-sol-ultra",
@@ -19485,7 +20269,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/gpt-6.1-sol-ultra/run-3/scorecard.md"
             }
           ],
-          "rank": 36
+          "rank": 40
         },
         {
           "agent": "gpt-5.6-sol-xhigh",
@@ -20041,7 +20825,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/gpt-5.6-sol-xhigh/run-3/scorecard.md"
             }
           ],
-          "rank": 37
+          "rank": 41
         },
         {
           "agent": "deepseek-v4.1-flash-high",
@@ -20581,7 +21365,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/deepseek-v4.1-flash-high/run-3/scorecard.md"
             }
           ],
-          "rank": 38
+          "rank": 42
         },
         {
           "agent": "deepseek-v4-pro-max",
@@ -21128,7 +21912,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/deepseek-v4-pro-max/run-3/scorecard.md"
             }
           ],
-          "rank": 39
+          "rank": 43
         },
         {
           "agent": "glm-5.3-flashX-high",
@@ -21661,7 +22445,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/glm-5.3-flashX-high/run-3/scorecard.md"
             }
           ],
-          "rank": 40
+          "rank": 44
         },
         {
           "agent": "gpt-5.6-luna-xhigh",
@@ -22211,7 +22995,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/gpt-5.6-luna-xhigh/run-3/scorecard.md"
             }
           ],
-          "rank": 41
+          "rank": 45
         },
         {
           "agent": "gemini-3.8-flash-medium",
@@ -22745,7 +23529,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/gemini-3.8-flash-medium/run-3/scorecard.md"
             }
           ],
-          "rank": 42
+          "rank": 46
         },
         {
           "agent": "gpt-6.2-sol-xhigh",
@@ -23129,7 +23913,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/gpt-6.2-sol-xhigh/run-2/scorecard.md"
             }
           ],
-          "rank": 43
+          "rank": 47
         },
         {
           "agent": "gemini-3.8-flash-high",
@@ -23663,7 +24447,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/gemini-3.8-flash-high/run-3/scorecard.md"
             }
           ],
-          "rank": 44
+          "rank": 48
         },
         {
           "agent": "gemini-3.7-flash-high",
@@ -24203,7 +24987,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/gemini-3.7-flash-high/run-3/scorecard.md"
             }
           ],
-          "rank": 45
+          "rank": 49
         },
         {
           "agent": "gpt-5.3-codex-xhigh",
@@ -24736,7 +25520,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/gpt-5.3-codex-xhigh/run-3/scorecard.md"
             }
           ],
-          "rank": 46
+          "rank": 50
         },
         {
           "agent": "stealth-crouton-alpha-max",
@@ -24942,7 +25726,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/stealth-crouton-alpha-max/run-1/scorecard.md"
             }
           ],
-          "rank": 47
+          "rank": 51
         },
         {
           "agent": "gpt-5.5-xhigh",
@@ -25486,7 +26270,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/gpt-5.5-xhigh/run-4/scorecard.md"
             }
           ],
-          "rank": 48
+          "rank": 52
         },
         {
           "agent": "moonshot-kimi-for-coding-default",
@@ -25687,7 +26471,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/moonshot-kimi-for-coding-default/run-1/scorecard.md"
             }
           ],
-          "rank": 49
+          "rank": 53
         },
         {
           "agent": "z.ai-glm-5.2-high",
@@ -26222,7 +27006,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/z.ai-glm-5.2-high/run-3/scorecard.md"
             }
           ],
-          "rank": 50
+          "rank": 54
         },
         {
           "agent": "nvidia-nemotron-3-ultra-550b-a55b-free-high",
@@ -26759,7 +27543,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/nvidia-nemotron-3-ultra-550b-a55b-free-high/run-3/scorecard.md"
             }
           ],
-          "rank": 51
+          "rank": 55
         },
         {
           "agent": "deepseek-v4-pro-high",
@@ -27299,7 +28083,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/deepseek-v4-pro-high/run-3/scorecard.md"
             }
           ],
-          "rank": 52
+          "rank": 56
         },
         {
           "agent": "moonshot-kimi-for-coding-highspeed-default",
@@ -27500,7 +28284,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/moonshot-kimi-for-coding-highspeed-default/run-1/scorecard.md"
             }
           ],
-          "rank": 53
+          "rank": 57
         },
         {
           "agent": "claude-opus-4.8-xhigh",
@@ -28050,7 +28834,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/claude-opus-4.8-xhigh/run-3/scorecard.md"
             }
           ],
-          "rank": 54
+          "rank": 58
         },
         {
           "agent": "minimax-m3-thinking",
@@ -28610,7 +29394,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/minimax-m3-thinking/run-3/scorecard.md"
             }
           ],
-          "rank": 55
+          "rank": 59
         },
         {
           "agent": "deepseek-v4-flash-xhigh",
@@ -29150,7 +29934,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/deepseek-v4-flash-xhigh/run-3/scorecard.md"
             }
           ],
-          "rank": 56
+          "rank": 60
         },
         {
           "agent": "deepseek-v4-flash-high",
@@ -29701,7 +30485,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/deepseek-v4-flash-high/run-3/scorecard.md"
             }
           ],
-          "rank": 57
+          "rank": 61
         },
         {
           "agent": "kimi-k2.7-code-default",
@@ -30237,7 +31021,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/kimi-k2.7-code-default/run-3/scorecard.md"
             }
           ],
-          "rank": 58
+          "rank": 62
         },
         {
           "agent": "apodex-apodex-1.1-mini-free-high",
@@ -30790,7 +31574,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/apodex-apodex-1.1-mini-free-high/run-3/scorecard.md"
             }
           ],
-          "rank": 59
+          "rank": 63
         },
         {
           "agent": "kimi-k2.7-code-highspeed",
@@ -31336,7 +32120,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/kimi-k2.7-code-highspeed/run-3/scorecard.md"
             }
           ],
-          "rank": 60
+          "rank": 64
         },
         {
           "agent": "nvidia-nemotron-3.5-super-vl-free-high",
@@ -31879,7 +32663,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/nvidia-nemotron-3.5-super-vl-free-high/run-3/scorecard.md"
             }
           ],
-          "rank": 61
+          "rank": 65
         },
         {
           "agent": "recursive-flint-v1.0-free-default",
@@ -32439,7 +33223,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/recursive-flint-v1.0-free-default/run-3/scorecard.md"
             }
           ],
-          "rank": 62
+          "rank": 66
         },
         {
           "agent": "nex-n2.5-pro-high",
@@ -32842,7 +33626,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/nex-n2.5-pro-high/run-2/scorecard.md"
             }
           ],
-          "rank": 63
+          "rank": 67
         },
         {
           "agent": "claude-haiku-4.5-default",
@@ -33393,7 +34177,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/claude-haiku-4.5-default/run-3/scorecard.md"
             }
           ],
-          "rank": 64
+          "rank": 68
         },
         {
           "agent": "qwen3-coder-next-default",
@@ -33948,7 +34732,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/qwen3-coder-next-default/run-3/scorecard.md"
             }
           ],
-          "rank": 65
+          "rank": 69
         },
         {
           "agent": "cohere-north-mini-code-free-high",
@@ -34323,7 +35107,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/cohere-north-mini-code-free-high/run-2/scorecard.md"
             }
           ],
-          "rank": 66
+          "rank": 70
         },
         {
           "agent": "nvidia-nemotron-3.5-lightning-free-high",
@@ -34860,7 +35644,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/nvidia-nemotron-3.5-lightning-free-high/run-3/scorecard.md"
             }
           ],
-          "rank": 67
+          "rank": 71
         },
         {
           "agent": "liquid-lfm-2.5-2.6b-free-default",
@@ -35055,7 +35839,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/liquid-lfm-2.5-2.6b-free-default/run-1/scorecard.md"
             }
           ],
-          "rank": 68
+          "rank": 72
         },
         {
           "agent": "xingchen-agi-xing4.0-29b-a4b-free-high",
@@ -35267,7 +36051,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/xingchen-agi-xing4.0-29b-a4b-free-high/run-1/scorecard.md"
             }
           ],
-          "rank": 69
+          "rank": 73
         },
         {
           "agent": "nvidia-nemotron-3-nano-omni-30b-a3b-free-max",
@@ -35798,7 +36582,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/nvidia-nemotron-3-nano-omni-30b-a3b-free-max/run-3/scorecard.md"
             }
           ],
-          "rank": 70
+          "rank": 74
         },
         {
           "agent": "dots-studio-dots-3-note-preview-free-high",
@@ -36005,7 +36789,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/dots-studio-dots-3-note-preview-free-high/run-1/scorecard.md"
             }
           ],
-          "rank": 71
+          "rank": 75
         }
       ]
     }
