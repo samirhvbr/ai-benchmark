@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.417`
+**Versão atual:** `0.2.418`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,19 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.418` — 2026-12-22 — LEB-D-300-A adds Claude Opus 5.6 and Claude Sonnet 5.6 at xhigh and medium, one run each: 954, 953, 825 and 749, provisional
+
+The first run of each of the four configurations on the Default track, made and judged on 2026-12-22. One run of the five of a case, so the four entries are provisional: there is no interval yet, and the
+scores and places will move.
+
+- Claude Opus 5.6 at `xhigh`: 954, Platinum, 1st of 71, about US$ 7.44 and 44 minutes. At `medium`: 953, Platinum, 2nd, about US$ 3.33 and 19 minutes.
+- Claude Sonnet 5.6 at `xhigh`: 825, Gold, 9th, about US$ 4.14 and 37 minutes. At `medium`: 749, Silver, 12th, about US$ 1.62 and 19 minutes.
+- All four completed inside the 90-minute budget, broke no behavior the public tests protect and got no penalty; the two blind judges (Claude Opus 5.5, as for every earlier run) agreed on every item.
+- The answer key of this instance has been public since 2026-10-13 and Anthropic gives October 2026 as the training data cutoff of both models: they may have seen it, and nothing in a run can tell.
+  Each reading says so.
+- These runs had the models' own 1,000,000-token context window. Earlier attempts of the same day had 200,000, because the client is older than the models and assumed that size: a fault of the lab. They
+  were set aside, unpublished, and made again. The largest prompts of the published runs had 187,320 to 350,575 tokens and nothing was compacted.
 
 ### `0.2.417` — 2026-12-22 — LEB-100-A brings Claude Opus 5.6 and Claude Sonnet 5.6 to three runs at xhigh and medium: medians 833, 799, 748 and 668, all official
 
