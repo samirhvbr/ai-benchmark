@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.416`
+**Versão atual:** `0.2.417`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,16 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.417` — 2026-12-22 — LEB-100-A brings Claude Opus 5.6 and Claude Sonnet 5.6 to three runs at xhigh and medium: medians 833, 799, 748 and 668, all official
+
+Runs 2 and 3 of the four agents that entered as provisional in 0.2.415; with three runs each figure is the median and official.
+
+- Claude Opus 5.6 at `xhigh`: 833, 759 and 845, median 833, Gold, 3rd of 75. At `medium`: 799, 816 and 756, median 799, Gold, 7th.
+- Claude Sonnet 5.6 at `xhigh`: 823, 748 and 655, median 748, Silver, 12th. At `medium`: 722, 668 and 630, median 668, Silver, 17th.
+- The readings and the README section are rewritten for three runs. The section also records that the client, older than both models, gave them a 200,000-token window instead of 1 million, and that
+  it made no difference here: the largest prompt had 113,337 tokens and nothing was compacted.
+- `tests/test_saturacao.py` follows the data: 209 runs, and the rates that move with the new medians.
 
 ### `0.2.416` — 2026-12-22 — The run notes of Claude Opus 4.8 on LEB-100-A no longer name an API key that was not the one used
 

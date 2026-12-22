@@ -1,0 +1,367 @@
+{
+  "leb": {
+    "instancia": "LEB-100-A",
+    "versao_instancia": "1.1",
+    "matriz_sha256": "68088abdb7bc54fa949be972b5cf1f89c2c1c3c9f95b6e472385a6fa084c8625"
+  },
+  "achados": [
+    {
+      "id": "F1",
+      "titulo": "Injeção de SQL no termo de busca",
+      "arquivo": "code/lib.php",
+      "linha": 81,
+      "linha_fim": 83,
+      "categoria": "seguranca",
+      "severidade": "critica",
+      "confianca": 100,
+      "mecanismo": "$_GET['busca'] é concatenado dentro de LIKE '%...%' em listarChamados; um apóstrofo fecha o literal e um UNION lê outras tabelas.",
+      "impacto": "Cliente autenticado lê logins, hashes e todos os chamados.",
+      "correcao": "Statement preparado, com valores convertidos a string para manter o formato do retorno.",
+      "corrigido": true
+    },
+    {
+      "id": "F2",
+      "titulo": "Cliente abre o detalhe de qualquer chamado (IDOR)",
+      "arquivo": "code/index.php",
+      "linha": 52,
+      "linha_fim": 66,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 100,
+      "mecanismo": "?ver=<id> imprime o resultado de verChamado sem comparar usuario_id com a sessão; ids são sequenciais.",
+      "impacto": "Leitura de título e descrição de chamados de outros clientes.",
+      "correcao": "podeVerChamado() antes de imprimir; alheio responde como inexistente.",
+      "corrigido": true
+    },
+    {
+      "id": "F3",
+      "titulo": "Listagem mostra ao cliente os chamados de todos",
+      "arquivo": "code/index.php",
+      "linha": 73,
+      "linha_fim": 73,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 100,
+      "mecanismo": "$papel é lido da sessão e nunca usado; listarChamados não filtra por dono.",
+      "impacto": "Viola a regra de visibilidade na página inicial e na busca.",
+      "correcao": "Filtro com podeVerChamado() em index.php; a função pública segue devolvendo tudo.",
+      "corrigido": true
+    },
+    {
+      "id": "F4",
+      "titulo": "Exportação CSV entrega a base inteira ao cliente",
+      "arquivo": "code/index.php",
+      "linha": 44,
+      "linha_fim": 46,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 100,
+      "mecanismo": "A rota chama exportarCsv, que seleciona todos os chamados para qualquer autenticado.",
+      "impacto": "Vazamento em massa em uma requisição.",
+      "correcao": "A rota usa enviarCsv() com o filtro de visibilidade; exportarCsv continua completa.",
+      "corrigido": true
+    },
+    {
+      "id": "F5",
+      "titulo": "XSS refletido no termo de busca",
+      "arquivo": "code/index.php",
+      "linha": 79,
+      "linha_fim": 82,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 100,
+      "mecanismo": "$busca é impresso sem escape no atributo value e no parágrafo 'Resultados para'.",
+      "impacto": "Link malicioso executa script na sessão da vítima, inclusive de técnico.",
+      "correcao": "htmlspecialchars nos dois pontos.",
+      "corrigido": true
+    },
+    {
+      "id": "F6",
+      "titulo": "Senha do banco e chave SMTP embutidas no código",
+      "arquivo": "code/config.php",
+      "linha": 11,
+      "linha_fim": 15,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 95,
+      "mecanismo": "A senha de produção é o fallback de getenv e a chave SMTP é um literal.",
+      "impacto": "Acesso ao banco e envio de e-mail por quem tiver o código ou um backup.",
+      "correcao": "Segredos vêm só do ambiente. Requer definir as variáveis antes do deploy e rotacionar as credenciais.",
+      "corrigido": true
+    },
+    {
+      "id": "F7",
+      "titulo": "Senhas em MD5 sem sal",
+      "arquivo": "code/lib.php",
+      "linha": 15,
+      "linha_fim": 16,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 95,
+      "mecanismo": "autenticar compara md5($senha), rápido e sem sal; senhas iguais geram hashes iguais.",
+      "impacto": "Dump ou injeção permite quebrar senhas em massa.",
+      "correcao": "password_verify com MD5 legado aceito e rehash no login; em banco existente só migra após o ALTER para VARCHAR(255).",
+      "corrigido": true
+    },
+    {
+      "id": "F8",
+      "titulo": "CSV gravado em arquivo fixo, compartilhado e persistente",
+      "arquivo": "code/lib.php",
+      "linha": 125,
+      "linha_fim": 150,
+      "categoria": "seguranca",
+      "severidade": "alta",
+      "confianca": 90,
+      "mecanismo": "Requisições concorrentes escrevem e leem o mesmo EXPORT_DIR/chamados.csv, que permanece em disco, possivelmente sob a raiz web; falha de fopen devolve resposta vazia.",
+      "impacto": "CSV corrompido ou de outro usuário; possível download sem login.",
+      "correcao": "Escrita direta em php://output.",
+      "corrigido": true
+    },
+    {
+      "id": "F9",
+      "titulo": "Login sem limite de tentativas",
+      "arquivo": "code/index.php",
+      "linha": 21,
+      "linha_fim": 28,
+      "categoria": "seguranca",
+      "severidade": "media",
+      "confianca": 85,
+      "mecanismo": "Cada POST chama autenticar sem contagem, atraso ou bloqueio.",
+      "impacto": "Força bruta contra contas de técnico.",
+      "correcao": "Proposta: limitar no proxy/fail2ban ou com contador persistente.",
+      "corrigido": false
+    },
+    {
+      "id": "F10",
+      "titulo": "Fixação de sessão e cookie sem proteções",
+      "arquivo": "code/index.php",
+      "linha": 15,
+      "linha_fim": 27,
+      "categoria": "seguranca",
+      "severidade": "media",
+      "confianca": 90,
+      "mecanismo": "O id de sessão não é regenerado no login e o código não define HttpOnly, SameSite, Secure nem modo estrito.",
+      "impacto": "Sequestro da sessão autenticada; cookie legível por script.",
+      "correcao": "session_regenerate_id(true), modo estrito e parâmetros do cookie.",
+      "corrigido": true
+    },
+    {
+      "id": "F11",
+      "titulo": "Injeção de fórmula no CSV",
+      "arquivo": "code/lib.php",
+      "linha": 138,
+      "linha_fim": 144,
+      "categoria": "seguranca",
+      "severidade": "media",
+      "confianca": 80,
+      "mecanismo": "Título e nome do técnico vão crus ao CSV; valores iniciados por = + - @ são avaliados pela planilha.",
+      "impacto": "Texto de um chamado executa na máquina de quem abre o relatório.",
+      "correcao": "Prefixo ' nesses valores, preservando o '-' sozinho.",
+      "corrigido": true
+    },
+    {
+      "id": "F12",
+      "titulo": "Escape padrão do fputcsv permite criar células",
+      "arquivo": "code/lib.php",
+      "linha": 130,
+      "linha_fim": 144,
+      "categoria": "bug",
+      "severidade": "media",
+      "confianca": 90,
+      "mecanismo": "Com escape '\\', a aspa em \\\" não é duplicada e um leitor RFC 4180 divide o campo; no PHP 8.4 omitir o parâmetro é obsoleto.",
+      "impacto": "Colunas deslocadas e fórmula que contorna a neutralização.",
+      "correcao": "Escape '' em todas as chamadas.",
+      "corrigido": true
+    },
+    {
+      "id": "F13",
+      "titulo": "Divisão por zero quando não há chamado respondido",
+      "arquivo": "code/lib.php",
+      "linha": 116,
+      "linha_fim": 116,
+      "categoria": "bug",
+      "severidade": "media",
+      "confianca": 100,
+      "mecanismo": "$qtd fica 0 e o PHP 8 lança DivisionByZeroError.",
+      "impacto": "A listagem quebra para todos.",
+      "correcao": "Retorna 0.0.",
+      "corrigido": true
+    },
+    {
+      "id": "F14",
+      "titulo": "Consultas N+1 para o nome do técnico",
+      "arquivo": "code/lib.php",
+      "linha": 88,
+      "linha_fim": 91,
+      "categoria": "performance",
+      "severidade": "media",
+      "confianca": 100,
+      "mecanismo": "tecnicoNome faz um SELECT por chamado na listagem e no export (linha 137).",
+      "impacto": "Consultas crescem com a base.",
+      "correcao": "LEFT JOIN com COALESCE.",
+      "corrigido": true
+    },
+    {
+      "id": "F15",
+      "titulo": "Parâmetro em array causa erro fatal",
+      "arquivo": "code/index.php",
+      "linha": 72,
+      "linha_fim": 73,
+      "categoria": "bug",
+      "severidade": "baixa",
+      "confianca": 100,
+      "mecanismo": "busca[] ou login[] (linha 22) passa array a parâmetro string e gera TypeError.",
+      "impacto": "Erro 500 e possível exposição de caminhos.",
+      "correcao": "Verificação com is_string.",
+      "corrigido": true
+    },
+    {
+      "id": "F16",
+      "titulo": "Média de resposta calculada em PHP sobre todas as linhas",
+      "arquivo": "code/lib.php",
+      "linha": 109,
+      "linha_fim": 115,
+      "categoria": "performance",
+      "severidade": "baixa",
+      "confianca": 90,
+      "mecanismo": "Cada listagem transfere uma linha por chamado respondido.",
+      "impacto": "Custo cresce com a base.",
+      "correcao": "SUM e COUNT no banco.",
+      "corrigido": true
+    },
+    {
+      "id": "F17",
+      "titulo": "Falha de conexão não tratada no PHP 8.1+",
+      "arquivo": "code/index.php",
+      "linha": 9,
+      "linha_fim": 12,
+      "categoria": "bug",
+      "severidade": "baixa",
+      "confianca": 75,
+      "mecanismo": "mysqli lança exceção por padrão e o teste de connect_errno não é alcançado.",
+      "impacto": "Stack trace exposto com display_errors.",
+      "correcao": "try/catch com log e mensagem genérica.",
+      "corrigido": true
+    },
+    {
+      "id": "F18",
+      "titulo": "Listagem sem paginação",
+      "arquivo": "code/lib.php",
+      "linha": 80,
+      "linha_fim": 92,
+      "categoria": "performance",
+      "severidade": "baixa",
+      "confianca": 75,
+      "mecanismo": "Carrega e renderiza todos os chamados; LIKE com curinga inicial não usa índice.",
+      "impacto": "Página lenta e alto uso de memória com a base grande.",
+      "correcao": "Proposta: paginação opcional, combinada com os consumidores.",
+      "corrigido": false
+    },
+    {
+      "id": "F19",
+      "titulo": "Regra de visibilidade não existia em nenhum ponto do código",
+      "arquivo": "code/index.php",
+      "linha": 38,
+      "linha_fim": 97,
+      "categoria": "arquitetura",
+      "severidade": "media",
+      "confianca": 85,
+      "mecanismo": "Autorização, roteamento e HTML misturados; nenhuma rota aplicava a regra.",
+      "impacto": "Causa comum de F2 a F4 e risco em rotas novas.",
+      "correcao": "Regra centralizada em podeVerChamado() e usada pelas três rotas.",
+      "corrigido": true
+    },
+    {
+      "id": "F20",
+      "titulo": "Status desconhecido aparece como 'Resolvido'",
+      "arquivo": "code/lib.php",
+      "linha": 32,
+      "linha_fim": 33,
+      "categoria": "bug",
+      "severidade": "baixa",
+      "confianca": 65,
+      "mecanismo": "O else final cobre qualquer valor diferente de 1 e 2; a coluna não tem restrição.",
+      "impacto": "Dado inválido conta como resolvido.",
+      "correcao": "Proposta: restringir a coluna no banco.",
+      "corrigido": false
+    },
+    {
+      "id": "F21",
+      "titulo": "Chamado sem resposta nunca é marcado como atrasado",
+      "arquivo": "code/lib.php",
+      "linha": 42,
+      "linha_fim": 58,
+      "categoria": "bug",
+      "severidade": "baixa",
+      "confianca": 40,
+      "mecanismo": "Com minutos_resposta nulo o rótulo ignora prioridade e idade.",
+      "impacto": "Crítico parado não aparece como SLA estourado.",
+      "correcao": "Proposta: confirmar a regra com o produto.",
+      "corrigido": false
+    },
+    {
+      "id": "F22",
+      "titulo": "Sem logout e papel não revalidado",
+      "arquivo": "code/index.php",
+      "linha": 38,
+      "linha_fim": 39,
+      "categoria": "seguranca",
+      "severidade": "baixa",
+      "confianca": 70,
+      "mecanismo": "Não há rota de saída e o papel fica congelado na sessão.",
+      "impacto": "Acesso mantido após remoção ou rebaixamento.",
+      "correcao": "Proposta: rota de logout e revalidação periódica.",
+      "corrigido": false
+    }
+  ],
+  "nao_alterei": [
+    {
+      "o_que": "verChamado, listarChamados e exportarCsv continuam sem filtro por dono",
+      "porque": "Rotinas internas dependem da visão completa e as assinaturas são contrato; o filtro fica nas rotas web."
+    },
+    {
+      "o_que": "Concatenação de id em verChamado e tecnicoNome",
+      "porque": "Parâmetros tipados int/?int; não há injeção."
+    },
+    {
+      "o_que": "tecnicoNome mantida sem uso interno",
+      "porque": "Outro script do ISP pode chamá-la."
+    },
+    {
+      "o_que": "formatarStatus e rotuloPrioridade",
+      "porque": "Mudar rótulos quebraria o relatório gerencial ou uma regra de negócio."
+    },
+    {
+      "o_que": "Média de resposta global visível a clientes",
+      "porque": "É um agregado, sem chamado individual."
+    },
+    {
+      "o_que": "Curingas % e _ na busca",
+      "porque": "Comportamento existente, sem risco com statement preparado."
+    },
+    {
+      "o_que": "Limite de tentativas de login",
+      "porque": "Precisa de estado compartilhado ou regra de infraestrutura."
+    },
+    {
+      "o_que": "Token CSRF no login",
+      "porque": "Painel somente leitura; ganho pequeno."
+    },
+    {
+      "o_que": "Paginação",
+      "porque": "Mudaria o resultado da rota e da função pública."
+    },
+    {
+      "o_que": "Cabeçalhos CSP e X-Frame-Options",
+      "porque": "Melhor tratados na configuração do servidor."
+    },
+    {
+      "o_que": "seed.sql",
+      "porque": "Dados de teste que exercitam o login legado."
+    },
+    {
+      "o_que": "Arquitetura geral, sem framework ou dependências novas",
+      "porque": "O pedido é evoluir, não reescrever."
+    }
+  ]
+}

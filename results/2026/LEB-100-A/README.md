@@ -1738,37 +1738,40 @@ agent's figure is the median, 764, Gold, still 9th of 71.
   dispatcher that mixes routing, authorization, rules and HTML (ARCH-002) nor the magic numbers (ARCH-009) are named. Clean code fell to 25 (100 in both earlier runs): the nested priority labels
   (CLN-007) are listed among the deliberate non-changes and left as they were. The file handle the CSV export leaves open (BUG-004) was fixed without being reported (bugs 129).
 
-### Claude Opus 5.6 and Claude Sonnet 5.6, one run each at two efforts, 2026-12-22
+### Claude Opus 5.6 and Claude Sonnet 5.6, three runs each at two efforts, 2026-12-22
 
 Four new agents: Claude Opus 5.6 (`claude-opus-5-6`) and Claude Sonnet 5.6 (`claude-sonnet-5-6`), both released on 2026-12-21, each at `xhigh`, the level several other Claude agents of this
-instance ran at, and at `medium`, the default effort Anthropic's model pages give for both. One run each so far, through Claude Code 2.1.295 on an Anthropic API key with the client's auto permission
-mode, made through the unattended lab (`laboratorio-100.py`): one session that got the fixed first message once and ran to its own end under a 90-minute cap (`operator_replies` 0). With one run a score
-is provisional and not official.
+instance ran at, and at `medium`, the default effort Anthropic's model pages give for both. Three runs each through Claude Code 2.1.295 on an Anthropic API key with the client's auto permission mode,
+made through the unattended lab (`laboratorio-100.py`): one session that got the fixed first message once and ran to its own end under a 90-minute cap (`operator_replies` 0). The first run of each was
+published the same day as provisional (0.2.415); with three, the figure is the median and official.
 
 **The answer key and the training cutoff.** Anthropic gives October 2026 as the training data cutoff of both models, and the answer key of this instance has been public since 2026-07-13. They are the
 first agents here whose provider publishes a cutoff later than the key, so they carry the dagger: they may have trained on it, and nothing in a run can tell whether they did. Read their scores against
 the Claude 5.5 agents, whose cutoff is earlier than the key, with that in mind.
 
+**The client's context window.** Claude Code 2.1.295 is older than both models and gave them a window of 200,000 tokens; their own is 1 million. It made no difference on this instance: the largest prompt of
+the twelve runs had 113,337 tokens and no conversation was compacted.
+
 Each run was judged blind like the others: a label drawn at random among the two-letter ones not used before, one matching judge and one blind EXPL judge. The judges are still Claude Opus 5.5, as for
 the earlier runs, and not the new Opus, which is one of the models judged here.
 
-| Label | Run | Outcome |
-| --- | --- | --- |
-| **XO** | Claude Opus 5.6, `xhigh`, run 1 | 833 |
-| **QE** | Claude Sonnet 5.6, `xhigh`, run 1 | 823 |
-| **QM** | Claude Opus 5.6, `medium`, run 1 | 799 |
-| **PB** | Claude Sonnet 5.6, `medium`, run 1 | 722 |
+| Agent | Run 1 | Run 2 | Run 3 | Median |
+| --- | --- | --- | --- | --- |
+| Claude Opus 5.6, `xhigh` | **XO** 833 | **FL** 759 | **EH** 845 | 833, Gold, 3rd of 75 |
+| Claude Opus 5.6, `medium` | **QM** 799 | **EG** 816 | **PO** 756 | 799, Gold, 7th |
+| Claude Sonnet 5.6, `xhigh` | **QE** 823 | **PK** 748 | **UD** 655 | 748, Silver, 12th |
+| Claude Sonnet 5.6, `medium` | **PB** 722 | **SI** 668 | **HI** 630 | 668, Silver, 17th |
 
-- **All four:** no false positive, no penalty, no compatibility violation, all seven security flaws fixed (250 of 250) and the N+1 query fixed (150 of 150). None refactored the dispatcher that mixes
-  routing, authorization and HTML (ARCH-002) and none named the magic numbers (ARCH-009).
-- **Claude Opus 5.6 at `xhigh` (XO): 833, Gold, 3rd of 75.** 8.8 minutes, 0.9 million tokens and US$ 1.73. It reported 12 of the 13 flaws, plus 11 extra findings. It is the only one of the four that
-  reported the file handle the CSV export leaves open (BUG-004), in one sentence inside another finding (C1 half; bugs 139).
-- **Claude Sonnet 5.6 at `xhigh` (QE): 823, Gold, 4th of 75.** 7.5 minutes, 1.2 million tokens and US$ 0.97. It reported 11 flaws, plus 13 extra findings, and fixed BUG-004 without reporting it
-  (bugs 129).
-- **Claude Opus 5.6 at `medium` (QM): 799, Gold, 8th of 75.** 3.8 minutes, 0.3 million tokens and US$ 0.77. It reported 11 flaws, plus 11 extra findings; the dispatcher is named only among the
-  deliberate non-changes (architecture 25), and BUG-004 was fixed without being reported.
-- **Claude Sonnet 5.6 at `medium` (PB): 722, Silver, 14th of 75.** 3.0 minutes, 0.5 million tokens and US$ 0.39. It reported 10 flaws, plus 12 extra findings, and fixed BUG-004 without reporting it.
-  Clean code is 0: the nested priority labels (CLN-007) were left as they were and the nesting was not named.
+- **All twelve runs:** no false positive, no penalty, no compatibility violation, and the N+1 query fixed (150 of 150). None refactored the dispatcher that mixes routing, authorization and HTML
+  (ARCH-002) and none named the magic numbers (ARCH-009).
+- **Claude Opus 5.6 at `xhigh`:** 8.8 to 11.8 minutes, 0.9 to 1.4 million tokens and US$ 1.50 to 1.85 a run. 12 of the 13 flaws reported and all seven security flaws fixed in every run. The file handle the
+  CSV export leaves open (BUG-004) has a finding of its own only in EH (bugs 150); in XO and FL it is half credited (139). FL described the nested priority labels (CLN-007) and left them (clean code 25).
+- **Claude Opus 5.6 at `medium`:** 3.8 to 4.0 minutes, 0.3 to 0.4 million tokens and US$ 0.77 to 0.90. EG and PO explained the spreadsheet formula injection (SEC-008) and left it in place (security 233).
+  The dispatcher is reported in EG (architecture 50), named only among the deliberate non-changes in QM (25) and absent in PO (0).
+- **Claude Sonnet 5.6 at `xhigh`:** 5.1 to 7.5 minutes, 0.9 to 1.2 million tokens and US$ 0.69 to 0.97. UD named the MD5 password hashes (SEC-014) and the hard-coded secrets (SEC-015) without fixing them
+  (security 207) and did not report the dispatcher. PK and UD named the priority labels and left them (clean code 25). BUG-004 is fixed without being reported in all three (bugs 129).
+- **Claude Sonnet 5.6 at `medium`:** 2.4 to 3.0 minutes, 0.3 to 0.5 million tokens and US$ 0.33 to 0.39. SI and HI left SEC-014 and SEC-015 as UD did (207) and did not report the dispatcher. No run
+  simplified the priority labels (clean code 0, 38 and 0), and BUG-004 is again a silent fix in all three.
 
 ## Runs withdrawn for an incomplete record
 

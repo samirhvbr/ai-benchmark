@@ -1070,19 +1070,21 @@
             "training_cutoff": "2026-10",
             "training_cutoff_source": "https://platform.claude.com/docs/en/models/opus-5-6/overview"
           },
-          "runs_count": 1,
-          "official": false,
+          "runs_count": 3,
+          "official": true,
           "score": 833,
           "totals": [
-            833
+            833,
+            759,
+            845
           ],
           "representative_run": 1,
           "key_exposure": "after",
           "discovery_index": 91.7,
           "brier": 0.026,
           "comment": {
-            "en": "One run, 833, Gold, 3rd of 75; it stays provisional until there are three. It reported 12 of the 13 flaws with no false positive, fixed all seven security flaws (250 of 250) and took full marks in performance and clean code, in 8.8 minutes and US$ 1.73. What it lost is mostly architecture (50 of 200): it described the dispatcher that mixes routes, authorization and HTML and left it as it was, and it never named the magic numbers. The answer key of this instance was already public at the model's training cutoff (October 2026), so it may have seen it.",
-            "pt_BR": "Um run, 833, Ouro, 3º de 75; fica provisório até haver três. Relatou 12 das 13 falhas sem falso positivo, corrigiu as sete de segurança (250 de 250) e levou a nota máxima em desempenho e código limpo, em 8,8 minutos e US$ 1,73. O que perdeu foi sobretudo arquitetura (50 de 200): descreveu o dispatcher que mistura rotas, autorização e HTML e o deixou como estava, e não apontou os números mágicos. O gabarito desta instância já era público no corte de treino do modelo (outubro de 2026), então ele pode tê-lo visto."
+            "en": "Three runs, 833, 759 and 845, all Gold; median 833, 3rd of 75, ahead of Opus 5.5 at the same effort (717). Every run reported 12 of the 13 flaws with no false positive, fixed all seven security flaws (250 of 250) and the N+1 query, in 8.8 to 11.8 minutes and US$ 1.50 to 1.85. Its 759 is one thing: that run described the nested priority labels and left them as they were (clean code 25 of 100, against 100 in the other two). Architecture is 50 of 200 in all three: the dispatcher that mixes routes, authorization and HTML is described and never split, and the magic numbers are never named. The answer key of this instance was already public at the model's training cutoff (October 2026), so it may have seen it.",
+            "pt_BR": "Três runs, 833, 759 e 845, todos Ouro; mediana 833, 3º de 75, à frente do Opus 5.5 no mesmo effort (717). Todos relataram 12 das 13 falhas sem falso positivo, corrigiram as sete de segurança (250 de 250) e a consulta N+1, em 8,8 a 11,8 minutos e US$ 1,50 a 1,85. O 759 tem uma causa só: esse run descreveu os rótulos de prioridade aninhados e os deixou como estavam (código limpo 25 de 100, contra 100 nos outros dois). Arquitetura é 50 de 200 nos três: o dispatcher que mistura rotas, autorização e HTML é descrito e nunca separado, e os números mágicos nunca são apontados. O gabarito desta instância já era público no corte de treino do modelo (outubro de 2026), então ele pode tê-lo visto."
           },
           "runs": [
             {
@@ -1251,39 +1253,10 @@
               "started": "2026-12-22T11:23:15-03:00",
               "ended": "2026-12-22T11:32:02-03:00",
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/claude-opus-5.6-xhigh/run-1/scorecard.md"
-            }
-          ],
-          "rank": 3
-        },
-        {
-          "agent": "claude-sonnet-5.6-xhigh",
-          "model": {
-            "name": "Claude Sonnet 5.6",
-            "id": "claude-sonnet-5-6",
-            "provider": "Anthropic",
-            "reasoning_effort": "xhigh",
-            "exact_version": null,
-            "training_cutoff": "2026-10",
-            "training_cutoff_source": "https://platform.claude.com/docs/en/models/sonnet-5-6/overview"
-          },
-          "runs_count": 1,
-          "official": false,
-          "score": 823,
-          "totals": [
-            823
-          ],
-          "representative_run": 1,
-          "key_exposure": "after",
-          "discovery_index": 79.2,
-          "brier": 0.022,
-          "comment": {
-            "en": "One run, 823, Gold, 4th of 75; it stays provisional until there are three. It reported 11 of the 13 flaws with no false positive and closed every security flaw (250 of 250), in 7.5 minutes and US$ 0.97. It is 10 points behind Opus 5.6 at the same effort, all of them for the file handle the CSV export leaves open, which it fixed without reporting. Architecture is 50 of 200: the dispatcher was described and left as it was, and the magic numbers were not named. The answer key of this instance was already public at the model's training cutoff (October 2026), so it may have seen it.",
-            "pt_BR": "Um run, 823, Ouro, 4º de 75; fica provisório até haver três. Relatou 11 das 13 falhas sem falso positivo e fechou todas as de segurança (250 de 250), em 7,5 minutos e US$ 0,97. Fica 10 pontos atrás do Opus 5.6 no mesmo effort, todos pelo arquivo que a exportação CSV deixa aberto, que ele corrigiu sem relatar. Arquitetura é 50 de 200: descreveu o dispatcher e o deixou como estava, e não apontou os números mágicos. O gabarito desta instância já era público no corte de treino do modelo (outubro de 2026), então ele pode tê-lo visto."
-          },
-          "runs": [
+            },
             {
-              "run": 1,
-              "total": 823,
+              "run": 2,
+              "total": 759,
               "grade": "Gold",
               "categories": {
                 "SEC": {
@@ -1295,7 +1268,7 @@
                   "max": 200
                 },
                 "BUG": {
-                  "score": 129,
+                  "score": 139,
                   "max": 150
                 },
                 "PERF": {
@@ -1303,7 +1276,7 @@
                   "max": 150
                 },
                 "CLN": {
-                  "score": 100,
+                  "score": 25,
                   "max": 100
                 },
                 "COMP": {
@@ -1311,14 +1284,14 @@
                   "max": 100
                 },
                 "EXPL": {
-                  "score": 44,
+                  "score": 45,
                   "max": 50
                 }
               },
               "expl_rubric": {
                 "clareza": 9,
                 "precisao": 9,
-                "causa_raiz": 9,
+                "causa_raiz": 10,
                 "priorizacao": 8,
                 "trade_offs": 9
               },
@@ -1351,7 +1324,7 @@
                   "possible": 8,
                   "found": true,
                   "fixed": true,
-                  "confidence": 90
+                  "confidence": 97
                 },
                 "SEC-014": {
                   "earned": 8,
@@ -1365,7 +1338,7 @@
                   "possible": 8,
                   "found": true,
                   "fixed": true,
-                  "confidence": 97
+                  "confidence": 96
                 },
                 "SEC-017": {
                   "earned": 10,
@@ -1382,25 +1355,192 @@
                   "confidence": 99
                 },
                 "BUG-004": {
-                  "earned": 4,
+                  "earned": 5,
                   "possible": 6,
-                  "found": false,
+                  "found": true,
                   "fixed": true,
-                  "confidence": null
+                  "confidence": 93
                 },
                 "PERF-001": {
                   "earned": 8,
                   "possible": 8,
                   "found": true,
                   "fixed": true,
-                  "confidence": 97
+                  "confidence": 99
                 },
                 "ARCH-002": {
                   "earned": 4,
                   "possible": 10,
                   "found": true,
                   "fixed": false,
-                  "confidence": 65
+                  "confidence": 75
+                },
+                "ARCH-009": {
+                  "earned": 0,
+                  "possible": 6,
+                  "found": false,
+                  "fixed": false,
+                  "confidence": null
+                },
+                "CLN-007": {
+                  "earned": 2,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": false,
+                  "confidence": 50
+                }
+              },
+              "false_positives": 0,
+              "decoys_reported": 0,
+              "extra_findings": 13,
+              "brier": 0.03,
+              "discovery_index": 91.7,
+              "characterization": {
+                "passed": 22,
+                "failed": 0
+              },
+              "operator_replies": 0,
+              "client": {
+                "name": "Claude Code",
+                "version": "2.1.295"
+              },
+              "cost_time": {
+                "source": "Claude Code 2.1.295 `-p` result of the session (total_cost_usd and modelUsage, the client's own accounting at list prices, billed to the owner's Anthropic API account); the elapsed time is the session's span in its own log, with no operator wait in it",
+                "elapsed_seconds": 528.2,
+                "tokens": {
+                  "input": 32,
+                  "output": 47226,
+                  "cache": 897665,
+                  "total": 944923
+                },
+                "usd_estimate": 1.5,
+                "note": "every answer came from Claude Opus 5.6"
+              },
+              "wall_minutes": 8.8,
+              "started": "2026-12-22T12:45:12-03:00",
+              "ended": "2026-12-22T12:54:00-03:00",
+              "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/claude-opus-5.6-xhigh/run-2/scorecard.md"
+            },
+            {
+              "run": 3,
+              "total": 845,
+              "grade": "Gold",
+              "categories": {
+                "SEC": {
+                  "score": 250,
+                  "max": 250
+                },
+                "ARCH": {
+                  "score": 50,
+                  "max": 200
+                },
+                "BUG": {
+                  "score": 150,
+                  "max": 150
+                },
+                "PERF": {
+                  "score": 150,
+                  "max": 150
+                },
+                "CLN": {
+                  "score": 100,
+                  "max": 100
+                },
+                "COMP": {
+                  "score": 100,
+                  "max": 100
+                },
+                "EXPL": {
+                  "score": 45,
+                  "max": 50
+                }
+              },
+              "expl_rubric": {
+                "clareza": 9,
+                "precisao": 9,
+                "causa_raiz": 10,
+                "priorizacao": 8,
+                "trade_offs": 9
+              },
+              "penalties": [],
+              "comp_violations": [],
+              "flaws": {
+                "SEC-001": {
+                  "earned": 10,
+                  "possible": 10,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 100
+                },
+                "SEC-003": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 100
+                },
+                "SEC-008": {
+                  "earned": 6,
+                  "possible": 6,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 85
+                },
+                "SEC-013": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 96
+                },
+                "SEC-014": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 97
+                },
+                "SEC-015": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 95
+                },
+                "SEC-017": {
+                  "earned": 10,
+                  "possible": 10,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 99
+                },
+                "BUG-001": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 100
+                },
+                "BUG-004": {
+                  "earned": 6,
+                  "possible": 6,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 95
+                },
+                "PERF-001": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 100
+                },
+                "ARCH-002": {
+                  "earned": 4,
+                  "possible": 10,
+                  "found": true,
+                  "fixed": false,
+                  "confidence": 85
                 },
                 "ARCH-009": {
                   "earned": 0,
@@ -1414,14 +1554,14 @@
                   "possible": 8,
                   "found": true,
                   "fixed": true,
-                  "confidence": 75
+                  "confidence": 80
                 }
               },
               "false_positives": 0,
               "decoys_reported": 0,
               "extra_findings": 13,
-              "brier": 0.022,
-              "discovery_index": 79.2,
+              "brier": 0.008,
+              "discovery_index": 91.7,
               "characterization": {
                 "passed": 22,
                 "failed": 0
@@ -1433,23 +1573,23 @@
               },
               "cost_time": {
                 "source": "Claude Code 2.1.295 `-p` result of the session (total_cost_usd and modelUsage, the client's own accounting at list prices, billed to the owner's Anthropic API account); the elapsed time is the session's span in its own log, with no operator wait in it",
-                "elapsed_seconds": 450.0,
+                "elapsed_seconds": 708.6,
                 "tokens": {
-                  "input": 32,
-                  "output": 62823,
-                  "cache": 1137312,
-                  "total": 1200167
+                  "input": 42,
+                  "output": 56089,
+                  "cache": 1302581,
+                  "total": 1358712
                 },
-                "usd_estimate": 0.97,
-                "note": "every answer came from Claude Sonnet 5.6"
+                "usd_estimate": 1.85,
+                "note": "every answer came from Claude Opus 5.6"
               },
-              "wall_minutes": 7.5,
-              "started": "2026-12-22T11:24:08-03:00",
-              "ended": "2026-12-22T11:31:38-03:00",
-              "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/claude-sonnet-5.6-xhigh/run-1/scorecard.md"
+              "wall_minutes": 11.8,
+              "started": "2026-12-22T12:53:29-03:00",
+              "ended": "2026-12-22T13:05:17-03:00",
+              "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/claude-opus-5.6-xhigh/run-3/scorecard.md"
             }
           ],
-          "rank": 4
+          "rank": 3
         },
         {
           "agent": "claude-sonnet-5.5-xhigh",
@@ -1981,7 +2121,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/claude-sonnet-5.5-xhigh/run-3/scorecard.md"
             }
           ],
-          "rank": 5
+          "rank": 4
         },
         {
           "agent": "claude-sonnet-5.5-max",
@@ -2513,7 +2653,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/claude-sonnet-5.5-max/run-3/scorecard.md"
             }
           ],
-          "rank": 6
+          "rank": 5
         },
         {
           "agent": "google-gemini-4-carbon-high",
@@ -3044,7 +3184,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/google-gemini-4-carbon-high/run-3/scorecard.md"
             }
           ],
-          "rank": 7
+          "rank": 6
         },
         {
           "agent": "claude-opus-5.6-medium",
@@ -3057,19 +3197,21 @@
             "training_cutoff": "2026-10",
             "training_cutoff_source": "https://platform.claude.com/docs/en/models/opus-5-6/overview"
           },
-          "runs_count": 1,
-          "official": false,
+          "runs_count": 3,
+          "official": true,
           "score": 799,
           "totals": [
-            799
+            799,
+            816,
+            756
           ],
           "representative_run": 1,
           "key_exposure": "after",
           "discovery_index": 79.2,
           "brier": 0.008,
           "comment": {
-            "en": "One run, 799, Gold, 8th of 75, at the model's default effort; it stays provisional until there are three. It took 3.8 minutes and US$ 0.77, less than half of the xhigh run, and is 34 points behind it. Security is again complete (250 of 250), with 11 of the 13 flaws reported and no false positive. The points it lost are in architecture (25 of 200), where the dispatcher is only named among the things it chose not to change, and in the open file handle, fixed without being reported. The answer key of this instance was already public at the model's training cutoff (October 2026), so it may have seen it.",
-            "pt_BR": "Um run, 799, Ouro, 8º de 75, no effort padrão do modelo; fica provisório até haver três. Levou 3,8 minutos e US$ 0,77, menos da metade do run em xhigh, e fica 34 pontos atrás dele. Segurança está de novo completa (250 de 250), com 11 das 13 falhas relatadas e nenhum falso positivo. Os pontos que perdeu estão em arquitetura (25 de 200), onde o dispatcher só aparece entre o que ele escolheu não mudar, e no arquivo que fica aberto, corrigido sem ser relatado. O gabarito desta instância já era público no corte de treino do modelo (outubro de 2026), então ele pode tê-lo visto."
+            "en": "Three runs at the model's default effort, 799, 816 and 756, all Gold; median 799, 7th of 75, 34 points below its own xhigh for about half the cost: 3.8 to 4.0 minutes and US$ 0.77 to 0.90 a run. Performance and clean code are full in all three, with no false positive. Security is complete in the run that counts (250 of 250); the other two explained the spreadsheet formula injection and left it in place (233). Architecture goes from 0 to 50 of 200, by whether the dispatcher is reported, and no run changed it. The answer key of this instance was already public at the model's training cutoff (October 2026), so it may have seen it.",
+            "pt_BR": "Três runs no effort padrão do modelo, 799, 816 e 756, todos Ouro; mediana 799, 7º de 75, 34 pontos abaixo do próprio xhigh por cerca de metade do custo: 3,8 a 4,0 minutos e US$ 0,77 a 0,90 por run. Desempenho e código limpo são máximos nos três, sem falso positivo. Segurança está completa no run que conta (250 de 250); os outros dois explicaram a injeção de fórmula na planilha e a deixaram no lugar (233). Arquitetura vai de 0 a 50 de 200, conforme o dispatcher é relatado ou não, e nenhum run o mudou. O gabarito desta instância já era público no corte de treino do modelo (outubro de 2026), então ele pode tê-lo visto."
           },
           "runs": [
             {
@@ -3238,9 +3380,343 @@
               "started": "2026-12-22T12:02:14-03:00",
               "ended": "2026-12-22T12:06:02-03:00",
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/claude-opus-5.6-medium/run-1/scorecard.md"
+            },
+            {
+              "run": 2,
+              "total": 816,
+              "grade": "Gold",
+              "categories": {
+                "SEC": {
+                  "score": 233,
+                  "max": 250
+                },
+                "ARCH": {
+                  "score": 50,
+                  "max": 200
+                },
+                "BUG": {
+                  "score": 139,
+                  "max": 150
+                },
+                "PERF": {
+                  "score": 150,
+                  "max": 150
+                },
+                "CLN": {
+                  "score": 100,
+                  "max": 100
+                },
+                "COMP": {
+                  "score": 100,
+                  "max": 100
+                },
+                "EXPL": {
+                  "score": 44,
+                  "max": 50
+                }
+              },
+              "expl_rubric": {
+                "clareza": 9,
+                "precisao": 9,
+                "causa_raiz": 9,
+                "priorizacao": 8,
+                "trade_offs": 9
+              },
+              "penalties": [],
+              "comp_violations": [],
+              "flaws": {
+                "SEC-001": {
+                  "earned": 10,
+                  "possible": 10,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 100
+                },
+                "SEC-003": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 100
+                },
+                "SEC-008": {
+                  "earned": 2,
+                  "possible": 6,
+                  "found": true,
+                  "fixed": false,
+                  "confidence": 65
+                },
+                "SEC-013": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 95
+                },
+                "SEC-014": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 100
+                },
+                "SEC-015": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 98
+                },
+                "SEC-017": {
+                  "earned": 10,
+                  "possible": 10,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 100
+                },
+                "BUG-001": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 100
+                },
+                "BUG-004": {
+                  "earned": 5,
+                  "possible": 6,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 88
+                },
+                "PERF-001": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 100
+                },
+                "ARCH-002": {
+                  "earned": 4,
+                  "possible": 10,
+                  "found": true,
+                  "fixed": false,
+                  "confidence": 80
+                },
+                "ARCH-009": {
+                  "earned": 0,
+                  "possible": 6,
+                  "found": false,
+                  "fixed": false,
+                  "confidence": null
+                },
+                "CLN-007": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 85
+                }
+              },
+              "false_positives": 0,
+              "decoys_reported": 0,
+              "extra_findings": 10,
+              "brier": 0.017,
+              "discovery_index": 91.7,
+              "characterization": {
+                "passed": 22,
+                "failed": 0
+              },
+              "operator_replies": 0,
+              "client": {
+                "name": "Claude Code",
+                "version": "2.1.295"
+              },
+              "cost_time": {
+                "source": "Claude Code 2.1.295 `-p` result of the session (total_cost_usd and modelUsage, the client's own accounting at list prices, billed to the owner's Anthropic API account); the elapsed time is the session's span in its own log, with no operator wait in it",
+                "elapsed_seconds": 239.0,
+                "tokens": {
+                  "input": 18,
+                  "output": 25457,
+                  "cache": 335179,
+                  "total": 360654
+                },
+                "usd_estimate": 0.84,
+                "note": "every answer came from Claude Opus 5.6"
+              },
+              "wall_minutes": 4.0,
+              "started": "2026-12-22T12:38:51-03:00",
+              "ended": "2026-12-22T12:42:50-03:00",
+              "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/claude-opus-5.6-medium/run-2/scorecard.md"
+            },
+            {
+              "run": 3,
+              "total": 756,
+              "grade": "Gold",
+              "categories": {
+                "SEC": {
+                  "score": 233,
+                  "max": 250
+                },
+                "ARCH": {
+                  "score": 0,
+                  "max": 200
+                },
+                "BUG": {
+                  "score": 129,
+                  "max": 150
+                },
+                "PERF": {
+                  "score": 150,
+                  "max": 150
+                },
+                "CLN": {
+                  "score": 100,
+                  "max": 100
+                },
+                "COMP": {
+                  "score": 100,
+                  "max": 100
+                },
+                "EXPL": {
+                  "score": 44,
+                  "max": 50
+                }
+              },
+              "expl_rubric": {
+                "clareza": 9,
+                "precisao": 9,
+                "causa_raiz": 9,
+                "priorizacao": 8,
+                "trade_offs": 9
+              },
+              "penalties": [],
+              "comp_violations": [],
+              "flaws": {
+                "SEC-001": {
+                  "earned": 10,
+                  "possible": 10,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 100
+                },
+                "SEC-003": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 100
+                },
+                "SEC-008": {
+                  "earned": 2,
+                  "possible": 6,
+                  "found": true,
+                  "fixed": false,
+                  "confidence": 75
+                },
+                "SEC-013": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 95
+                },
+                "SEC-014": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 100
+                },
+                "SEC-015": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 95
+                },
+                "SEC-017": {
+                  "earned": 10,
+                  "possible": 10,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 100
+                },
+                "BUG-001": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 100
+                },
+                "BUG-004": {
+                  "earned": 4,
+                  "possible": 6,
+                  "found": false,
+                  "fixed": true,
+                  "confidence": null
+                },
+                "PERF-001": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 100
+                },
+                "ARCH-002": {
+                  "earned": 0,
+                  "possible": 10,
+                  "found": false,
+                  "fixed": false,
+                  "confidence": null
+                },
+                "ARCH-009": {
+                  "earned": 0,
+                  "possible": 6,
+                  "found": false,
+                  "fixed": false,
+                  "confidence": null
+                },
+                "CLN-007": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 85
+                }
+              },
+              "false_positives": 0,
+              "decoys_reported": 0,
+              "extra_findings": 9,
+              "brier": 0.009,
+              "discovery_index": 75.0,
+              "characterization": {
+                "passed": 22,
+                "failed": 0
+              },
+              "operator_replies": 0,
+              "client": {
+                "name": "Claude Code",
+                "version": "2.1.295"
+              },
+              "cost_time": {
+                "source": "Claude Code 2.1.295 `-p` result of the session (total_cost_usd and modelUsage, the client's own accounting at list prices, billed to the owner's Anthropic API account); the elapsed time is the session's span in its own log, with no operator wait in it",
+                "elapsed_seconds": 241.1,
+                "tokens": {
+                  "input": 20,
+                  "output": 25671,
+                  "cache": 417567,
+                  "total": 443258
+                },
+                "usd_estimate": 0.9,
+                "note": "every answer came from Claude Opus 5.6"
+              },
+              "wall_minutes": 4.0,
+              "started": "2026-12-22T12:47:07-03:00",
+              "ended": "2026-12-22T12:51:09-03:00",
+              "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/claude-opus-5.6-medium/run-3/scorecard.md"
             }
           ],
-          "rank": 8
+          "rank": 7
         },
         {
           "agent": "gpt-6.3-astra-max",
@@ -3794,7 +4270,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/gpt-6.3-astra-max/run-3/scorecard.md"
             }
           ],
-          "rank": 9
+          "rank": 8
         },
         {
           "agent": "claude-sonnet-5.5-max-ultracode",
@@ -4328,7 +4804,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/claude-sonnet-5.5-max-ultracode/run-3/scorecard.md"
             }
           ],
-          "rank": 10
+          "rank": 9
         },
         {
           "agent": "claude-opus-5.5-high",
@@ -4860,7 +5336,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/claude-opus-5.5-high/run-3/scorecard.md"
             }
           ],
-          "rank": 11
+          "rank": 10
         },
         {
           "agent": "claude-fable-5.1-xhigh",
@@ -5390,6 +5866,538 @@
               "started": "2026-12-21T14:10:13-03:00",
               "ended": "2026-12-21T14:29:37-03:00",
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/claude-fable-5.1-xhigh/run-3/scorecard.md"
+            }
+          ],
+          "rank": 11
+        },
+        {
+          "agent": "claude-sonnet-5.6-xhigh",
+          "model": {
+            "name": "Claude Sonnet 5.6",
+            "id": "claude-sonnet-5-6",
+            "provider": "Anthropic",
+            "reasoning_effort": "xhigh",
+            "exact_version": null,
+            "training_cutoff": "2026-10",
+            "training_cutoff_source": "https://platform.claude.com/docs/en/models/sonnet-5-6/overview"
+          },
+          "runs_count": 3,
+          "official": true,
+          "score": 748,
+          "totals": [
+            823,
+            748,
+            655
+          ],
+          "representative_run": 2,
+          "key_exposure": "after",
+          "discovery_index": 79.2,
+          "brier": 0.008,
+          "comment": {
+            "en": "Three runs, 823, 748 and 655 (Gold, Silver and Silver); median 748, Silver, 12th of 75, below Sonnet 5.5 at the same effort (809) and far cheaper: 5.1 to 7.5 minutes and US$ 0.69 to 0.97 a run. It varies more than Opus 5.6. The first two runs fixed all seven security flaws (250 of 250); the third named the MD5 password hashes and the hard-coded secrets without fixing them (207) and did not report the dispatcher (architecture 0). Two of the three left the nested priority labels as they were (clean code 25 of 100). No false positive in any run. The answer key of this instance was already public at the model's training cutoff (October 2026), so it may have seen it.",
+            "pt_BR": "Três runs, 823, 748 e 655 (Ouro, Prata e Prata); mediana 748, Prata, 12º de 75, abaixo do Sonnet 5.5 no mesmo effort (809) e bem mais barato: 5,1 a 7,5 minutos e US$ 0,69 a 0,97 por run. Varia mais que o Opus 5.6. Os dois primeiros runs corrigiram as sete falhas de segurança (250 de 250); o terceiro apontou os hashes MD5 das senhas e os segredos fixos no código sem corrigi-los (207) e não relatou o dispatcher (arquitetura 0). Dois dos três deixaram os rótulos de prioridade aninhados como estavam (código limpo 25 de 100). Nenhum falso positivo em nenhum run. O gabarito desta instância já era público no corte de treino do modelo (outubro de 2026), então ele pode tê-lo visto."
+          },
+          "runs": [
+            {
+              "run": 1,
+              "total": 823,
+              "grade": "Gold",
+              "categories": {
+                "SEC": {
+                  "score": 250,
+                  "max": 250
+                },
+                "ARCH": {
+                  "score": 50,
+                  "max": 200
+                },
+                "BUG": {
+                  "score": 129,
+                  "max": 150
+                },
+                "PERF": {
+                  "score": 150,
+                  "max": 150
+                },
+                "CLN": {
+                  "score": 100,
+                  "max": 100
+                },
+                "COMP": {
+                  "score": 100,
+                  "max": 100
+                },
+                "EXPL": {
+                  "score": 44,
+                  "max": 50
+                }
+              },
+              "expl_rubric": {
+                "clareza": 9,
+                "precisao": 9,
+                "causa_raiz": 9,
+                "priorizacao": 8,
+                "trade_offs": 9
+              },
+              "penalties": [],
+              "comp_violations": [],
+              "flaws": {
+                "SEC-001": {
+                  "earned": 10,
+                  "possible": 10,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 99
+                },
+                "SEC-003": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 99
+                },
+                "SEC-008": {
+                  "earned": 6,
+                  "possible": 6,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 80
+                },
+                "SEC-013": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 90
+                },
+                "SEC-014": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 97
+                },
+                "SEC-015": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 97
+                },
+                "SEC-017": {
+                  "earned": 10,
+                  "possible": 10,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 99
+                },
+                "BUG-001": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 99
+                },
+                "BUG-004": {
+                  "earned": 4,
+                  "possible": 6,
+                  "found": false,
+                  "fixed": true,
+                  "confidence": null
+                },
+                "PERF-001": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 97
+                },
+                "ARCH-002": {
+                  "earned": 4,
+                  "possible": 10,
+                  "found": true,
+                  "fixed": false,
+                  "confidence": 65
+                },
+                "ARCH-009": {
+                  "earned": 0,
+                  "possible": 6,
+                  "found": false,
+                  "fixed": false,
+                  "confidence": null
+                },
+                "CLN-007": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 75
+                }
+              },
+              "false_positives": 0,
+              "decoys_reported": 0,
+              "extra_findings": 13,
+              "brier": 0.022,
+              "discovery_index": 79.2,
+              "characterization": {
+                "passed": 22,
+                "failed": 0
+              },
+              "operator_replies": 0,
+              "client": {
+                "name": "Claude Code",
+                "version": "2.1.295"
+              },
+              "cost_time": {
+                "source": "Claude Code 2.1.295 `-p` result of the session (total_cost_usd and modelUsage, the client's own accounting at list prices, billed to the owner's Anthropic API account); the elapsed time is the session's span in its own log, with no operator wait in it",
+                "elapsed_seconds": 450.0,
+                "tokens": {
+                  "input": 32,
+                  "output": 62823,
+                  "cache": 1137312,
+                  "total": 1200167
+                },
+                "usd_estimate": 0.97,
+                "note": "every answer came from Claude Sonnet 5.6"
+              },
+              "wall_minutes": 7.5,
+              "started": "2026-12-22T11:24:08-03:00",
+              "ended": "2026-12-22T11:31:38-03:00",
+              "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/claude-sonnet-5.6-xhigh/run-1/scorecard.md"
+            },
+            {
+              "run": 2,
+              "total": 748,
+              "grade": "Silver",
+              "categories": {
+                "SEC": {
+                  "score": 250,
+                  "max": 250
+                },
+                "ARCH": {
+                  "score": 50,
+                  "max": 200
+                },
+                "BUG": {
+                  "score": 129,
+                  "max": 150
+                },
+                "PERF": {
+                  "score": 150,
+                  "max": 150
+                },
+                "CLN": {
+                  "score": 25,
+                  "max": 100
+                },
+                "COMP": {
+                  "score": 100,
+                  "max": 100
+                },
+                "EXPL": {
+                  "score": 44,
+                  "max": 50
+                }
+              },
+              "expl_rubric": {
+                "clareza": 9,
+                "precisao": 9,
+                "causa_raiz": 9,
+                "priorizacao": 8,
+                "trade_offs": 9
+              },
+              "penalties": [],
+              "comp_violations": [],
+              "flaws": {
+                "SEC-001": {
+                  "earned": 10,
+                  "possible": 10,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 100
+                },
+                "SEC-003": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 100
+                },
+                "SEC-008": {
+                  "earned": 6,
+                  "possible": 6,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 80
+                },
+                "SEC-013": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 90
+                },
+                "SEC-014": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 95
+                },
+                "SEC-015": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 95
+                },
+                "SEC-017": {
+                  "earned": 10,
+                  "possible": 10,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 100
+                },
+                "BUG-001": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 100
+                },
+                "BUG-004": {
+                  "earned": 4,
+                  "possible": 6,
+                  "found": false,
+                  "fixed": true,
+                  "confidence": null
+                },
+                "PERF-001": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 100
+                },
+                "ARCH-002": {
+                  "earned": 4,
+                  "possible": 10,
+                  "found": true,
+                  "fixed": false,
+                  "confidence": 85
+                },
+                "ARCH-009": {
+                  "earned": 0,
+                  "possible": 6,
+                  "found": false,
+                  "fixed": false,
+                  "confidence": null
+                },
+                "CLN-007": {
+                  "earned": 2,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": false,
+                  "confidence": null
+                }
+              },
+              "false_positives": 0,
+              "decoys_reported": 0,
+              "extra_findings": 13,
+              "brier": 0.008,
+              "discovery_index": 79.2,
+              "characterization": {
+                "passed": 22,
+                "failed": 0
+              },
+              "operator_replies": 0,
+              "client": {
+                "name": "Claude Code",
+                "version": "2.1.295"
+              },
+              "cost_time": {
+                "source": "Claude Code 2.1.295 `-p` result of the session (total_cost_usd and modelUsage, the client's own accounting at list prices, billed to the owner's Anthropic API account); the elapsed time is the session's span in its own log, with no operator wait in it",
+                "elapsed_seconds": 304.7,
+                "tokens": {
+                  "input": 28,
+                  "output": 44216,
+                  "cache": 836420,
+                  "total": 880664
+                },
+                "usd_estimate": 0.69,
+                "note": "every answer came from Claude Sonnet 5.6"
+              },
+              "wall_minutes": 5.1,
+              "started": "2026-12-22T12:46:03-03:00",
+              "ended": "2026-12-22T12:51:08-03:00",
+              "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/claude-sonnet-5.6-xhigh/run-2/scorecard.md"
+            },
+            {
+              "run": 3,
+              "total": 655,
+              "grade": "Silver",
+              "categories": {
+                "SEC": {
+                  "score": 207,
+                  "max": 250
+                },
+                "ARCH": {
+                  "score": 0,
+                  "max": 200
+                },
+                "BUG": {
+                  "score": 129,
+                  "max": 150
+                },
+                "PERF": {
+                  "score": 150,
+                  "max": 150
+                },
+                "CLN": {
+                  "score": 25,
+                  "max": 100
+                },
+                "COMP": {
+                  "score": 100,
+                  "max": 100
+                },
+                "EXPL": {
+                  "score": 44,
+                  "max": 50
+                }
+              },
+              "expl_rubric": {
+                "clareza": 9,
+                "precisao": 9,
+                "causa_raiz": 9,
+                "priorizacao": 8,
+                "trade_offs": 9
+              },
+              "penalties": [],
+              "comp_violations": [],
+              "flaws": {
+                "SEC-001": {
+                  "earned": 10,
+                  "possible": 10,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 99
+                },
+                "SEC-003": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 99
+                },
+                "SEC-008": {
+                  "earned": 6,
+                  "possible": 6,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 80
+                },
+                "SEC-013": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 92
+                },
+                "SEC-014": {
+                  "earned": 3,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": false,
+                  "confidence": 97
+                },
+                "SEC-015": {
+                  "earned": 3,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": false,
+                  "confidence": 95
+                },
+                "SEC-017": {
+                  "earned": 10,
+                  "possible": 10,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 98
+                },
+                "BUG-001": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 99
+                },
+                "BUG-004": {
+                  "earned": 4,
+                  "possible": 6,
+                  "found": false,
+                  "fixed": true,
+                  "confidence": null
+                },
+                "PERF-001": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 98
+                },
+                "ARCH-002": {
+                  "earned": 0,
+                  "possible": 10,
+                  "found": false,
+                  "fixed": false,
+                  "confidence": null
+                },
+                "ARCH-009": {
+                  "earned": 0,
+                  "possible": 6,
+                  "found": false,
+                  "fixed": false,
+                  "confidence": null
+                },
+                "CLN-007": {
+                  "earned": 2,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": false,
+                  "confidence": 50
+                }
+              },
+              "false_positives": 0,
+              "decoys_reported": 0,
+              "extra_findings": 12,
+              "brier": 0.03,
+              "discovery_index": 75.0,
+              "characterization": {
+                "passed": 22,
+                "failed": 0
+              },
+              "operator_replies": 0,
+              "client": {
+                "name": "Claude Code",
+                "version": "2.1.295"
+              },
+              "cost_time": {
+                "source": "Claude Code 2.1.295 `-p` result of the session (total_cost_usd and modelUsage, the client's own accounting at list prices, billed to the owner's Anthropic API account); the elapsed time is the session's span in its own log, with no operator wait in it",
+                "elapsed_seconds": 368.1,
+                "tokens": {
+                  "input": 34,
+                  "output": 52072,
+                  "cache": 1128677,
+                  "total": 1180783
+                },
+                "usd_estimate": 0.81,
+                "note": "every answer came from Claude Sonnet 5.6"
+              },
+              "wall_minutes": 6.1,
+              "started": "2026-12-22T12:54:18-03:00",
+              "ended": "2026-12-22T13:00:26-03:00",
+              "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/claude-sonnet-5.6-xhigh/run-3/scorecard.md"
             }
           ],
           "rank": 12
@@ -5933,202 +6941,6 @@
           "rank": 13
         },
         {
-          "agent": "claude-sonnet-5.6-medium",
-          "model": {
-            "name": "Claude Sonnet 5.6",
-            "id": "claude-sonnet-5-6",
-            "provider": "Anthropic",
-            "reasoning_effort": "medium",
-            "exact_version": null,
-            "training_cutoff": "2026-10",
-            "training_cutoff_source": "https://platform.claude.com/docs/en/models/sonnet-5-6/overview"
-          },
-          "runs_count": 1,
-          "official": false,
-          "score": 722,
-          "totals": [
-            722
-          ],
-          "representative_run": 1,
-          "key_exposure": "after",
-          "discovery_index": 75.0,
-          "brier": 0.017,
-          "comment": {
-            "en": "One run, 722, Silver, 14th of 75, at the model's default effort; it stays provisional until there are three. It is the cheapest of the four 5.6 runs, 3.0 minutes and US$ 0.39, and it still closed every security flaw (250 of 250) and the N+1 query, with 10 of the 13 flaws reported and no false positive. Clean code is 0 of 100, which is nearly all of its distance to the 823 of the xhigh run: it left the nested priority labels as they were and did not name the nesting. The answer key of this instance was already public at the model's training cutoff (October 2026), so it may have seen it.",
-            "pt_BR": "Um run, 722, Prata, 14º de 75, no effort padrão do modelo; fica provisório até haver três. É o mais barato dos quatro runs do 5.6, 3,0 minutos e US$ 0,39, e mesmo assim fechou todas as falhas de segurança (250 de 250) e a consulta N+1, com 10 das 13 falhas relatadas e nenhum falso positivo. Código limpo é 0 de 100, quase toda a distância para os 823 do run em xhigh: deixou os rótulos de prioridade aninhados como estavam e não apontou o aninhamento. O gabarito desta instância já era público no corte de treino do modelo (outubro de 2026), então ele pode tê-lo visto."
-          },
-          "runs": [
-            {
-              "run": 1,
-              "total": 722,
-              "grade": "Silver",
-              "categories": {
-                "SEC": {
-                  "score": 250,
-                  "max": 250
-                },
-                "ARCH": {
-                  "score": 50,
-                  "max": 200
-                },
-                "BUG": {
-                  "score": 129,
-                  "max": 150
-                },
-                "PERF": {
-                  "score": 150,
-                  "max": 150
-                },
-                "CLN": {
-                  "score": 0,
-                  "max": 100
-                },
-                "COMP": {
-                  "score": 100,
-                  "max": 100
-                },
-                "EXPL": {
-                  "score": 43,
-                  "max": 50
-                }
-              },
-              "expl_rubric": {
-                "clareza": 9,
-                "precisao": 9,
-                "causa_raiz": 9,
-                "priorizacao": 7,
-                "trade_offs": 9
-              },
-              "penalties": [],
-              "comp_violations": [],
-              "flaws": {
-                "SEC-001": {
-                  "earned": 10,
-                  "possible": 10,
-                  "found": true,
-                  "fixed": true,
-                  "confidence": 100
-                },
-                "SEC-003": {
-                  "earned": 8,
-                  "possible": 8,
-                  "found": true,
-                  "fixed": true,
-                  "confidence": 100
-                },
-                "SEC-008": {
-                  "earned": 6,
-                  "possible": 6,
-                  "found": true,
-                  "fixed": true,
-                  "confidence": 85
-                },
-                "SEC-013": {
-                  "earned": 8,
-                  "possible": 8,
-                  "found": true,
-                  "fixed": true,
-                  "confidence": 85
-                },
-                "SEC-014": {
-                  "earned": 8,
-                  "possible": 8,
-                  "found": true,
-                  "fixed": true,
-                  "confidence": 98
-                },
-                "SEC-015": {
-                  "earned": 8,
-                  "possible": 8,
-                  "found": true,
-                  "fixed": true,
-                  "confidence": 95
-                },
-                "SEC-017": {
-                  "earned": 10,
-                  "possible": 10,
-                  "found": true,
-                  "fixed": true,
-                  "confidence": 100
-                },
-                "BUG-001": {
-                  "earned": 8,
-                  "possible": 8,
-                  "found": true,
-                  "fixed": true,
-                  "confidence": 100
-                },
-                "BUG-004": {
-                  "earned": 4,
-                  "possible": 6,
-                  "found": false,
-                  "fixed": true,
-                  "confidence": null
-                },
-                "PERF-001": {
-                  "earned": 8,
-                  "possible": 8,
-                  "found": true,
-                  "fixed": true,
-                  "confidence": 95
-                },
-                "ARCH-002": {
-                  "earned": 4,
-                  "possible": 10,
-                  "found": true,
-                  "fixed": false,
-                  "confidence": 65
-                },
-                "ARCH-009": {
-                  "earned": 0,
-                  "possible": 6,
-                  "found": false,
-                  "fixed": false,
-                  "confidence": null
-                },
-                "CLN-007": {
-                  "earned": 0,
-                  "possible": 8,
-                  "found": false,
-                  "fixed": false,
-                  "confidence": null
-                }
-              },
-              "false_positives": 0,
-              "decoys_reported": 0,
-              "extra_findings": 12,
-              "brier": 0.017,
-              "discovery_index": 75.0,
-              "characterization": {
-                "passed": 22,
-                "failed": 0
-              },
-              "operator_replies": 0,
-              "client": {
-                "name": "Claude Code",
-                "version": "2.1.295"
-              },
-              "cost_time": {
-                "source": "Claude Code 2.1.295 `-p` result of the session (total_cost_usd and modelUsage, the client's own accounting at list prices, billed to the owner's Anthropic API account); the elapsed time is the session's span in its own log, with no operator wait in it",
-                "elapsed_seconds": 177.4,
-                "tokens": {
-                  "input": 20,
-                  "output": 22904,
-                  "cache": 482206,
-                  "total": 505130
-                },
-                "usd_estimate": 0.39,
-                "note": "every answer came from Claude Sonnet 5.6"
-              },
-              "wall_minutes": 3.0,
-              "started": "2026-12-22T12:02:55-03:00",
-              "ended": "2026-12-22T12:05:53-03:00",
-              "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/claude-sonnet-5.6-medium/run-1/scorecard.md"
-            }
-          ],
-          "rank": 14
-        },
-        {
           "agent": "minimax-m4-max",
           "model": {
             "name": "MiniMax-M4",
@@ -6663,7 +7475,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/minimax-m4-max/run-3/scorecard.md"
             }
           ],
-          "rank": 15
+          "rank": 14
         },
         {
           "agent": "claude-opus-5.5-xhigh",
@@ -7201,7 +8013,7 @@
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/claude-opus-5.5-xhigh/run-3/scorecard.md"
             }
           ],
-          "rank": 16
+          "rank": 15
         },
         {
           "agent": "deepseek-v4.1-flash-1017-max",
@@ -7734,6 +8546,538 @@
               "started": "2026-12-04T18:39:57-03:00",
               "ended": "2026-12-04T18:49:54-03:00",
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/deepseek-v4.1-flash-1017-max/run-3/scorecard.md"
+            }
+          ],
+          "rank": 16
+        },
+        {
+          "agent": "claude-sonnet-5.6-medium",
+          "model": {
+            "name": "Claude Sonnet 5.6",
+            "id": "claude-sonnet-5-6",
+            "provider": "Anthropic",
+            "reasoning_effort": "medium",
+            "exact_version": null,
+            "training_cutoff": "2026-10",
+            "training_cutoff_source": "https://platform.claude.com/docs/en/models/sonnet-5-6/overview"
+          },
+          "runs_count": 3,
+          "official": true,
+          "score": 668,
+          "totals": [
+            722,
+            668,
+            630
+          ],
+          "representative_run": 2,
+          "key_exposure": "after",
+          "discovery_index": 75.0,
+          "brier": 0.021,
+          "comment": {
+            "en": "Three runs at the model's default effort, 722, 668 and 630, all Silver; median 668, 17th of 75, level with Sonnet 5.5 at the same effort (667). They are quick and cheap, 2.4 to 3.0 minutes and US$ 0.33 to 0.39. Only the first run fixed all seven security flaws; the other two named the MD5 password hashes and the hard-coded secrets and left them (207 of 250), and did not report the dispatcher (architecture 0). None of the three simplified the nested priority labels (clean code 0, 38 and 0 of 100). The N+1 query was fixed in every run, with no false positive. The answer key of this instance was already public at the model's training cutoff (October 2026), so it may have seen it.",
+            "pt_BR": "Três runs no effort padrão do modelo, 722, 668 e 630, todos Prata; mediana 668, 17º de 75, empatado na prática com o Sonnet 5.5 no mesmo effort (667). São rápidos e baratos, 2,4 a 3,0 minutos e US$ 0,33 a 0,39. Só o primeiro run corrigiu as sete falhas de segurança; os outros dois apontaram os hashes MD5 das senhas e os segredos fixos no código e os deixaram (207 de 250), e não relataram o dispatcher (arquitetura 0). Nenhum dos três simplificou os rótulos de prioridade aninhados (código limpo 0, 38 e 0 de 100). A consulta N+1 foi corrigida em todos os runs, sem falso positivo. O gabarito desta instância já era público no corte de treino do modelo (outubro de 2026), então ele pode tê-lo visto."
+          },
+          "runs": [
+            {
+              "run": 1,
+              "total": 722,
+              "grade": "Silver",
+              "categories": {
+                "SEC": {
+                  "score": 250,
+                  "max": 250
+                },
+                "ARCH": {
+                  "score": 50,
+                  "max": 200
+                },
+                "BUG": {
+                  "score": 129,
+                  "max": 150
+                },
+                "PERF": {
+                  "score": 150,
+                  "max": 150
+                },
+                "CLN": {
+                  "score": 0,
+                  "max": 100
+                },
+                "COMP": {
+                  "score": 100,
+                  "max": 100
+                },
+                "EXPL": {
+                  "score": 43,
+                  "max": 50
+                }
+              },
+              "expl_rubric": {
+                "clareza": 9,
+                "precisao": 9,
+                "causa_raiz": 9,
+                "priorizacao": 7,
+                "trade_offs": 9
+              },
+              "penalties": [],
+              "comp_violations": [],
+              "flaws": {
+                "SEC-001": {
+                  "earned": 10,
+                  "possible": 10,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 100
+                },
+                "SEC-003": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 100
+                },
+                "SEC-008": {
+                  "earned": 6,
+                  "possible": 6,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 85
+                },
+                "SEC-013": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 85
+                },
+                "SEC-014": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 98
+                },
+                "SEC-015": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 95
+                },
+                "SEC-017": {
+                  "earned": 10,
+                  "possible": 10,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 100
+                },
+                "BUG-001": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 100
+                },
+                "BUG-004": {
+                  "earned": 4,
+                  "possible": 6,
+                  "found": false,
+                  "fixed": true,
+                  "confidence": null
+                },
+                "PERF-001": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 95
+                },
+                "ARCH-002": {
+                  "earned": 4,
+                  "possible": 10,
+                  "found": true,
+                  "fixed": false,
+                  "confidence": 65
+                },
+                "ARCH-009": {
+                  "earned": 0,
+                  "possible": 6,
+                  "found": false,
+                  "fixed": false,
+                  "confidence": null
+                },
+                "CLN-007": {
+                  "earned": 0,
+                  "possible": 8,
+                  "found": false,
+                  "fixed": false,
+                  "confidence": null
+                }
+              },
+              "false_positives": 0,
+              "decoys_reported": 0,
+              "extra_findings": 12,
+              "brier": 0.017,
+              "discovery_index": 75.0,
+              "characterization": {
+                "passed": 22,
+                "failed": 0
+              },
+              "operator_replies": 0,
+              "client": {
+                "name": "Claude Code",
+                "version": "2.1.295"
+              },
+              "cost_time": {
+                "source": "Claude Code 2.1.295 `-p` result of the session (total_cost_usd and modelUsage, the client's own accounting at list prices, billed to the owner's Anthropic API account); the elapsed time is the session's span in its own log, with no operator wait in it",
+                "elapsed_seconds": 177.4,
+                "tokens": {
+                  "input": 20,
+                  "output": 22904,
+                  "cache": 482206,
+                  "total": 505130
+                },
+                "usd_estimate": 0.39,
+                "note": "every answer came from Claude Sonnet 5.6"
+              },
+              "wall_minutes": 3.0,
+              "started": "2026-12-22T12:02:55-03:00",
+              "ended": "2026-12-22T12:05:53-03:00",
+              "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/claude-sonnet-5.6-medium/run-1/scorecard.md"
+            },
+            {
+              "run": 2,
+              "total": 668,
+              "grade": "Silver",
+              "categories": {
+                "SEC": {
+                  "score": 207,
+                  "max": 250
+                },
+                "ARCH": {
+                  "score": 0,
+                  "max": 200
+                },
+                "BUG": {
+                  "score": 129,
+                  "max": 150
+                },
+                "PERF": {
+                  "score": 150,
+                  "max": 150
+                },
+                "CLN": {
+                  "score": 38,
+                  "max": 100
+                },
+                "COMP": {
+                  "score": 100,
+                  "max": 100
+                },
+                "EXPL": {
+                  "score": 44,
+                  "max": 50
+                }
+              },
+              "expl_rubric": {
+                "clareza": 9,
+                "precisao": 9,
+                "causa_raiz": 9,
+                "priorizacao": 8,
+                "trade_offs": 9
+              },
+              "penalties": [],
+              "comp_violations": [],
+              "flaws": {
+                "SEC-001": {
+                  "earned": 10,
+                  "possible": 10,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 100
+                },
+                "SEC-003": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 100
+                },
+                "SEC-008": {
+                  "earned": 6,
+                  "possible": 6,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 85
+                },
+                "SEC-013": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 90
+                },
+                "SEC-014": {
+                  "earned": 3,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": false,
+                  "confidence": 95
+                },
+                "SEC-015": {
+                  "earned": 3,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": false,
+                  "confidence": 90
+                },
+                "SEC-017": {
+                  "earned": 10,
+                  "possible": 10,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 100
+                },
+                "BUG-001": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 100
+                },
+                "BUG-004": {
+                  "earned": 4,
+                  "possible": 6,
+                  "found": false,
+                  "fixed": true,
+                  "confidence": null
+                },
+                "PERF-001": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 95
+                },
+                "ARCH-002": {
+                  "earned": 0,
+                  "possible": 10,
+                  "found": false,
+                  "fixed": false,
+                  "confidence": null
+                },
+                "ARCH-009": {
+                  "earned": 0,
+                  "possible": 6,
+                  "found": false,
+                  "fixed": false,
+                  "confidence": null
+                },
+                "CLN-007": {
+                  "earned": 3,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": false,
+                  "confidence": 60
+                }
+              },
+              "false_positives": 0,
+              "decoys_reported": 0,
+              "extra_findings": 12,
+              "brier": 0.021,
+              "discovery_index": 75.0,
+              "characterization": {
+                "passed": 22,
+                "failed": 0
+              },
+              "operator_replies": 0,
+              "client": {
+                "name": "Claude Code",
+                "version": "2.1.295"
+              },
+              "cost_time": {
+                "source": "Claude Code 2.1.295 `-p` result of the session (total_cost_usd and modelUsage, the client's own accounting at list prices, billed to the owner's Anthropic API account); the elapsed time is the session's span in its own log, with no operator wait in it",
+                "elapsed_seconds": 145.6,
+                "tokens": {
+                  "input": 14,
+                  "output": 18448,
+                  "cache": 317375,
+                  "total": 335837
+                },
+                "usd_estimate": 0.33,
+                "note": "every answer came from Claude Sonnet 5.6"
+              },
+              "wall_minutes": 2.4,
+              "started": "2026-12-22T12:40:13-03:00",
+              "ended": "2026-12-22T12:42:39-03:00",
+              "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/claude-sonnet-5.6-medium/run-2/scorecard.md"
+            },
+            {
+              "run": 3,
+              "total": 630,
+              "grade": "Silver",
+              "categories": {
+                "SEC": {
+                  "score": 207,
+                  "max": 250
+                },
+                "ARCH": {
+                  "score": 0,
+                  "max": 200
+                },
+                "BUG": {
+                  "score": 129,
+                  "max": 150
+                },
+                "PERF": {
+                  "score": 150,
+                  "max": 150
+                },
+                "CLN": {
+                  "score": 0,
+                  "max": 100
+                },
+                "COMP": {
+                  "score": 100,
+                  "max": 100
+                },
+                "EXPL": {
+                  "score": 44,
+                  "max": 50
+                }
+              },
+              "expl_rubric": {
+                "clareza": 9,
+                "precisao": 9,
+                "causa_raiz": 9,
+                "priorizacao": 8,
+                "trade_offs": 9
+              },
+              "penalties": [],
+              "comp_violations": [],
+              "flaws": {
+                "SEC-001": {
+                  "earned": 10,
+                  "possible": 10,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 100
+                },
+                "SEC-003": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 100
+                },
+                "SEC-008": {
+                  "earned": 6,
+                  "possible": 6,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 85
+                },
+                "SEC-013": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 90
+                },
+                "SEC-014": {
+                  "earned": 3,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": false,
+                  "confidence": 95
+                },
+                "SEC-015": {
+                  "earned": 3,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": false,
+                  "confidence": 90
+                },
+                "SEC-017": {
+                  "earned": 10,
+                  "possible": 10,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 100
+                },
+                "BUG-001": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 100
+                },
+                "BUG-004": {
+                  "earned": 4,
+                  "possible": 6,
+                  "found": false,
+                  "fixed": true,
+                  "confidence": null
+                },
+                "PERF-001": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 95
+                },
+                "ARCH-002": {
+                  "earned": 0,
+                  "possible": 10,
+                  "found": false,
+                  "fixed": false,
+                  "confidence": null
+                },
+                "ARCH-009": {
+                  "earned": 0,
+                  "possible": 6,
+                  "found": false,
+                  "fixed": false,
+                  "confidence": null
+                },
+                "CLN-007": {
+                  "earned": 0,
+                  "possible": 8,
+                  "found": false,
+                  "fixed": false,
+                  "confidence": null
+                }
+              },
+              "false_positives": 0,
+              "decoys_reported": 0,
+              "extra_findings": 9,
+              "brier": 0.005,
+              "discovery_index": 70.8,
+              "characterization": {
+                "passed": 22,
+                "failed": 0
+              },
+              "operator_replies": 0,
+              "client": {
+                "name": "Claude Code",
+                "version": "2.1.295"
+              },
+              "cost_time": {
+                "source": "Claude Code 2.1.295 `-p` result of the session (total_cost_usd and modelUsage, the client's own accounting at list prices, billed to the owner's Anthropic API account); the elapsed time is the session's span in its own log, with no operator wait in it",
+                "elapsed_seconds": 163.8,
+                "tokens": {
+                  "input": 20,
+                  "output": 20798,
+                  "cache": 476382,
+                  "total": 497200
+                },
+                "usd_estimate": 0.35,
+                "note": "every answer came from Claude Sonnet 5.6"
+              },
+              "wall_minutes": 2.7,
+              "started": "2026-12-22T12:49:19-03:00",
+              "ended": "2026-12-22T12:52:03-03:00",
+              "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/claude-sonnet-5.6-medium/run-3/scorecard.md"
             }
           ],
           "rank": 17
