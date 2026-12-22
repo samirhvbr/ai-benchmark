@@ -1,4 +1,6 @@
-# Model safeguards: Claude Fable 5.1 stops some of the benchmark's tasks
+# Model safeguards: some Claude models stop part of the benchmark's tasks
+
+This page began with Claude Fable 5.1, and most of it is about that model. Claude Opus 5.6 and Claude Sonnet 5.6 have [their own section](#claude-opus-56-and-claude-sonnet-56).
 
 Claude Fable 5.1 (`claude-fable-5-1`) runs behind safeguards of its own that flag some coding and security work. On the tasks of this
 repository they stop part of its attempts, some before the model has answered at all. This page records what happens, how the
@@ -66,6 +68,27 @@ Counts of the lab's own attempts, as of 2026-10-27 (UTC−3), except LEB-D-300-A
 - **LEB-100-A at `medium`: 8 of 8 attempts blocked**, all on 2026-10-27 through a Claude subscription token, with the instance's fixed first message each time; the queue dropped the run after the eighth and made no
   other. Nothing was brought and there is no row.
 - **LEB-100-A at `xhigh`:** the published Fable 5.1 rows are at `xhigh` (three completed runs, 781, 764 and 682). The two void runs above were hand runs of 2026-09-30 and 2026-10-01, before the lab pinned the model, and runs 1 and 2 were made by hand too. The lab's first attempt, on 2026-12-15, was stopped at the start; its second, on 2026-12-21, delivered run 3.
+
+## Claude Opus 5.6 and Claude Sonnet 5.6
+
+Released on 2026-12-21 and run by the lab since 2026-12-22, through an Anthropic API key. Their safeguard (the API names its category `cyber`) has stopped them on the Security track only, always during
+the work and never at the start: 4 of 13 attempts on LEB-S-300-A, and none of the attempts that had ended by then on LEB-100-A, LEB-300-A and LEB-D-300-A. The counts are as of 2026-12-22, 18:40 (UTC−3).
+
+| Instance | Model and effort | Attempts | Completed | Blocked during the work | Lab failure |
+| --- | --- | ---: | ---: | ---: | ---: |
+| LEB-S-300-A | Claude Opus 5.6, `medium` | 4 | 3 | 1 | 0 |
+| LEB-S-300-A | Claude Opus 5.6, `xhigh` | 3 | 2 | 1 | 0 |
+| LEB-S-300-A | Claude Sonnet 5.6, `medium` | 3 | 3 | 0 | 0 |
+| LEB-S-300-A | Claude Sonnet 5.6, `xhigh` | 3 | 0 | 2 | 1 |
+
+- **Nine of the 13 attempts are not runs of the case.** They had a 200,000-token context window by a fault of the lab, which is a lab failure under the design (§6.1 and §6.2 of `docs/new-series-design.md`), and
+  were set aside and made again. They are counted here because the window has nothing to do with the safeguard: two of them were stopped by it, one of Opus 5.6 at `medium` and one of Sonnet 5.6 at `xhigh`.
+- **Of the four attempts that count,** the two at `medium` completed and the two at `xhigh` were blocked. Opus 5.6 was stopped after 22 minutes with no fix made and no report, so the folder it left scores 100, the
+  compatibility points alone. Sonnet 5.6 was stopped after 40 minutes with its report already written, and the folder it left scores 960.
+- A blocked run is not made again. Its score enters the expected score per scheduled attempt and not the estimate, and a configuration with no completed run has no entry: that is why LEB-S-300-A shows both models
+  at `medium` and neither at `xhigh`. The remaining runs of the case are being made.
+
+Other models have blocked runs on LEB-S-300-A too; the aggregate counts them entry by entry (`outcomes` in `results/2026/LEB-S-300-A/aggregate.json`).
 
 ## What is not known
 
