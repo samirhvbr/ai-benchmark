@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.423`
+**Versão atual:** `0.2.424`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,12 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.424` — 2026-12-22 — LEB-300-A adds Claude Opus 5.6 and Claude Sonnet 5.6 at xhigh and medium, one run each: 889, 864, 855 and 812, provisional
+
+Claude Opus 5.6 and Claude Sonnet 5.6 enter LEB-300-A at `xhigh` and `medium`, one run of three each, all Gold: Opus 5.6 scores 889 at `xhigh` (3rd of 48) and 864 at `medium` (7th); Sonnet 5.6 scores 855
+at `xhigh` (tied 9th) and 812 at `medium` (14th). The entries are provisional: the official score of this instance is the median of three runs, and the other two follow. The readings say since when the answer key is public,
+and that one earlier attempt of each configuration ran with a smaller context window than the model's own, by a fault of the lab, and was made again.
 
 ### `0.2.423` — 2026-12-22 — LEB-D-300-A: second run of Claude Opus 5.6 and Claude Sonnet 5.6 at xhigh and medium, means of 942.5, 933, 827.5 and 744.5, provisional
 
