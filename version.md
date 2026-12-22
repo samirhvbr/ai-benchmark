@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.426`
+**Versão atual:** `0.2.427`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,10 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.427` — 2026-12-22 — docs/model-safeguards.md brings the Claude 5.6 count on LEB-S-300-A to 4 stopped attempts of 17
+
+Four more attempts of Claude Opus 5.6 and Claude Sonnet 5.6 on LEB-S-300-A, all completed: the models' own safeguards have stopped 4 of 17. The section also says what the two blocked runs at `xhigh` mean for the entries that LEB-S-300-A now has at that effort.
 
 ### `0.2.426` — 2026-12-22 — LEB-S-300-A: Claude Opus 5.6 and Claude Sonnet 5.6 enter at xhigh (995 and 994, one completed run of two) and get a second run at medium, provisional
 
