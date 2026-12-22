@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.411`
+**Versão atual:** `0.2.412`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,13 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.412` — 2026-12-22 — LEB-300-A brings Claude Fable 5.1 at high to three runs: 836, 827 and 891, median 836, Gold, 10th of 44
+
+- **LEB-300-A, Claude Fable 5.1 at `high`:** runs 2 (827, Gold) and 3 (891, Gold) of 2026-12-21 join run 1 (836, Gold, 2026-10-10). The entry has its three runs and is official: the median, **836**, Gold, stays 10th of 44. Both new runs went through the unattended lab and each delivered on its first attempt, with no stop by the model's safeguard. Each was judged blind (matching and report): no penalty, no compatibility violation and no false positive; reports rated 44 of 50 in both.
+- The session minutes of the two new runs are 30.2 and 47.9. Their run records had copied run 1's operator wait between the stages (18.2 minutes) at filing; the transcripts show no wait (the lab sends the stage 2 message at once), so the private records were corrected to 0 before this export.
+- A run of 2026-10-12 that the operator interrupted with ESC in the first stage stays out of the entry, on the owner's decision of 2026-12-21.
+- The reading of the entry is rewritten for three runs. Only `results/2026/LEB-300-A/aggregate.json`, `results/results.json` and the LEB-300-A table of `results/README.md` change.
 
 ### `0.2.411` — 2026-12-17 — LEB-S-300-A brings Grok 4.7 at xhigh to three runs: 961, 610 blocked during the work and 963, mean 962, Platinum, 16th of 45
 
