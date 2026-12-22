@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.422`
+**Versão atual:** `0.2.423`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,12 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.423` — 2026-12-22 — LEB-D-300-A: second run of Claude Opus 5.6 and Claude Sonnet 5.6 at xhigh and medium, means of 942.5, 933, 827.5 and 744.5, provisional
+
+The second run of each of the four Claude 5.6 configurations on the Default track. Opus 5.6 has a mean of 942.5 at `xhigh` (954 and 931, 1st of 71) and 933 at `medium` (953 and 913, 2nd); Sonnet 5.6 has
+827.5 at `xhigh` (825 and 830, 8th) and 744.5 at `medium` (749 and 740, 13th). All eight runs completed inside the 90-minute budget with compatibility 100 and no penalty. Two of the five runs of a case: the
+entries stay provisional and the readings say so, together with the date since when the answer key is public.
 
 ### `0.2.422` — 2026-12-22 — docs/model-safeguards.md counts the Claude 5.6 attempts stopped by the models' own safeguards on LEB-S-300-A: 4 of 13
 
