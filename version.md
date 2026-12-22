@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.415`
+**Versão atual:** `0.2.416`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,11 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.416` — 2026-12-22 — The run notes of Claude Opus 4.8 on LEB-100-A no longer name an API key that was not the one used
+
+The run notes of the three Claude Opus 4.8 runs of 2026-12-15 named the lab's internal label of another API key: the text was fixed in the script that writes the notes. They now say only that the
+runs were billed to an Anthropic API account. No score, cost or date changes.
 
 ### `0.2.415` — 2026-12-22 — LEB-100-A adds Claude Opus 5.6 and Claude Sonnet 5.6 at xhigh and medium, one run each: 833, 823, 799 and 722, provisional
 
