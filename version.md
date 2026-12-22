@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.424`
+**Versão atual:** `0.2.425`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,11 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.425` — 2026-12-22 — LEB-300-A: the readings of Claude Fable 5.2 and Claude Sonnet 5.5 at xhigh drop two comparisons that are no longer true
+
+Two readings of LEB-300-A had stopped being true as other models were published. Claude Sonnet 5.5 at `xhigh` no longer has the highest single run of any agent (its second run, 911, is the highest of its own three), and the
+median of Claude Fable 5.2 at `xhigh`, 946, is still the highest on the instance but not by 60 points. The second reading also loses a sentence about the account the runs used, which is not an aspect of an entry. No score, rank or figure changes.
 
 ### `0.2.424` — 2026-12-22 — LEB-300-A adds Claude Opus 5.6 and Claude Sonnet 5.6 at xhigh and medium, one run each: 889, 864, 855 and 812, provisional
 
