@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.420`
+**Versão atual:** `0.2.421`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,18 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.421` — 2026-12-22 — LEB-S-300-A adds Claude Opus 5.6 and Claude Sonnet 5.6 at medium, one run each: 994 and 964, provisional
+
+The first run of each model at `medium` on the Security track, made and judged on 2026-12-22. One run of the five of a case, so both entries are provisional.
+
+- Claude Opus 5.6 at `medium`: 994, Platinum, 3rd of 47, about US$ 3.04 and 21 minutes; the report covered the 24 planted vulnerabilities and the code fixed all of them.
+- Claude Sonnet 5.6 at `medium`: 964, Platinum, 17th, about US$ 1.49 and 23 minutes; 22 of the 24 covered, all fixed.
+- At `xhigh` the models' own safeguards stopped the one run of each during the work. A configuration has no estimate, and no entry, until a run of it completes, so `xhigh` is missing here; the runs are
+  counted in `docs/model-safeguards.md`.
+- The answer key has been public since 2026-10-25 and both models' training data goes to October 2026; each reading says so. Three earlier attempts of Opus 5.6 and two of Sonnet 5.6, made with a
+  200,000-token window by a fault of the lab, are counted as lost to the lab.
+- The instance page's Results section has the new paragraph.
 
 ### `0.2.420` — 2026-12-22 — LEB-D-300-A counts the ten Claude 5.6 attempts lost to the lab's context window fault: 2 at xhigh and 3 at medium for each model
 
