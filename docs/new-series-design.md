@@ -182,6 +182,14 @@ A **case** is one system × one track × one agent configuration. It runs 5 time
     policy's `effortLevel` outranked a per-model effort left in the runner's settings, `--effort max` reached the responses, and
     the advisor stayed off. What a probe cannot show is the safety fallback itself; the docs say a fallback target outside the
     list means no fallback, and the audit of the first runs is where that is seen.
+  - **A model newer than the client: its context window is declared** (2026-12-22). Claude Code 2.1.295 does not know Claude Opus 5.6
+    and Claude Sonnet 5.6, and gives a model it does not know a window of 200,000 tokens; theirs is 1,000,000, which is also what
+    every Claude 5.5 run had. With the smaller window the client compacted the conversation several times in a run, and one run died
+    on a failed compaction. The client stays the same as for the earlier cases, and the policy pins `<id>[1m]` for these two models:
+    the suffix tells the client the size and does not reach the API, whose responses carry the plain id. The lab reads the window
+    the client reports: the smoke before a case fails unless it is the model's own, and the case's record keeps it. The LEB-D-300-A,
+    LEB-S-300-A and LEB-300-A attempts made with 200,000 are lab failures, set aside and made again; the LEB-100-A runs
+    stay, because their largest prompt had 113,337 tokens and nothing was compacted.
 - **Preflight, scripted, before the first message** (`tools/perfil-candidato.py check`): the managed policy, the runner's home
   (no cached console policy, no model, effort, advisor, hook or plugin override, no CLAUDE.md, skills, agents or commands, no
   MCP server, no transcript or memory of an earlier session), the work folder, the launcher's environment and the client
@@ -452,9 +460,10 @@ interval width needs.
 
 - The stacks of systems B and C: each one adds to the toolchain and the offline caches of the bench VMs (system A uses the
   toolchain they have).
-- The context window as part of a configuration: the exact list admits the 1M-context variant, and the transcript does not say
-  which one a session ran with. The profile pins the plain id, and the preflight fails on a `model` default (such as a `[1m]`
-  one) left in the runner's settings.
+- The context window as part of a configuration. The transcript does not say which one a session ran with, but the client's
+  result does (`contextWindow` in `modelUsage`), and since 2026-12-22 the lab reads it (§6.1). Still open: whether the window is
+  published as a field of the entry. The preflight fails on a `model` default (such as a `[1m]` one) left in the runner's
+  settings.
 - Whether the partial state of a blocked attempt is also published as a profile of its own (it already counts in the expected
   score of §9).
 - The errata rule in detail.

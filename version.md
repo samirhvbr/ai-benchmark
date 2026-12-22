@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.418`
+**Versão atual:** `0.2.419`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,12 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.419` — 2026-12-22 — The design records how a model newer than the client gets its own context window: pinned as <id>[1m], and checked in the smoke before each case
+
+`docs/new-series-design.md` §6.1 says what the lab does when the client is older than the model it runs: the policy pins `<id>[1m]`, the smoke before a case fails unless the client reports the model's own
+window, and the case's record keeps it. It also says which Claude 5.6 attempts were lab failures for this reason. The open question of §13 is narrowed: the window a session ran with is readable from
+the client's result; whether it becomes a published field is still open.
 
 ### `0.2.418` — 2026-12-22 — LEB-D-300-A adds Claude Opus 5.6 and Claude Sonnet 5.6 at xhigh and medium, one run each: 954, 953, 825 and 749, provisional
 
