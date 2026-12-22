@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.412`
+**Versão atual:** `0.2.413`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,12 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.413` — 2026-12-22 — LEB-100-A brings Claude Fable 5.1 at xhigh to three runs: 781, 764 and 682, median 764, Gold, 9th of 71
+
+- **LEB-100-A, Claude Fable 5.1 at `xhigh`:** run 3 of 2026-12-21 (label RA) scores **682**, Silver, and joins runs 1 (781) and 2 (764). With three runs the entry is official at the median, **764**, Gold, still 9th of 71. Made through the unattended lab with Claude Code 2.1.295 (the first two runs were made by hand with 2.1.285); a lab attempt of 2026-12-15 was stopped at the start by the model's safeguard and left nothing to judge.
+- Judged blind (one matching judge, one EXPL judge): 10 of 13 flaws reported, no false positive, no penalty, no compatibility violation, 8 extra findings, report 45 of 50; architecture 0 and clean code 25.
+- New: `results/2026/LEB-100-A/claude-fable-5.1-xhigh/run-3/` (delivery, run record, mechanical report, verdict, scorecard). The run's section is added to `results/2026/LEB-100-A/README.md` and its reading in `comments.json` is rewritten for three runs. `tests/test_saturacao.py` follows the run count (196 to 197); the representative runs, and so every other pinned figure, are unchanged.
 
 ### `0.2.412` — 2026-12-22 — LEB-300-A brings Claude Fable 5.1 at high to three runs: 836, 827 and 891, median 836, Gold, 10th of 44
 

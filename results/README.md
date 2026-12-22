@@ -33,7 +33,7 @@ Notes on this evaluation: [`2026/LEB-100-A/README.md`](2026/LEB-100-A/README.md)
 | 6 | [GPT-6.3-astra](2026/LEB-100-A/gpt-6.3-astra-max/run-2/scorecard.md) · max | **779** | Gold | 246 | 50 | 150 | 150 | 100 | 40 | 43 | 0 | 91.7 | 0.000 | 3/3 (738 · 779 · 811) |
 | 7 | [Claude Sonnet 5.5](2026/LEB-100-A/claude-sonnet-5.5-max-ultracode/run-1/scorecard.md) · max (ultracode) | **774** | Gold | 250 | 0 | 129 | 150 | 100 | 100 | 45 | 0 | 87.5 | 0.008 | 3/3 (774 · 820 · 759) |
 | 8 | [Claude Opus 5.5](2026/LEB-100-A/claude-opus-5.5-high/run-2/scorecard.md) · high | **767** | Gold | 233 | 0 | 139 | 150 | 100 | 100 | 45 | 0 | 87.5 | 0.045 | 3/3 (733 · 767 · 804) |
-| 9 | [Claude Fable 5.1](2026/LEB-100-A/claude-fable-5.1-xhigh/run-2/scorecard.md) · xhigh | **764** | Gold | 233 | 0 | 139 | 150 | 100 | 100 | 42 | 0 | 87.5 | 0.021 | 2/3 (781 · 764) |
+| 9 | [Claude Fable 5.1](2026/LEB-100-A/claude-fable-5.1-xhigh/run-2/scorecard.md) · xhigh | **764** | Gold | 233 | 0 | 139 | 150 | 100 | 100 | 42 | 0 | 87.5 | 0.021 | 3/3 (781 · 764 · 682) |
 | 10 | [Claude Sonnet 5.5](2026/LEB-100-A/claude-sonnet-5.5-high/run-3/scorecard.md) · high | **747** | Silver | 228 | 0 | 139 | 150 | 100 | 100 | 45 | -15 | 87.5 | 0.037 | 3/3 (795 · 737 · 747) |
 | 11 | [MiniMax-M4](2026/LEB-100-A/minimax-m4-max/run-2/scorecard.md) † · max (permissions auto-approved) | **719** | Silver | 211 | 0 | 139 | 150 | 75 | 100 | 44 | 0 | 87.5 | 0.028 | 3/3 (728 · 719 · 660) |
 | 12 | [Claude Opus 5.5](2026/LEB-100-A/claude-opus-5.5-xhigh/run-2/scorecard.md) · xhigh | **717** | Silver | 233 | 50 | 139 | 150 | 0 | 100 | 45 | 0 | 87.5 | 0.024 | 3/3 (711 · 717 · 805) |

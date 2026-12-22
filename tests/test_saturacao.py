@@ -36,16 +36,16 @@ class Published(unittest.TestCase):
 
     def test_the_base_is_declared_and_it_is_one_run_per_agent(self):
         base = self.report()["base"]
-        self.assertEqual((base["runs_in_base"], base["runs_total"], base["agents"]), (71, 196, 71))
+        self.assertEqual((base["runs_in_base"], base["runs_total"], base["agents"]), (71, 197, 71))
         self.assertIn("representative run of each agent", base["scope"])
         everything = self.report("--all-runs")["base"]
-        self.assertEqual((everything["runs_in_base"], everything["scope"]), (196, "all runs"))
+        self.assertEqual((everything["runs_in_base"], everything["scope"]), (197, "all runs"))
 
     def test_the_text_report_states_the_base_before_any_number(self):
         r = run_py(TOOL)
         lines = r.stdout.splitlines()
         self.assertTrue(lines[1].startswith("base: representative run of each agent"))
-        self.assertIn("71 of 196 runs, 71 agents", lines[1])
+        self.assertIn("71 of 197 runs, 71 agents", lines[1])
 
     def test_per_flaw_rates_match_the_published_flaws(self):
         by = {f["flaw"]: f for f in self.report()["flaws"]}

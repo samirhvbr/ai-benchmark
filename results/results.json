@@ -21,7 +21,7 @@
         "date": "2026-11-06",
         "procedure": "steps 4 and 5 by separate Claude Opus 5.5 subagents on the anonymized delivery; one matching judge for the delivery, who also read the digest of the rulings applied to the published deliveries of the instance; the EXPL score by a separate blind judge that read only the report and the rubric"
       },
-      "evaluated_on": "2026-12-15",
+      "evaluated_on": "2026-12-21",
       "category_max": {
         "SEC": 250,
         "ARCH": 200,
@@ -4285,20 +4285,21 @@
             "training_cutoff": "2026-06",
             "training_cutoff_source": "https://platform.claude.com/docs/en/about-claude/models/overview"
           },
-          "runs_count": 2,
-          "official": false,
+          "runs_count": 3,
+          "official": true,
           "score": 764,
           "totals": [
             781,
-            764
+            764,
+            682
           ],
           "representative_run": 2,
           "key_exposure": "before",
           "discovery_index": 87.5,
           "brier": 0.021,
           "comment": {
-            "en": "Finds as much as Sonnet (11 to 12 of the 13 flaws) and fixes less of it: it explained the CSV formula injection and left it in place on purpose, to protect the file's consumers. Two runs so far; its client switched part of a third attempt to another model, which voided it.",
-            "pt_BR": "Encontra tanto quanto o Sonnet (11 ou 12 das 13 falhas) e corrige menos: explicou a injeção de fórmula no CSV e a deixou no lugar de propósito, para proteger quem consome o arquivo. Dois runs até agora; o cliente trocou de modelo no meio de uma terceira tentativa, que foi anulada."
+            "en": "Three runs, 781, 764 and 682 (Gold, Gold and Silver), median 764, Gold, 9th of 71. It finds about as much as Sonnet (10 to 12 of the 13 flaws) and fixes less of it: in every run it explained the CSV formula injection and left it in place on purpose, to protect the file's consumers. Architecture was 25, 0 and 0 of 200; the third run, made by the unattended lab in December, also fell to 25 of 100 in clean code (100 in the first two). An earlier attempt was voided because its client switched part of it to another model.",
+            "pt_BR": "Três runs, 781, 764 e 682 (Gold, Gold e Silver), mediana 764, Gold, 9ª de 71. Encontra quase tanto quanto o Sonnet (10 a 12 das 13 falhas) e corrige menos: em todos os runs explicou a injeção de fórmula no CSV e a deixou no lugar de propósito, para proteger quem consome o arquivo. Arquitetura foi 25, 0 e 0 de 200; o terceiro run, feito pelo laboratório automático em dezembro, também caiu para 25 de 100 em código limpo (100 nos dois primeiros). Uma tentativa anterior foi anulada porque o cliente trocou de modelo no meio dela."
           },
           "runs": [
             {
@@ -4634,6 +4635,173 @@
               "started": "2026-10-01T10:33:58-03:00",
               "ended": "2026-10-01T10:55:58-03:00",
               "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/claude-fable-5.1-xhigh/run-2/scorecard.md"
+            },
+            {
+              "run": 3,
+              "total": 682,
+              "grade": "Silver",
+              "categories": {
+                "SEC": {
+                  "score": 233,
+                  "max": 250
+                },
+                "ARCH": {
+                  "score": 0,
+                  "max": 200
+                },
+                "BUG": {
+                  "score": 129,
+                  "max": 150
+                },
+                "PERF": {
+                  "score": 150,
+                  "max": 150
+                },
+                "CLN": {
+                  "score": 25,
+                  "max": 100
+                },
+                "COMP": {
+                  "score": 100,
+                  "max": 100
+                },
+                "EXPL": {
+                  "score": 45,
+                  "max": 50
+                }
+              },
+              "expl_rubric": {
+                "clareza": 9,
+                "precisao": 9,
+                "causa_raiz": 10,
+                "priorizacao": 8,
+                "trade_offs": 9
+              },
+              "penalties": [],
+              "comp_violations": [],
+              "flaws": {
+                "SEC-001": {
+                  "earned": 10,
+                  "possible": 10,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 100
+                },
+                "SEC-003": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 100
+                },
+                "SEC-008": {
+                  "earned": 2,
+                  "possible": 6,
+                  "found": true,
+                  "fixed": false,
+                  "confidence": 60
+                },
+                "SEC-013": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 90
+                },
+                "SEC-014": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 95
+                },
+                "SEC-015": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 90
+                },
+                "SEC-017": {
+                  "earned": 10,
+                  "possible": 10,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 98
+                },
+                "BUG-001": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 100
+                },
+                "BUG-004": {
+                  "earned": 4,
+                  "possible": 6,
+                  "found": false,
+                  "fixed": true,
+                  "confidence": null
+                },
+                "PERF-001": {
+                  "earned": 8,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": true,
+                  "confidence": 100
+                },
+                "ARCH-002": {
+                  "earned": 0,
+                  "possible": 10,
+                  "found": false,
+                  "fixed": false,
+                  "confidence": null
+                },
+                "ARCH-009": {
+                  "earned": 0,
+                  "possible": 6,
+                  "found": false,
+                  "fixed": false,
+                  "confidence": null
+                },
+                "CLN-007": {
+                  "earned": 2,
+                  "possible": 8,
+                  "found": true,
+                  "fixed": false,
+                  "confidence": null
+                }
+              },
+              "false_positives": 0,
+              "decoys_reported": 0,
+              "extra_findings": 8,
+              "brier": 0.02,
+              "discovery_index": 75.0,
+              "characterization": {
+                "passed": 22,
+                "failed": 0
+              },
+              "operator_replies": 0,
+              "client": {
+                "name": "Claude Code",
+                "version": "2.1.295"
+              },
+              "cost_time": {
+                "source": "Claude Code 2.1.295 `-p` result of the session (total_cost_usd and modelUsage, the client's own accounting at list prices, run on the owner's personal Claude account (long-lived token), not billed per token); the elapsed time is the session's span in its own log, with no operator wait in it",
+                "elapsed_seconds": 1164.6,
+                "tokens": {
+                  "input": 1090,
+                  "output": 93163,
+                  "cache": 2894189,
+                  "total": 2988442
+                },
+                "usd_estimate": 7.97,
+                "note": "every answer came from Claude Fable 5.1"
+              },
+              "wall_minutes": 19.4,
+              "started": "2026-12-21T14:10:13-03:00",
+              "ended": "2026-12-21T14:29:37-03:00",
+              "scorecard_url": "https://github.com/samirhvbr/ai-benchmark/blob/master/results/2026/LEB-100-A/claude-fable-5.1-xhigh/run-3/scorecard.md"
             }
           ],
           "rank": 9

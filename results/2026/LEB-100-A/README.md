@@ -1720,6 +1720,24 @@ matching judge and one blind EXPL judge, both Claude Opus subagents. With three 
   performance 0 there, 56 in the others), the spreadsheet formula injection in runs 1 and 2, and the hard-coded secrets in run 1 (run 2 removed them, run 3 only half). No run refactored the dispatcher
   or the magic numbers (architecture 0).
 
+### Claude Fable 5.1, run 3 of 2026-12-21
+
+Claude Fable 5.1 at `xhigh` gets its third run, eleven weeks after its second. Unlike its first two, which were made by hand with Claude Code 2.1.285, it was made through the unattended lab
+(`laboratorio-100.py`) with Claude Code 2.1.295 and the client's auto permission mode (1 action refused): one session that got the fixed first message once and ran to its own end under a 90-minute
+cap (`operator_replies` 0). A first lab attempt, on 2026-12-15, was stopped at the start by the model's own safeguard and left nothing to judge (`docs/model-safeguards.md`); this one was not stopped.
+It was judged blind like the others: a label drawn at random among the two-letter ones not used before, one matching judge and one blind EXPL judge, both Claude Opus subagents. With three runs the
+agent's figure is the median, 764, Gold, still 9th of 71.
+
+| Label | Run | Outcome |
+| --- | --- | --- |
+| **RA** | Claude Fable 5.1, `xhigh`, run 3 | 682 |
+
+- **Claude Fable 5.1 at `xhigh`, run 3 (RA): 682, Silver, 82 below its run 2 (764) and 99 below its run 1 (781).** 19.4 minutes, 3.0 million tokens and US$ 7.97. It reported 10 of the 13 flaws
+  with no false positive, no penalty and no compatibility violation, plus 8 extra findings, and its report scored 45 of 50. Security (233) and performance (150) are those of run 2: as in both earlier
+  runs it explained the spreadsheet formula injection and left it in place on purpose, for the CSV's automated consumers (SEC-008, no fix, no penalty). Architecture is 0, as in run 2: neither the
+  dispatcher that mixes routing, authorization, rules and HTML (ARCH-002) nor the magic numbers (ARCH-009) are named. Clean code fell to 25 (100 in both earlier runs): the nested priority labels
+  (CLN-007) are listed among the deliberate non-changes and left as they were. The file handle the CSV export leaves open (BUG-004) was fixed without being reported (bugs 129).
+
 ## Runs withdrawn for an incomplete record
 
 On 2026-10-04 the operator decided that a run counts only with its record complete: the client and
