@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.413`
+**Versão atual:** `0.2.414`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,10 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.414` — 2026-12-22 — docs/model-safeguards.md records the December attempts of Claude Fable 5.1: three of four delivered, one stopped at the start
+
+- `docs/model-safeguards.md` adds the lab's attempts of December for Claude Fable 5.1: LEB-300-A at `high`, 2 attempts on 2026-12-21, both completed on their first try (runs 2 and 3, published in 0.2.412); LEB-100-A at `xhigh`, 2 attempts, one stopped at the start on 2026-12-15 and one completed on 2026-12-21 (run 3, published in 0.2.413). The record's date line, the two bullets and the "What is not known" line follow (three LEB-300-A runs completed at `high`).
 
 ### `0.2.413` — 2026-12-22 — LEB-100-A brings Claude Fable 5.1 at xhigh to three runs: 781, 764 and 682, median 764, Gold, 9th of 71
 

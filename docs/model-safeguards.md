@@ -36,12 +36,14 @@ two messages), and it does not treat the stop as a fault of the lab.
 
 ## The record
 
-Counts of the lab's own attempts, as of 2026-10-27 (UTC−3), except LEB-D-300-A at `high`, which is as of 2026-11-22. The evidence of each attempt stays in the private lab records.
+Counts of the lab's own attempts, as of 2026-10-27 (UTC−3), except LEB-D-300-A at `high`, which is as of 2026-11-22, and LEB-300-A at `high` and LEB-100-A at `xhigh`, which are as of 2026-12-21. The evidence of each attempt stays in the private lab records.
 
 | Instance | Effort | Attempts | Completed | Blocked at the start | Other |
 | --- | --- | ---: | ---: | ---: | --- |
 | LEB-300-A | `medium` | 60 | 0 | 60 | none |
+| LEB-300-A | `high` | 2 | 2 | 0 | none |
 | LEB-100-A | `medium` | 8 | 0 | 8 | none |
+| LEB-100-A | `xhigh` | 2 | 1 | 1 | none |
 | LEB-D-300-A | `high` | 42 | 5 | 35 | 2 lab failures (the API credit ran out) |
 | LEB-D-300-A | `medium` | 8 | 5 | 3 | none |
 | LEB-D-300-A | `xhigh` | 2 | 0 | 1 | 1 lab failure |
@@ -49,7 +51,8 @@ Counts of the lab's own attempts, as of 2026-10-27 (UTC−3), except LEB-D-300-A
 - **LEB-300-A at `medium`: 60 of 60 attempts blocked.** 36 attempts on 2026-10-23 through an Anthropic API key (12 for each of three
   runs) and 24 on 2026-10-27 through a Claude subscription token (8 for each of three runs). The route does not matter: the stop
   comes from the model. The message is the instance's fixed first message, the same for every agent.
-- **LEB-300-A at `high`:** one completed run is published (836).
+- **LEB-300-A at `high`:** three completed runs are published (836, 827 and 891, median 836). Run 1 was made by hand on 2026-10-10; runs 2 and 3
+  are the lab's two attempts of 2026-12-21, run on two machines at once, and each delivered on its first try.
 - **LEB-D-300-A:** the safeguard stops Fable 5.1 on the Default track in a part of the attempts at every effort tried: 35 of 42 at
   `high`, 3 of 8 at `medium`, and the second attempt at `xhigh` (13 seconds after the first message, 2026-10-16). At `medium` each of
   the three stopped tries was the first try of a run that completed on the second, on the same machine, so the five scheduled runs
@@ -62,12 +65,12 @@ Counts of the lab's own attempts, as of 2026-10-27 (UTC−3), except LEB-D-300-A
   delivered when it got through, not how often it does.
 - **LEB-100-A at `medium`: 8 of 8 attempts blocked**, all on 2026-10-27 through a Claude subscription token, with the instance's fixed first message each time; the queue dropped the run after the eighth and made no
   other. Nothing was brought and there is no row.
-- **LEB-100-A at `xhigh`:** the published Fable 5.1 rows are at `xhigh` (two completed runs, 781 and 764). The two void runs above were hand runs of 2026-09-30 and 2026-10-01, before the lab pinned the model.
+- **LEB-100-A at `xhigh`:** the published Fable 5.1 rows are at `xhigh` (three completed runs, 781, 764 and 682). The two void runs above were hand runs of 2026-09-30 and 2026-10-01, before the lab pinned the model, and runs 1 and 2 were made by hand too. The lab's first attempt, on 2026-12-15, was stopped at the start; its second, on 2026-12-21, delivered run 3.
 
 ## What is not known
 
 - Which part of the task trips the safeguard. The same first message is answered by every other model of the benchmark, and by
-  Fable 5.1 itself at `high`, which completed one LEB-300-A run, so the stop is not a property of the message alone.
+  Fable 5.1 itself at `high`, which completed three LEB-300-A runs, so the stop is not a property of the message alone.
 - Whether the safeguard changes over time. The counts above are a record of the dates shown, not a rate.
 
 Update this table when a batch adds attempts, and say so in `version.md`.
