@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.432`
+**Versão atual:** `0.2.433`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,20 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.433` — 2026-12-22 — LEB-D-300-A: fourth run of Claude Opus 5.6 and Claude Sonnet 5.6 at xhigh and medium, means of 930, 920.8, 818.5 and 753.2, provisional
+
+Fourth run of the four configurations of Claude Opus 5.6 and Claude Sonnet 5.6 on LEB-D-300-A, of the five a case has. All of them completed inside the 90-minute budget with compatibility at 100 and no penalty. The readings still call the entries provisional.
+
+| Entry | Runs | Mean | Position of 71 | US$ per run | Minutes per run |
+| --- | --- | ---: | --- | ---: | ---: |
+| Claude Opus 5.6, `xhigh` | 954, 931, 919, 916 | 930 | 1st | 8.09 | 49 |
+| Claude Opus 5.6, `medium` | 953, 913, 921, 896 | 920.8 | 2nd | 3.28 | 19 |
+| Claude Sonnet 5.6, `xhigh` | 825, 830, 790, 829 | 818.5 | 9th, no longer tied | 5.49 | 55 |
+| Claude Sonnet 5.6, `medium` | 749, 740, 776, 748 | 753.2 | 12th | 1.77 | 23 |
+
+- **Judges.** The two blind judges agreed on every item of three of the four new runs. On the run of Claude Sonnet 5.6 at `medium` they differed on one finding, counted as an extra finding by a standing rule of the owner, and on one fix, which the owner decided earns no credit (748; the other reading would give 763).
+- No other entry changes, except for its position.
 
 ### `0.2.432` — 2026-12-22 — LEB-300-A: second run of Claude Opus 5.6 at xhigh and medium and of Claude Sonnet 5.6 at medium, 884, 863 and 812, provisional
 
