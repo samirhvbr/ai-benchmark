@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.436`
+**Versão atual:** `0.2.437`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,23 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.437` — 2026-12-23 — LEB-300-A: Claude Opus 5.6 and Claude Sonnet 5.6 complete at xhigh and medium, medians of 884, 864, 855 and 839
+
+Claude Opus 5.6 and Claude Sonnet 5.6 have their three runs on LEB-300-A at `xhigh` and `medium`. The published score is the median of the three, and the readings no longer call the entries provisional.
+
+| Entry | Runs | Median | Position of 48 | US$ | Minutes |
+| --- | --- | ---: | --- | --- | --- |
+| Claude Opus 5.6, `xhigh` | 889, 884, 881 | 884 | 4th | 17.73, 11.49, 20.72 | 90, 54, 93 |
+| Claude Opus 5.6, `medium` | 864, 863, 900 | 864 | 7th | 8.16, 9.85, 10.56 | 44, 64, 62 |
+| Claude Sonnet 5.6, `xhigh` | 855, 848, 870 | 855 | tied 9th | 13.72, 7.01, 6.59 | 125, 54, 60 |
+| Claude Sonnet 5.6, `medium` | 812, 839, 865 | 839 | 13th, from 14th | 3.38, 2.51, 2.47 | 34, 34, 35 |
+
+- **Compatibility.** The third run of Claude Opus 5.6 at `xhigh` and all three of Claude Sonnet 5.6 at `xhigh` score 75 of 100, each for a login limit that refuses even the right password. The other runs of this round score 100.
+- **A message delivered late.** In the second run of Claude Sonnet 5.6 at `xhigh` the stage 2 message was sent when the client had just begun a turn on the notice of a background task. The client queued it and delivered it inside that turn, two and a half minutes later. The model received the same text, after the stage 1 delivery had been kept, so the run stands.
+- **Judges.** Claude Opus 5.5, blind to the model, as for every entry of this instance: one instance matched the findings and another rated the report.
+- **What the scores do not say.** The answer key of the instance has been public since 2026-10-12 and the training data of both models goes to October 2026, so they may have seen it. The readings say so. The lab searched what the agents wrote in the twelve sessions and found no sign of it.
+- No other entry changes, except for its position.
 
 ### `0.2.436` — 2026-12-23 — LEB-D-300-A: Claude Opus 5.6 and Claude Sonnet 5.6 complete at xhigh and medium, means of 926.6, 914.6, 820.8 and 754.2 over five runs
 
