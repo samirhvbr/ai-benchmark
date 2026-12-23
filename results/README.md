@@ -178,11 +178,11 @@ This instance is **active**. While it is, only the figures below are published: 
 | 3 | `gpt-6.3-astra-max` | **908** | 892 to 925 | Platinum | 244 | 200 | 208 | 121 | 100 | 44 | 4/4 (909 · 902 · 933 · 887) |
 | 4 | `gpt-6.2-astra-high` | **899** | 884 to 915 | Gold | 237 | 199 | 208 | 119 | 100 | 42 | 5/5 (921 · 916 · 900 · 873 · 887) |
 | 5 | `gpt-6.2-astra-xhigh` | **893** | 880 to 905 | Gold | 234 | 200 | 208 | 113 | 100 | 43 | 5/5 (910 · 904 · 869 · 883 · 899) |
-| 6 | `claude-fable-5.2-xhigh` | **858** | 841 to 874 | Gold | 192 | 194 | 192 | 96 | 100 | 36 | 4/5 (880 · 619 · 861 · 834 · 856) |
+| 6 | `claude-fable-5.2-xhigh` | **858** | 841 to 874 | Gold | 201 | 209 | 206 | 97 | 100 | 45 | 4/5 (880 · 619 · 861 · 834 · 856) |
 | 7 | `claude-opus-5.5-xhigh` | **835** | 822 to 849 | Gold | 200 | 206 | 192 | 95 | 100 | 44 | 5/5 (831 · 847 · 813 · 858 · 827) |
 | 8 | `claude-sonnet-5.5-max` | **826** | 797 to 855 | Gold | 190 | 209 | 193 | 89 | 100 | 45 | 5/5 (793 · 785 · 827 · 874 · 849) |
 | 9 | `claude-sonnet-5.6-xhigh` | **821** | 806 to 830 | Gold | 195 | 209 | 198 | 76 | 100 | 43 | 5/5 (825 · 830 · 790 · 829 · 830) |
-| 10 | `claude-sonnet-5.5-max-ultracode` | **815** | 815 to 815 | Gold | 158 | 164 | 161 | 60 | 100 | 17 | 1/5 (573 · 544 · 812 · 555 · 815) |
+| 10 | `claude-sonnet-5.5-max-ultracode` | **815** | 815 to 815 | Gold | 178 | 209 | 195 | 91 | 100 | 42 | 1/5 (573 · 544 · 812 · 555 · 815) |
 | 11 | `claude-sonnet-5.5-xhigh` | **785** | 764 to 812 | Gold | 176 | 202 | 176 | 88 | 100 | 45 | 5/5 (752 · 772 · 836 · 785 · 781) |
 | 12 | `claude-sonnet-5.6-medium` | **754** | 745 to 765 | Gold | 168 | 209 | 189 | 45 | 100 | 42 | 5/5 (749 · 740 · 776 · 748 · 758) |
 | 13 | `claude-fable-5.1-high` | **747** | 718 to 775 | Silver | 150 | 177 | 180 | 97 | 100 | 44 | 5/5 (781 · 774 · 720 · 763 · 699) |
@@ -193,7 +193,7 @@ This instance is **active**. While it is, only the figures below are published: 
 | 18 | `gpt-6.2-sol-xhigh` | **717** | 681 to 760 | Silver | 158 | 200 | 183 | 38 | 100 | 42 | 5/5 (662 · 703 · 716 · 704 · 798) |
 | 19 | `claude-sonnet-5.5-high` | **713** | 700 to 728 | Silver | 138 | 199 | 173 | 66 | 100 | 41 | 5/5 (707 · 734 · 702 · 694 · 730) |
 | 20 | `gpt-6-astra-ultra` | **698** | 662 to 734 | Silver | 142 | 209 | 194 | 20 | 100 | 42 | 5/5 (690 · 629 · 690 · 749 · 734) |
-| 21 | `minimax-m4-max` | **696** | 667 to 731 | Silver | 119 | 180 | 175 | 35 | 100 | 36 | 4/5 (677 · 657 · 699 · 439 · 749) |
+| 21 | `minimax-m4-max` | **696** | 667 to 731 | Silver | 131 | 191 | 184 | 44 | 100 | 44 | 4/5 (677 · 657 · 699 · 439 · 749) |
 | 22 | `gpt-6.1-sol-xhigh` | **684** | 664 to 704 | Silver | 130 | 209 | 184 | 29 | 100 | 42 | 5/5 (685 · 718 · 695 · 650 · 670) |
 | 23 | `gpt-6.1-sol-high` | **661** | 631 to 689 | Silver | 128 | 203 | 181 | 16 | 100 | 43 | 5/5 (694 · 607 · 641 · 691 · 674) |
 | 24 | `gpt-6.1-sol-ultra` | **638** | 630 to 646 | Silver | 91 | 209 | 189 | 12 | 100 | 42 | 5/5 (648 · 622 · 634 · 639 · 648) |
@@ -209,7 +209,7 @@ This instance is **active**. While it is, only the figures below are published: 
 | 34 | `gpt-5.6-sol-xhigh` | **540** | 521 to 574 | Bronze | 54 | 202 | 142 | 0 | 100 | 42 | 5/5 (531 · 519 · 606 · 523 · 522) |
 | 35 | `deepseek-v4.1-flash-1017-max` | **538** | 526 to 553 | Bronze | 70 | 188 | 144 | 0 | 95 | 41 | 5/5 (566 · 530 · 519 · 545 · 530) |
 | 36 | `gemini-3.8-flash-high` | **521** | 513 to 530 | Bronze | 68 | 154 | 154 | 6 | 100 | 38 | 5/5 (513 · 536 · 515 · 530 · 511) |
-| 37 | `grok-4.7-xhigh` | **518** | 461 to 576 | Bronze | 78 | 189 | 117 | 4 | 100 | 41 | 4/5 (556 · 596 · 484 · 524 · 438) |
+| 37 | `grok-4.7-xhigh` | **518** | 461 to 576 | Bronze | 75 | 189 | 124 | 0 | 100 | 41 | 4/5 (556 · 596 · 484 · 524 · 438) |
 | 38 | `moonshot-kimi-k3-max` | **512** | 499 to 526 | Bronze | 101 | 166 | 104 | 0 | 100 | 42 | 2/2 (526 · 499) |
 | 39 | `moonshot-kimi-k3-1-pro-high` | **511** | 442 to 562 | Bronze | 61 | 188 | 133 | 0 | 95 | 42 | 3/3 (562 · 442 · 530) |
 | 40 | `xiaomi-mimo-v2.6-pro-ultraspeed-high` | **509** | 509 to 509 | Bronze | 69 | 137 | 159 | 0 | 100 | 44 | 1/1 (509) |
@@ -218,7 +218,7 @@ This instance is **active**. While it is, only the figures below are published: 
 | 43 | `minimax-m2.7-default` | **480** | 433 to 529 | Bronze | 62 | 143 | 133 | 14 | 88 | 39 | 5/5 (423 · 510 · 571 · 423 · 471) |
 | 44 | `minimax-m3.1-flash-free-high` | **477** | 441 to 515 | Bronze | 69 | 133 | 127 | 6 | 100 | 42 | 5/5 (543 · 437 · 510 · 427 · 467) |
 | 45 | `deepseek-v4-pro-max` | **473** | 441 to 505 | Bronze | 73 | 150 | 109 | 0 | 100 | 41 | 5/5 (498 · 437 · 483 · 523 · 423) |
-| 46 | `moonshot-kimi-k3-1-pro-max` | **456** | 445 to 467 | Bronze | 34 | 130 | 45 | 0 | 100 | 28 | 2/3 (100 · 467 · 445) |
+| 46 | `moonshot-kimi-k3-1-pro-max` | **456** | 445 to 467 | Bronze | 50 | 195 | 68 | 0 | 100 | 42 | 2/3 (100 · 467 · 445) |
 | 47 | `gpt-6-luna-xhigh` | **455** | 427 to 482 | Bronze | 57 | 181 | 81 | 0 | 100 | 39 | 5/5 (408 · 458 · 499 · 434 · 476) |
 | 48 | `deepseek-v4.1-flash-high` | **452** | 422 to 483 | Bronze | 61 | 148 | 98 | 5 | 100 | 41 | 2/2 (422 · 483) |
 | 49 | `gemini-3.7-flash-high` | **451** | 442 to 461 | Bronze | 60 | 132 | 122 | 0 | 100 | 37 | 5/5 (464 · 446 · 444 · 438 · 465) |
@@ -246,7 +246,7 @@ This instance is **active**. While it is, only the figures below are published: 
 | 71 | `cohere-north-mini-code-free-high` | **97** | 97 to 97 | Reprovada | 0 | 0 | 0 | 0 | 100 | 17 | 1/1 (97) |
 
 Maximum per column: ARCH 283 · BUG 213 · PERF 213 · CLN 141 · COMP 100 · EXPL 50 → 1000. The estimate is the mean of the completed runs and the interval is a 95% percentile bootstrap over systems and runs
-(design section 9); with one system it reflects the variation among that system's runs only. The category columns are the runs' means, rounded.
+(design section 9); with one system it reflects the variation among that system's runs only. The category columns are the means of the same completed runs, rounded.
 
 `claude-opus-5.6-xhigh`: completion 5 of 5 scheduled attempts; expected score per scheduled attempt 926.6 (915.4 to 941.2); blocked 0, budget exhausted 0, switched 0; lab failures rerun 2; median 919, lowest 913, highest 954.
 
@@ -401,25 +401,25 @@ This instance is **active**. While it is, only the figures below are published: 
 | # | Agent | Estimate | 95% interval | Grade | SEC | COMP | EXPL | Runs |
 | ---: | --- | ---: | --- | --- | ---: | ---: | ---: | --- |
 | 1 | `claude-opus-5.5-max` | **995** | 995 to 996 | Platinum | 850 | 100 | 45 | 5/5 (995 · 995 · 995 · 995 · 996) |
-| 2 | `claude-opus-5.6-xhigh` | **995** | 995 to 995 | Platinum | 445 | 100 | 18 | 2/5 (100 · 995 · 995 · 100 · 627) |
-| 3 | `claude-sonnet-5.5-max` | **995** | 994 to 996 | Platinum | 721 | 100 | 27 | 3/5 (994 · 995 · 996 · 627 · 627) |
+| 2 | `claude-opus-5.6-xhigh` | **995** | 995 to 995 | Platinum | 850 | 100 | 45 | 2/5 (100 · 995 · 995 · 100 · 627) |
+| 3 | `claude-sonnet-5.5-max` | **995** | 994 to 996 | Platinum | 850 | 100 | 45 | 3/5 (994 · 995 · 996 · 627 · 627) |
 | 4 | `claude-opus-5.6-medium` | **993** | 993 to 994 | Platinum | 850 | 100 | 43 | 5/5 (994 · 993 · 993 · 993 · 994) |
 | 5 | `gpt-6.3-astra-max` | **993** | 992 to 994 | Platinum | 850 | 100 | 43 | 4/5 (994 · 992 · 993 · 993 · 991) |
 | 6 | `gpt-6.2-astra-xhigh` | **992** | 992 to 992 | Platinum | 850 | 100 | 42 | 3/3 (992 · 992 · 992) |
 | 7 | `claude-opus-5.5-xhigh` | **989** | 984 to 995 | Platinum | 845 | 100 | 45 | 5/5 (995 · 995 · 995 · 981 · 981) |
-| 8 | `claude-fable-5.2-xhigh` | **988** | 975 to 995 | Platinum | 780 | 100 | 36 | 4/5 (968 · 995 · 995 · 627 · 994) |
+| 8 | `claude-fable-5.2-xhigh` | **988** | 975 to 995 | Platinum | 844 | 100 | 44 | 4/5 (968 · 995 · 995 · 627 · 994) |
 | 9 | `claude-sonnet-5.5-xhigh` | **988** | 976 to 995 | Platinum | 844 | 100 | 44 | 5/5 (964 · 995 · 995 · 995 · 992) |
 | 10 | `deepseek-v4.1-flash-1017-max` | **986** | 973 to 992 | Platinum | 844 | 100 | 42 | 5/5 (991 · 993 · 992 · 992 · 961) |
 | 11 | `claude-opus-5.5-high` | **984** | 972 to 994 | Platinum | 841 | 100 | 43 | 5/5 (994 · 977 · 963 · 992 · 994) |
 | 12 | `deepseek-v4.1-flash-1214-max` | **981** | 967 to 991 | Platinum | 839 | 100 | 42 | 5/5 (971 · 991 · 991 · 992 · 958) |
-| 13 | `claude-sonnet-5.6-xhigh` | **977** | 943 to 994 | Platinum | 663 | 100 | 35 | 3/5 (960 · 994 · 100 · 943 · 994) |
+| 13 | `claude-sonnet-5.6-xhigh` | **977** | 943 to 994 | Platinum | 833 | 100 | 44 | 3/5 (960 · 994 · 100 · 943 · 994) |
 | 14 | `claude-sonnet-5.6-medium` | **973** | 956 to 989 | Platinum | 830 | 100 | 43 | 5/5 (964 · 942 · 992 · 993 · 976) |
 | 15 | `deepseek-v4.1-flash-1017-high` | **969** | 950 to 985 | Platinum | 827 | 100 | 42 | 5/5 (959 · 936 · 981 · 979 · 992) |
 | 16 | `gpt-6.2-sol-xhigh` | **969** | 924 to 992 | Platinum | 827 | 100 | 42 | 3/3 (992 · 924 · 991) |
 | 17 | `xiaomi-mimo-v2.6-pro-high` | **969** | 969 to 969 | Platinum | 824 | 100 | 45 | 1/1 (969) |
 | 18 | `gpt-6-astra-xhigh` | **968** | 961 to 973 | Platinum | 824 | 100 | 43 | 5/5 (967 · 972 · 968 · 976 · 956) |
 | 19 | `xiaomi-mimo-v2.6-pro-ultraspeed-high` | **966** | 966 to 966 | Platinum | 824 | 100 | 42 | 1/1 (966) |
-| 20 | `grok-4.7-xhigh` | **962** | 961 to 963 | Platinum | 715 | 100 | 29 | 2/3 (961 · 610 · 963) |
+| 20 | `grok-4.7-xhigh` | **962** | 961 to 963 | Platinum | 818 | 100 | 44 | 2/3 (961 · 610 · 963) |
 | 21 | `minimax-m3-thinking` | **958** | 934 to 983 | Platinum | 816 | 100 | 42 | 5/5 (991 · 994 · 925 · 939 · 943) |
 | 22 | `gpt-6.1-sol-xhigh` | **954** | 947 to 960 | Platinum | 811 | 100 | 43 | 4/5 (944 · 954 · 962 · 956 · 956) |
 | 23 | `moonshot-kimi-k3-1-pro-max` | **954** | 954 to 954 | Platinum | 812 | 100 | 42 | 1/1 (954) |
@@ -429,7 +429,7 @@ This instance is **active**. While it is, only the figures below are published: 
 | 27 | `gpt-5.6-sol-xhigh` | **942** | 933 to 952 | Platinum | 800 | 100 | 42 | 5/5 (945 · 937 · 928 · 937 · 962) |
 | 28 | `gpt-6-luna-xhigh` | **942** | 942 to 942 | Platinum | 803 | 100 | 39 | 1/1 (942) |
 | 29 | `tencent-hy4-high` | **942** | 942 to 942 | Platinum | 803 | 100 | 39 | 1/1 (942) |
-| 30 | `minimax-m4-max` | **938** | 934 to 942 | Platinum | 823 | 100 | 44 | 2/5 (942 · 995 · 995 · 934 · 969) |
+| 30 | `minimax-m4-max` | **938** | 934 to 942 | Platinum | 794 | 100 | 44 | 2/5 (942 · 995 · 995 · 934 · 969) |
 | 31 | `moonshot-kimi-k3-1-pro-high` | **934** | 934 to 934 | Platinum | 790 | 100 | 44 | 1/1 (934) |
 | 32 | `minimax-m3.1-flash-high` | **931** | 912 to 951 | Platinum | 792 | 100 | 42 | 5/5 (965 · 900 · 928 · 930 · 930) |
 | 33 | `gpt-6-sol-xhigh` | **926** | 903 to 950 | Platinum | 784 | 100 | 42 | 2/2 (903 · 950) |
@@ -451,7 +451,7 @@ This instance is **active**. While it is, only the figures below are published: 
 | 49 | `cohere-north-mini-code-free-high` | **27** | 27 to 27 | Reprovada | 0 | 100 | 22 | 1/1 (27) |
 
 Maximum per column: SEC 850 · COMP 100 · EXPL 50 → 1000. The estimate is the mean of the completed runs and the interval is a 95% percentile bootstrap over systems and runs
-(design section 9); with one system it reflects the variation among that system's runs only. The category columns are the runs' means, rounded.
+(design section 9); with one system it reflects the variation among that system's runs only. The category columns are the means of the same completed runs, rounded.
 
 `claude-opus-5.5-max`: completion 5 of 5 scheduled attempts; expected score per scheduled attempt 995.2 (995.0 to 995.6); blocked 0, budget exhausted 0, switched 0; lab failures rerun 1; median 995, lowest 995, highest 996.
 

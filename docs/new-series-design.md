@@ -399,6 +399,8 @@ For each configuration and track:
   defects, and lab failures and operator errors are rerun. It says what a configuration delivers when it is handed the task,
   safeguards included, so a configuration whose hard cases end blocked cannot look strong on the quality of the rest alone. It
   is published next to the first two figures, never in place of them.
+- **The categories of the track**, each the mean of the completed runs, so that they add up to the estimate, rounding and penalties aside
+  (since 2026-12-23; before, a run that did not finish pulled them down and not the estimate).
 - **Blocks, switches, budget exhaustion and lab failures**, each counted separately; blocks split into *at the start* and
   *during the work* (§6.2).
 

@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.439`
+**Versão atual:** `0.2.440`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,15 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.440` — 2026-12-23 — the category figures of the two track instances are the means of the completed runs, like the estimate beside them
+
+On LEB-S-300-A and LEB-D-300-A the estimate is the mean of the completed runs, while the category columns next to it were the means of every run of the case, the stopped ones included. The two did not agree: Claude Opus 5.6 at `xhigh` showed an estimate of 995 beside a Security of 445 of 850, because three of its five runs were stopped and two of them had fixed nothing.
+
+- The categories are now the means of the same completed runs, so they add up to the estimate, rounding and penalties aside (850, 100 and 45 for that entry). `tools/export-results.py`, its test, the schema's description and §9 of `docs/new-series-design.md` say so.
+- Eleven entries have new category figures: on LEB-S-300-A Claude Opus 5.6, Claude Sonnet 5.6 and Claude Fable 5.2 at `xhigh`, Claude Sonnet 5.5 at `max`, Grok 4.7 at `xhigh` and MiniMax M4 at `max`; on LEB-D-300-A Claude Fable 5.2 at `xhigh`, Claude Sonnet 5.5 at `max` (ultracode), MiniMax M4 at `max`, Grok 4.7 at `xhigh` and Kimi K3.1 Pro at `max`. The readings that quoted the old means quote the new ones.
+- No run's score, estimate, interval, expected score or position changed. Entries whose runs all completed are identical.
+- Two readings rounded a stopped run's time down (11 for 11.5 minutes, 15 for 15.6); they now say 12 and 16, as the site does, and so does `docs/model-safeguards.md`.
 
 ### `0.2.439` — 2026-12-23 — docs/model-safeguards.md closes the Claude 5.6 count on LEB-S-300-A at 7 stopped attempts of 29
 

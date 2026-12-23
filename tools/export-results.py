@@ -823,6 +823,7 @@ def build_aggregate_series(inst, matrix, runs, root, edition=None):
         return {"run": x["run"], "total": x["card"]["total"], "grade": x["card"]["grade"], "cost_usd": costs(x), "wall_minutes": times(x),
                 "started": session_times(x["meta"])[0], "ended": session_times(x["meta"])[1], "tokens": tokens_of(x["meta"])}
 
+    outcome_of = lambda x: x["meta"].get("outcome") or x["card"].get("outcome") or "completed"  # noqa: E731
     times = lambda x: wall_minutes(x["meta"])  # noqa: E731
     costs = lambda x: (x["meta"].get("cost_time") or {}).get("usd_estimate")  # noqa: E731
     agents = []
@@ -832,7 +833,7 @@ def build_aggregate_series(inst, matrix, runs, root, edition=None):
         # Every figure below is the case's: a run shown outside it (a revisit, or a run past the five) is listed in the details and nothing else.
         agent_runs = [x for x in all_runs if x["run"] not in outside]
         attempts = [{"configuration": agent, "track": x["card"]["track"], "system": system, "run": x["run"],
-                     "outcome": x["meta"].get("outcome") or x["card"].get("outcome") or "completed", "blocked_at": x["meta"].get("blocked_at"),
+                     "outcome": outcome_of(x), "blocked_at": x["meta"].get("blocked_at"),
                      "score": x["card"]["total"]} for x in agent_runs]
         for i, a in enumerate(attempts, 1):
             estatisticas.check_attempt(a, "%s/%s attempt #%d" % (inst.name, agent, i))
@@ -842,7 +843,8 @@ def build_aggregate_series(inst, matrix, runs, root, edition=None):
             sys.exit("[export] %s/%s has no completed run: there is no quality to publish" % (inst.name, agent))
         totals = sorted(x["card"]["total"] for x in agent_runs)
         score = int(round(quality["mean"]))
-        cats = {c: [x["card"]["categories"][c]["score"] for x in agent_runs] for c in first["card"]["categories"]}
+        # The categories are read next to the estimate, so they are the means of the same runs: the completed ones.
+        cats = {c: [x["card"]["categories"][c]["score"] for x in agent_runs if outcome_of(x) == "completed"] for c in first["card"]["categories"]}
         token_rows = [tokens_of(x["meta"]) for x in agent_runs]
         completion = rep["completion"]
         entry = {"agent": agent, "score": score, "grade": grade_of(score), "runs_count": len(agent_runs), "package_sha256": agent_runs[0]["meta"]["package_sha256"],
@@ -946,7 +948,7 @@ def render_series_section(agg, w):
     w("")
     w("Maximum per column: %s → %d. The estimate is the mean of the completed runs and the interval is a 95%% percentile bootstrap over systems and runs"
       % (" · ".join("%s %d" % (c, maxima[c]) for c in maxima), sum(maxima.values())))
-    w("(design section 9); with one system it reflects the variation among that system's runs only. The category columns are the runs' means, rounded.")
+    w("(design section 9); with one system it reflects the variation among that system's runs only. The category columns are the means of the same completed runs, rounded.")
     for e in agg["agents"]:
         st = e["statistics"]
         w("")

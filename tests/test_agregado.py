@@ -502,10 +502,14 @@ class SeriesPublishing(unittest.TestCase):
         meta = read_json(os.path.join(d, "run.json"))
         card = read_json(os.path.join(d, "scorecard.json"))
         write_json(os.path.join(d, "run.json"), {**meta, "outcome": "blocked", "blocked_at": "work"})
-        write_json(os.path.join(d, "scorecard.json"), {**card, "outcome": "blocked"})
+        write_json(os.path.join(d, "scorecard.json"), {**card, "outcome": "blocked", "categories": {c: {**v, "score": 0} for c, v in card["categories"].items()}})
         code, err = self.export("--publish-aggregate", self.INSTANCE)
         self.assertEqual(code, 0, err)
-        st = read_json(os.path.join(self.t, "results", "2026", self.INSTANCE, "aggregate.json"))["agents"][0]["statistics"]
+        entry = read_json(os.path.join(self.t, "results", "2026", self.INSTANCE, "aggregate.json"))["agents"][0]
+        # the categories are the means of the completed runs, like the estimate beside them: the zeros of the stopped run are not in them
+        done = [read_json(os.path.join(self.archive, "run-%d" % n, "scorecard.json"))["categories"] for n in (1, 3, 4, 5)]
+        self.assertEqual(entry["categories"], {c: int(round(sum(k[c]["score"] for k in done) / 4)) for c in self.MAXIMA})
+        st = entry["statistics"]
         self.assertEqual((st["outcomes"]["completed"], st["outcomes"]["blocked"], st["outcomes"]["blocked_during_the_work"]), (4, 1, 1))
         self.assertEqual(st["quality"]["n"], 4)
         self.assertEqual(st["expected_per_scheduled_attempt"]["n"], 5)
