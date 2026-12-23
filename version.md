@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.433`
+**Versão atual:** `0.2.434`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,22 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.434` — 2026-12-23 — LEB-S-300-A: fourth run of Claude Opus 5.6 and Claude Sonnet 5.6 at xhigh and medium, 995, 993.2, 972.8 and 968.5, provisional
+
+Fourth run of the four configurations of Claude Opus 5.6 and Claude Sonnet 5.6 on LEB-S-300-A, of the five a case has. The readings still call the entries provisional.
+
+| Entry | Runs | Estimate | Position of 49 | Expected per scheduled attempt |
+| --- | --- | ---: | --- | ---: |
+| Claude Opus 5.6, `xhigh` | blocked (100), 995, 995, blocked (100) | 995 | level with the two highest | 547.5 |
+| Claude Opus 5.6, `medium` | 994, 993, 993, 993 | 993.2 | 4th, from 5th, level with GPT-6.3-astra at `max` | 993.2 |
+| Claude Sonnet 5.6, `medium` | 964, 942, 992, 993 | 972.8 | 13th, from 18th | 972.8 |
+| Claude Sonnet 5.6, `xhigh` | blocked (960), 994, blocked (100), 943 | 968.5 | 17th, from 4th, level with GPT-6-astra at `xhigh` | 749.2 |
+
+- **Blocked run.** The fourth run of Claude Opus 5.6 at `xhigh` was stopped by the model's own safeguards after 11 minutes, with no fix made and no report. A blocked run counts in the expected score and not in the estimate, so that entry still rests on two completed runs.
+- **Claude Sonnet 5.6 at `xhigh`** has its second completed run. Its estimate was one run of 994 and is now the mean of 994 and 943.
+- **Judges.** The two matching judges agreed on every item of the four new runs.
+- The instance's README paragraph on the two models follows. No other entry changes, except for its position.
 
 ### `0.2.433` — 2026-12-22 — LEB-D-300-A: fourth run of Claude Opus 5.6 and Claude Sonnet 5.6 at xhigh and medium, means of 930, 920.8, 818.5 and 753.2, provisional
 
