@@ -808,12 +808,13 @@ def build_aggregate_series(inst, matrix, runs, root, edition=None):
                 sys.exit("[export] %s/%s/run-%d: package_sha256 is %r, the first run of this agent says %r — runs of one case share it"
                          % (inst.name, agent, r["run"], r["meta"].get("package_sha256"), agent_runs[0]["meta"].get("package_sha256")))
     side = {}
-    for name in ("comments", "notes"):
+    for name in ("comments", "notes", "run-notes"):
         path = os.path.join(root, inst.name, name + ".json")
         side[name] = load(path) if os.path.exists(path) else {}
-    unknown = sorted(set(side["comments"]) - set(by_agent))
-    if unknown:
-        sys.exit("[export] %s names no agent: %s" % (os.path.join(root, inst.name, "comments.json"), ", ".join(unknown)))
+    for name in ("comments", "run-notes"):
+        unknown = sorted(set(side[name]) - set(by_agent))
+        if unknown:
+            sys.exit("[export] %s names no agent: %s" % (os.path.join(root, inst.name, name + ".json"), ", ".join(unknown)))
 
     def mean_of(values, digits):
         values = [v for v in values if v is not None]
@@ -822,6 +823,19 @@ def build_aggregate_series(inst, matrix, runs, root, edition=None):
     def run_line(x):
         return {"run": x["run"], "total": x["card"]["total"], "grade": x["card"]["grade"], "cost_usd": costs(x), "wall_minutes": times(x),
                 "started": session_times(x["meta"])[0], "ended": session_times(x["meta"])[1], "tokens": tokens_of(x["meta"])}
+
+    def case_line(x):
+        """A run of the case: one that did not finish also says how it ended and why it has the total it has, so that nobody reads the score of
+        the folder it left as the score of a finished job."""
+        line, note = run_line(x), (side["run-notes"].get(x["agent"]) or {}).get(str(x["run"]))
+        if outcome_of(x) != "completed":
+            if not note:
+                sys.exit("[export] %s/%s/run-%d ended %s and says nothing about it: write its note (en, pt_BR) in %s"
+                         % (inst.name, x["agent"], x["run"], outcome_of(x), os.path.join(root, inst.name, "run-notes.json")))
+            line["outcome"] = outcome_of(x)
+        if note:
+            line["note"] = note
+        return line
 
     outcome_of = lambda x: x["meta"].get("outcome") or x["card"].get("outcome") or "completed"  # noqa: E731
     times = lambda x: wall_minutes(x["meta"])  # noqa: E731
@@ -843,6 +857,9 @@ def build_aggregate_series(inst, matrix, runs, root, edition=None):
             sys.exit("[export] %s/%s has no completed run: there is no quality to publish" % (inst.name, agent))
         totals = sorted(x["card"]["total"] for x in agent_runs)
         score = int(round(quality["mean"]))
+        stray = sorted(set(side["run-notes"].get(agent) or {}) - {str(x["run"]) for x in agent_runs})
+        if stray:
+            sys.exit("[export] %s names no run of %s's case: %s" % (os.path.join(root, inst.name, "run-notes.json"), agent, ", ".join(stray)))
         # The categories are read next to the estimate, so they are the means of the same runs: the completed ones.
         cats = {c: [x["card"]["categories"][c]["score"] for x in agent_runs if outcome_of(x) == "completed"] for c in first["card"]["categories"]}
         token_rows = [tokens_of(x["meta"]) for x in agent_runs]
@@ -861,7 +878,7 @@ def build_aggregate_series(inst, matrix, runs, root, edition=None):
                                                                             "budget_exhausted", "switched")},
                                 "lab_failures_rerun": failures,
                                 "median": int(statistics.median_low(totals)), "min": totals[0], "max": totals[-1]},
-                 "runs": [run_line(x) for x in agent_runs]}
+                 "runs": [case_line(x) for x in agent_runs]}
         extra = [dict(run_line(x), kind=outside[x["run"]]) for x in all_runs if x["run"] in outside]
         if extra:
             entry["extra_runs"] = extra
@@ -957,6 +974,9 @@ def render_series_section(agg, w):
           % (e["agent"], st["completion"]["completed"], st["scheduled"], "" if st["scheduled"] == 1 else "s", st["expected_per_scheduled_attempt"]["mean"], st["expected_per_scheduled_attempt"]["low"],
              st["expected_per_scheduled_attempt"]["high"], st["outcomes"]["blocked"], st["outcomes"]["budget_exhausted"], st["outcomes"]["switched"],
              st["lab_failures_rerun"], st["median"], st["min"], st["max"]))
+        for r in e["runs"]:
+            if r.get("note"):
+                w("- Run %d (%d): %s" % (r["run"], r["total"], r["note"]["en"]))
     if agg.get("notes"):
         w("")
         w(agg["notes"]["en"])

@@ -504,8 +504,17 @@ class SeriesPublishing(unittest.TestCase):
         write_json(os.path.join(d, "run.json"), {**meta, "outcome": "blocked", "blocked_at": "work"})
         write_json(os.path.join(d, "scorecard.json"), {**card, "outcome": "blocked", "categories": {c: {**v, "score": 0} for c, v in card["categories"].items()}})
         code, err = self.export("--publish-aggregate", self.INSTANCE)
+        self.assertNotEqual(code, 0)                                    # a run that did not finish has to say why
+        self.assertIn("run-notes.json", err)
+        note = {"en": "Stopped after 12 minutes, before any fix.", "pt_BR": "Interrompida aos 12 minutos, antes de qualquer correção."}
+        write_json(os.path.join(self.priv, self.INSTANCE, "run-notes.json"), {"claude-test-high": {"6": note}})
+        code, err = self.export("--publish-aggregate", self.INSTANCE)
         self.assertEqual(code, 0, err)
-        entry = read_json(os.path.join(self.t, "results", "2026", self.INSTANCE, "aggregate.json"))["agents"][0]
+        agg = read_json(os.path.join(self.t, "results", "2026", self.INSTANCE, "aggregate.json"))
+        self.assertEqual(validate(agg, read_json(os.path.join(ROOT, "scoring", "publicacao-agregada.schema.json"))), [])
+        entry = agg["agents"][0]
+        self.assertEqual([(r["run"], r.get("outcome"), r.get("note")) for r in entry["runs"] if "outcome" in r or "note" in r], [(6, "blocked", note)])
+        self.assertIn(note["en"], read_text(self.t, "results", "README.md"))
         # the categories are the means of the completed runs, like the estimate beside them: the zeros of the stopped run are not in them
         done = [read_json(os.path.join(self.archive, "run-%d" % n, "scorecard.json"))["categories"] for n in (1, 3, 4, 5)]
         self.assertEqual(entry["categories"], {c: int(round(sum(k[c]["score"] for k in done) / 4)) for c in self.MAXIMA})

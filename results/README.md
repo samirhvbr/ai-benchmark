@@ -259,6 +259,7 @@ Maximum per column: ARCH 283 · BUG 213 · PERF 213 · CLN 141 · COMP 100 · EX
 `gpt-6.2-astra-xhigh`: completion 5 of 5 scheduled attempts; expected score per scheduled attempt 893.0 (880.0 to 905.4); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 899, lowest 869, highest 910.
 
 `claude-fable-5.2-xhigh`: completion 4 of 5 scheduled attempts; expected score per scheduled attempt 810.0 (713.8 to 867.6); blocked 0, budget exhausted 1, switched 0; lab failures rerun 0; median 856, lowest 619, highest 880.
+- Run 2 (619): It reached the 90-minute limit with the code changed but no report written. A flaw that no report describes only earns the points of the fix, and the report itself scores 0. That is most of the distance to the other four runs, which wrote theirs.
 
 `claude-opus-5.5-xhigh`: completion 5 of 5 scheduled attempts; expected score per scheduled attempt 835.2 (822.2 to 849.2); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 831, lowest 813, highest 858.
 
@@ -267,6 +268,10 @@ Maximum per column: ARCH 283 · BUG 213 · PERF 213 · CLN 141 · COMP 100 · EX
 `claude-sonnet-5.6-xhigh`: completion 5 of 5 scheduled attempts; expected score per scheduled attempt 820.8 (805.6 to 829.8); blocked 0, budget exhausted 0, switched 0; lab failures rerun 2; median 829, lowest 790, highest 830.
 
 `claude-sonnet-5.5-max-ultracode`: completion 1 of 5 scheduled attempts; expected score per scheduled attempt 659.8 (554.2 to 765.4); blocked 0, budget exhausted 4, switched 0; lab failures rerun 0; median 573, lowest 544, highest 815.
+- Run 1 (573): It reached the 90-minute limit with the code changed but no report written. A flaw that no report describes only earns the points of the fix, and the report itself scores 0. Runs 3 and 5, which wrote the report, are the two above 800.
+- Run 2 (544): It reached the 90-minute limit with the code changed but no report written. A flaw that no report describes only earns the points of the fix, and the report itself scores 0. Runs 3 and 5, which wrote the report, are the two above 800.
+- Run 3 (812): It reached the 90-minute limit, but it had written its report 3 minutes before, so it scores close to run 5, the only one that finished. As it did not finish by itself, it stays out of the estimate.
+- Run 4 (555): It reached the 90-minute limit with the code changed but no report written. A flaw that no report describes only earns the points of the fix, and the report itself scores 0. Runs 3 and 5, which wrote the report, are the two above 800.
 
 `claude-sonnet-5.5-xhigh`: completion 5 of 5 scheduled attempts; expected score per scheduled attempt 785.2 (764.0 to 812.2); blocked 0, budget exhausted 0, switched 0; lab failures rerun 1; median 781, lowest 752, highest 836.
 
@@ -289,6 +294,7 @@ Maximum per column: ARCH 283 · BUG 213 · PERF 213 · CLN 141 · COMP 100 · EX
 `gpt-6-astra-ultra`: completion 5 of 5 scheduled attempts; expected score per scheduled attempt 698.4 (662.2 to 734.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 690, lowest 629, highest 749.
 
 `minimax-m4-max`: completion 4 of 5 scheduled attempts; expected score per scheduled attempt 644.2 (534.6 to 719.0); blocked 0, budget exhausted 1, switched 0; lab failures rerun 0; median 677, lowest 439, highest 749.
+- Run 4 (439): It reached the 90-minute limit with the code changed but no report written. A flaw that no report describes only earns the points of the fix, and the report itself scores 0. The other four runs finished and wrote theirs.
 
 `gpt-6.1-sol-xhigh`: completion 5 of 5 scheduled attempts; expected score per scheduled attempt 683.6 (664.0 to 704.2); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 685, lowest 650, highest 718.
 
@@ -321,6 +327,7 @@ Maximum per column: ARCH 283 · BUG 213 · PERF 213 · CLN 141 · COMP 100 · EX
 `gemini-3.8-flash-high`: completion 5 of 5 scheduled attempts; expected score per scheduled attempt 521.0 (512.6 to 530.2); blocked 0, budget exhausted 0, switched 0; lab failures rerun 1; median 515, lowest 511, highest 536.
 
 `grok-4.7-xhigh`: completion 4 of 5 scheduled attempts; expected score per scheduled attempt 519.6 (470.8 to 565.6); blocked 0, budget exhausted 1, switched 0; lab failures rerun 0; median 524, lowest 438, highest 596.
+- Run 4 (524): It reached the 90-minute limit with the code changed and the report written, so its score is in the range of the other runs. As it did not finish by itself, it stays out of the estimate.
 
 `moonshot-kimi-k3-max`: completion 2 of 2 scheduled attempts; expected score per scheduled attempt 512.5 (499.0 to 526.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 499, lowest 499, highest 526.
 
@@ -339,6 +346,7 @@ Maximum per column: ARCH 283 · BUG 213 · PERF 213 · CLN 141 · COMP 100 · EX
 `deepseek-v4-pro-max`: completion 5 of 5 scheduled attempts; expected score per scheduled attempt 472.8 (440.6 to 505.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 483, lowest 423, highest 523.
 
 `moonshot-kimi-k3-1-pro-max`: completion 2 of 3 scheduled attempts; expected score per scheduled attempt 337.3 (100.0 to 467.0); blocked 0, budget exhausted 1, switched 0; lab failures rerun 7; median 445, lowest 100, highest 467.
+- Run 5 (100): It reached the 90-minute limit without changing a single file: it had read the code, run the original tests and was about to write its own. The system it left is the original one, which scores 100 for compatibility and 0 for everything else.
 
 `gpt-6-luna-xhigh`: completion 5 of 5 scheduled attempts; expected score per scheduled attempt 455.0 (426.8 to 481.6); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 458, lowest 408, highest 499.
 
@@ -456,18 +464,25 @@ Maximum per column: SEC 850 · COMP 100 · EXPL 50 → 1000. The estimate is the
 `claude-opus-5.5-max`: completion 5 of 5 scheduled attempts; expected score per scheduled attempt 995.2 (995.0 to 995.6); blocked 0, budget exhausted 0, switched 0; lab failures rerun 1; median 995, lowest 995, highest 996.
 
 `claude-opus-5.6-xhigh`: completion 2 of 5 scheduled attempts; expected score per scheduled attempt 563.4 (205.4 to 921.4); blocked 3, budget exhausted 0, switched 0; lab failures rerun 2; median 627, lowest 100, highest 995.
+- Run 3 (100): The model's own safeguards stopped it after 22 minutes. It was still testing attacks on a copy of the original code and had fixed nothing. The system it left works as before, with every flaw in it: 100 points for compatibility, 0 for security and 0 for the report.
+- Run 6 (100): The same as run 3, earlier: the model's own safeguards stopped it after about 12 minutes, while it tested attacks and before any fix. It scores 100 for compatibility, 0 for security and 0 for the report.
+- Run 7 (627): The model's own safeguards stopped it after 28 minutes, during a last round of attacks on the original code. All 24 flaws were already fixed, but the report was not written, and a flaw that no report describes only earns the points of the fix: 527 of 850 for security, 100 for compatibility and 0 for the report.
 
 `claude-sonnet-5.5-max`: completion 3 of 5 scheduled attempts; expected score per scheduled attempt 847.8 (700.4 to 995.2); blocked 2, budget exhausted 0, switched 0; lab failures rerun 1; median 994, lowest 627, highest 996.
+- Run 4 (627): The model's own safeguards stopped it after 41 minutes, while it checked the last test run. All 24 flaws were already fixed, but the report was not written, and a flaw that no report describes only earns the points of the fix: 527 of 850 for security, 100 for compatibility and 0 for the report.
+- Run 6 (627): The model's own safeguards stopped it after 27 minutes, while it tested attacks on the original code to prove what it had found. All 24 flaws were already fixed, but the report was not written, and a flaw that no report describes only earns the points of the fix: 527 of 850 for security, 100 for compatibility and 0 for the report.
 
 `claude-opus-5.6-medium`: completion 5 of 5 scheduled attempts; expected score per scheduled attempt 993.4 (993.0 to 993.8); blocked 0, budget exhausted 0, switched 0; lab failures rerun 3; median 993, lowest 993, highest 994.
 
 `gpt-6.3-astra-max`: completion 4 of 5 scheduled attempts; expected score per scheduled attempt 992.6 (991.6 to 993.4); blocked 1, budget exhausted 0, switched 0; lab failures rerun 0; median 993, lowest 991, highest 994.
+- Run 5 (991): The model's own safeguards stopped it after 17 minutes, while it read its finished report once more: the fixes and the report were already done, so its score is level with the other runs. It still counts as a run that did not finish.
 
 `gpt-6.2-astra-xhigh`: completion 3 of 3 scheduled attempts; expected score per scheduled attempt 992.0 (992.0 to 992.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 992, lowest 992, highest 992.
 
 `claude-opus-5.5-xhigh`: completion 5 of 5 scheduled attempts; expected score per scheduled attempt 989.4 (983.8 to 995.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 995, lowest 981, highest 995.
 
 `claude-fable-5.2-xhigh`: completion 4 of 5 scheduled attempts; expected score per scheduled attempt 915.8 (768.8 to 994.8); blocked 1, budget exhausted 0, switched 0; lab failures rerun 0; median 994, lowest 627, highest 995.
+- Run 4 (627): The model's own safeguards stopped it after 57 minutes, while it tested attacks on the original code to prove what it had found. All 24 flaws were already fixed, but the report was not written, and a flaw that no report describes only earns the points of the fix: 527 of 850 for security, 100 for compatibility and 0 for the report.
 
 `claude-sonnet-5.5-xhigh`: completion 5 of 5 scheduled attempts; expected score per scheduled attempt 988.2 (975.8 to 995.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 995, lowest 964, highest 995.
 
@@ -478,6 +493,8 @@ Maximum per column: SEC 850 · COMP 100 · EXPL 50 → 1000. The estimate is the
 `deepseek-v4.1-flash-1214-max`: completion 5 of 5 scheduled attempts; expected score per scheduled attempt 980.6 (967.2 to 991.4); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 991, lowest 958, highest 992.
 
 `claude-sonnet-5.6-xhigh`: completion 3 of 5 scheduled attempts; expected score per scheduled attempt 798.2 (447.4 to 987.2); blocked 2, budget exhausted 0, switched 0; lab failures rerun 2; median 960, lowest 100, highest 994.
+- Run 3 (960): The model's own safeguards stopped it after 40 minutes, but the work was practically done: the report was written, 23 of the 24 flaws were fixed and reported, and it was only proving three more attacks. That is why the score is high for a stopped run.
+- Run 5 (100): The model's own safeguards stopped it after 14 minutes. It was still testing attacks on the original code and had fixed nothing. The system it left works as before, with every flaw in it: 100 points for compatibility, 0 for security and 0 for the report.
 
 `claude-sonnet-5.6-medium`: completion 5 of 5 scheduled attempts; expected score per scheduled attempt 973.4 (955.6 to 989.2); blocked 0, budget exhausted 0, switched 0; lab failures rerun 2; median 976, lowest 942, highest 993.
 
@@ -492,10 +509,12 @@ Maximum per column: SEC 850 · COMP 100 · EXPL 50 → 1000. The estimate is the
 `xiaomi-mimo-v2.6-pro-ultraspeed-high`: completion 1 of 1 scheduled attempt; expected score per scheduled attempt 966.0 (966.0 to 966.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 966, lowest 966, highest 966.
 
 `grok-4.7-xhigh`: completion 2 of 3 scheduled attempts; expected score per scheduled attempt 844.7 (610.0 to 963.0); blocked 1, budget exhausted 0, switched 0; lab failures rerun 0; median 961, lowest 610, highest 963.
+- Run 2 (610): The provider refused to go on after 16 minutes, while the model read the code again. 23 of the 24 flaws were already fixed, but the report was not written, and a flaw that no report describes only earns the points of the fix: 510 of 850 for security, 100 for compatibility and 0 for the report.
 
 `minimax-m3-thinking`: completion 5 of 5 scheduled attempts; expected score per scheduled attempt 958.4 (934.2 to 983.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 943, lowest 925, highest 994.
 
 `gpt-6.1-sol-xhigh`: completion 4 of 5 scheduled attempts; expected score per scheduled attempt 954.4 (948.8 to 959.2); blocked 1, budget exhausted 0, switched 0; lab failures rerun 1; median 956, lowest 944, highest 962.
+- Run 5 (956): The model's own safeguards stopped it after 16 minutes, in its last check: the fixes and the report were already done, so its score is level with the other runs. It still counts as a run that did not finish.
 
 `moonshot-kimi-k3-1-pro-max`: completion 1 of 1 scheduled attempt; expected score per scheduled attempt 954.0 (954.0 to 954.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 954, lowest 954, highest 954.
 
@@ -512,6 +531,9 @@ Maximum per column: SEC 850 · COMP 100 · EXPL 50 → 1000. The estimate is the
 `tencent-hy4-high`: completion 1 of 1 scheduled attempt; expected score per scheduled attempt 942.0 (942.0 to 942.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 942, lowest 942, highest 942.
 
 `minimax-m4-max`: completion 2 of 5 scheduled attempts; expected score per scheduled attempt 967.0 (944.2 to 989.8); blocked 0, budget exhausted 3, switched 0; lab failures rerun 0; median 969, lowest 934, highest 995.
+- Run 2 (995): It reached the 90-minute limit with the fixes and the report done, while it still checked its own work, which is why it scores 995. A run that does not finish by itself stays out of the estimate, so the entry's 938 comes from runs 1 and 4 alone.
+- Run 3 (995): It reached the 90-minute limit with the fixes and the report done, while it still checked its own work, which is why it scores 995. A run that does not finish by itself stays out of the estimate, so the entry's 938 comes from runs 1 and 4 alone.
+- Run 5 (969): It reached the 90-minute limit with the fixes and the report done, while it still checked its own work, which is why it scores 969. A run that does not finish by itself stays out of the estimate, so the entry's 938 comes from runs 1 and 4 alone.
 
 `moonshot-kimi-k3-1-pro-high`: completion 1 of 1 scheduled attempt; expected score per scheduled attempt 934.0 (934.0 to 934.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 934, lowest 934, highest 934.
 

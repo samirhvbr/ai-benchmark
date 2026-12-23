@@ -236,6 +236,36 @@
                     "Bronze",
                     "Reprovada"
                   ]
+                },
+                "outcome": {
+                  "description": "How a run of the new series that did not finish ended (design section 6.2): stopped by the model's own safeguards, or by the declared budget. Such a run enters the expected score per scheduled attempt and neither the estimate nor the categories. Absent when the run completed.",
+                  "type": "string",
+                  "enum": [
+                    "blocked",
+                    "budget_exhausted",
+                    "switched"
+                  ]
+                },
+                "note": {
+                  "type": "object",
+                  "description": "Why the run has the total it has, in the site's two languages: when it stopped, what was done by then and what was missing. The exporter asks for one in every run with an outcome, and reads it for flaws like every other free text.",
+                  "required": [
+                    "en",
+                    "pt_BR"
+                  ],
+                  "properties": {
+                    "en": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 500
+                    },
+                    "pt_BR": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 500
+                    }
+                  },
+                  "additionalProperties": false
                 }
               },
               "additionalProperties": false

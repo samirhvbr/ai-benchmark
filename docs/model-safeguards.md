@@ -89,7 +89,8 @@ during the work and never at the start: 7 of 29 attempts on LEB-S-300-A, and non
 - A blocked run is not made again. Its score enters the expected score per scheduled attempt and not the estimate, and a configuration has an entry from its first completed run: at `xhigh` the estimate of Opus 5.6 comes from
   two runs (995 and 995) and that of Sonnet 5.6 from three (994, 943 and 994), and the expected score per scheduled attempt is 563.4 for Opus 5.6 and 798.2 for Sonnet 5.6.
 
-Other models have blocked runs on LEB-S-300-A too; the aggregate counts them entry by entry (`outcomes` in `results/2026/LEB-S-300-A/aggregate.json`).
+Other models have blocked runs on LEB-S-300-A too; the aggregate counts them entry by entry (`outcomes` in `results/2026/LEB-S-300-A/aggregate.json`). Each blocked run says there, in its
+`note`, when it was stopped and what it had done by then, and so do `results/README.md` and the site.
 
 ## What is not known
 

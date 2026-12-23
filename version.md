@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.440`
+**Versão atual:** `0.2.441`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,16 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.441` — 2026-12-23 — every run of the two track instances that did not finish says how it ended and why it has its score
+
+A reader who opened Claude Opus 5.6 on LEB-S-300-A saw 100, 995, 995, 100 and 627 and no reason for the distance. The owner asked for the details to say what happened.
+
+- Every run of LEB-S-300-A and LEB-D-300-A that did not finish now carries its `outcome` and a `note` in both languages: when it stopped, what was done by then, what was missing and where its points come from. There are 22: on LEB-S-300-A, 11 stopped by the model's own safeguards or by the provider and 3 by the 90-minute budget; on LEB-D-300-A, 8 by the budget.
+- The notes were written from the session logs, the scorecards and the audits of each run. They also explain the scores that are high for a run that did not finish (the report was already written), and why MiniMax M4's 938 on LEB-S-300-A is below three of its own runs.
+- `tools/export-results.py` reads them from the private archive (`run-notes.json`), refuses an unfinished run with no note, and lists them in `results/README.md`. The schema, the test, §9 of `docs/new-series-design.md` and `docs/model-safeguards.md` follow.
+- No score, estimate, interval or position changed.
+- Not covered: completed runs whose score is far from the others of their entry. They finished the job, so there is no interruption to explain, and why each one differs has not been studied.
 
 ### `0.2.440` — 2026-12-23 — the category figures of the two track instances are the means of the completed runs, like the estimate beside them
 

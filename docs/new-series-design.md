@@ -403,6 +403,10 @@ For each configuration and track:
   (since 2026-12-23; before, a run that did not finish pulled them down and not the estimate).
 - **Blocks, switches, budget exhaustion and lab failures**, each counted separately; blocks split into *at the start* and
   *during the work* (§6.2).
+- **Why a run that did not finish has the score it has** (the owner's decision of 2026-12-23). In the aggregate the run carries its
+  outcome and a short note in both languages: when it stopped, what was done by then and what was missing. The exporter refuses an
+  unfinished run with no note. A score of 100 beside one of 995 is not a bad delivery but the folder of a stopped session, and the
+  reader has to be able to see it.
 
 Comparisons between configurations are **paired** (same systems, same schedule) and published with their uncertainty. A ranking is
 not drawn finer than the data supports. Grade seals are defined on the estimate together with its interval (for example, Platinum
