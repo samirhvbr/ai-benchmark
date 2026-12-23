@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.427`
+**Versão atual:** `0.2.428`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,27 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.428` — 2026-12-22 — LEB-S-300-A: the token counts of 17 Claude runs now cover the whole session; no score, cost or time changes
+
+The token counts of 17 published Claude Code runs on LEB-S-300-A were too low, and are now those of the whole session. **No score, grade, cost, time, order or reading changes.**
+
+- **What was wrong.** The record of a run took its tokens from the `usage` block of the client's result event. When the client splits a session (a background task that returns after the turn has ended), that block covers the last part only. The cost came from another field, which always covered the whole session, so cost and tokens did not match on those runs.
+- **What it reads now.** The `modelUsage` block, which covers the whole session, as the cost does.
+- **The runs, with the entry's mean total per run before and after:**
+
+| Entry | Runs corrected | Before | After |
+| --- | --- | ---: | ---: |
+| Claude Opus 5.5, `max` | 1, 2, 6 | 19,941,394 | 26,831,014 |
+| Claude Sonnet 5.5, `max` | 3, 4 | 15,421,139 | 23,970,917 |
+| Claude Fable 5.2, `xhigh` | 1 to 5 | 13,852,664 | 14,741,204 |
+| Claude Sonnet 5.5, `xhigh` | 1, 5 | 7,602,992 | 12,902,109 |
+| Claude Opus 5.5, `high` | 1, 3 | 3,689,767 | 5,990,622 |
+| Claude Sonnet 5.5, `medium` | 2, 3 | 1,404,904 | 2,568,046 |
+| Claude Opus 4.8, `xhigh` | 3 | 11,747,740 | 15,661,823 |
+
+- **What was checked.** All 53 published Claude runs of LEB-S-300-A were compared with the client's own result event: 17 differed and now all agree. The other tracks were compared too, wherever the lab keeps a result
+  event with the whole-session block: 73 runs of LEB-D-300-A, 34 of LEB-100-A and 24 of LEB-300-A, with no difference. The remaining Claude runs of those tracks have no such record to compare with.
 
 ### `0.2.427` — 2026-12-22 — docs/model-safeguards.md brings the Claude 5.6 count on LEB-S-300-A to 4 stopped attempts of 17
 
