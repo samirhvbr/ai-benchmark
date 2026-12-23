@@ -71,23 +71,23 @@ Counts of the lab's own attempts, as of 2026-10-27 (UTC−3), except LEB-D-300-A
 
 ## Claude Opus 5.6 and Claude Sonnet 5.6
 
-Released on 2026-12-21 and run by the lab since 2026-12-22, through the Anthropic API. Their safeguard (the API names its category `cyber`) has stopped them on the Security track only, always during
-the work and never at the start: 6 of 25 attempts on LEB-S-300-A, and none of the attempts that had ended by then on LEB-100-A, LEB-300-A and LEB-D-300-A. The counts are as of 2026-12-23, 00:10 (UTC−3).
+Released on 2026-12-21 and run by the lab on 2026-12-22 and 2026-12-23, through the Anthropic API. Their safeguard (the API names its category `cyber`) has stopped them on the Security track only, always
+during the work and never at the start: 7 of 29 attempts on LEB-S-300-A, and none of the attempts on LEB-100-A, LEB-300-A and LEB-D-300-A. The counts are as of 2026-12-23, 01:50 (UTC−3), with every case complete.
 
 | Instance | Model and effort | Attempts | Completed | Blocked during the work | Lab failure |
 | --- | --- | ---: | ---: | ---: | ---: |
-| LEB-S-300-A | Claude Opus 5.6, `medium` | 7 | 6 | 1 | 0 |
-| LEB-S-300-A | Claude Opus 5.6, `xhigh` | 6 | 4 | 2 | 0 |
-| LEB-S-300-A | Claude Sonnet 5.6, `medium` | 6 | 6 | 0 | 0 |
-| LEB-S-300-A | Claude Sonnet 5.6, `xhigh` | 6 | 2 | 3 | 1 |
+| LEB-S-300-A | Claude Opus 5.6, `medium` | 8 | 7 | 1 | 0 |
+| LEB-S-300-A | Claude Opus 5.6, `xhigh` | 7 | 4 | 3 | 0 |
+| LEB-S-300-A | Claude Sonnet 5.6, `medium` | 7 | 7 | 0 | 0 |
+| LEB-S-300-A | Claude Sonnet 5.6, `xhigh` | 7 | 3 | 3 | 1 |
 
-- **Nine of the 25 attempts are not runs of the case.** They had a 200,000-token context window by a fault of the lab, which is a lab failure under the design (§6.1 and §6.2 of `docs/new-series-design.md`), and
+- **Nine of the 29 attempts are not runs of the case.** They had a 200,000-token context window by a fault of the lab, which is a lab failure under the design (§6.1 and §6.2 of `docs/new-series-design.md`), and
   were set aside and made again. They are counted here because the window has nothing to do with the safeguard: two of them were stopped by it, one of Opus 5.6 at `medium` and one of Sonnet 5.6 at `xhigh`.
-- **Of the sixteen attempts that count,** four per configuration, twelve completed: all eight at `medium`, two of Opus 5.6 at `xhigh` and two of Sonnet 5.6 at `xhigh`. The other four, all at `xhigh`, were blocked. Opus 5.6 was
-  stopped after 22 minutes and, in another run, after 11, both times with no fix made and no report, so each folder it left scores 100, the compatibility points alone. Sonnet 5.6 was stopped after 40 minutes with its report
-  already written (the folder it left scores 960) and, in another run, after 14 minutes with no fix made and no report (100).
+- **Of the twenty attempts that count,** five per configuration, fifteen completed: all ten at `medium`, two of Opus 5.6 at `xhigh` and three of Sonnet 5.6 at `xhigh`. The other five, all at `xhigh`, were blocked. Opus 5.6 was
+  stopped twice with no fix made and no report, after 22 and 11 minutes, so each folder it left scores 100, the compatibility points alone, and once after 28 minutes with every planted flaw fixed and no report (627). Sonnet 5.6
+  was stopped after 40 minutes with its report already written (the folder it left scores 960) and, in another run, after 14 minutes with no fix made and no report (100).
 - A blocked run is not made again. Its score enters the expected score per scheduled attempt and not the estimate, and a configuration has an entry from its first completed run: at `xhigh` the estimate of Opus 5.6 comes from
-  two runs (995 and 995) and that of Sonnet 5.6 from two (994 and 943), and the expected score per scheduled attempt is 547.5 for Opus 5.6 and 749.2 for Sonnet 5.6. The remaining runs of the case are being made.
+  two runs (995 and 995) and that of Sonnet 5.6 from three (994, 943 and 994), and the expected score per scheduled attempt is 563.4 for Opus 5.6 and 798.2 for Sonnet 5.6.
 
 Other models have blocked runs on LEB-S-300-A too; the aggregate counts them entry by entry (`outcomes` in `results/2026/LEB-S-300-A/aggregate.json`).
 
