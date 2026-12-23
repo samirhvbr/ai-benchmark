@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.435`
+**Versão atual:** `0.2.436`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,22 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.436` — 2026-12-23 — LEB-D-300-A: Claude Opus 5.6 and Claude Sonnet 5.6 complete at xhigh and medium, means of 926.6, 914.6, 820.8 and 754.2 over five runs
+
+Fifth and last run of the four configurations of Claude Opus 5.6 and Claude Sonnet 5.6 on LEB-D-300-A: the four cases are complete, and the readings no longer call them provisional.
+
+| Entry | Runs | Mean | 95% interval | Position of 71 | US$ per run | Minutes per run |
+| --- | --- | ---: | --- | --- | ---: | ---: |
+| Claude Opus 5.6, `xhigh` | 954, 931, 919, 916, 913 | 926.6 | 915 to 941 | 1st | 7.98 | 47 |
+| Claude Opus 5.6, `medium` | 953, 913, 921, 896, 890 | 914.6 | 897 to 934 | 2nd | 3.56 | 23 |
+| Claude Sonnet 5.6, `xhigh` | 825, 830, 790, 829, 830 | 820.8 | 806 to 830 | 9th | 5.35 | 54 |
+| Claude Sonnet 5.6, `medium` | 749, 740, 776, 748, 758 | 754.2 | 745 to 765 | 12th | 1.91 | 26 |
+
+- **All twenty runs** completed inside the 90-minute budget with compatibility at 100 and no penalty.
+- **Judges.** The two blind judges agreed on every item of three of the four new runs. On the run of Claude Sonnet 5.6 at `medium` they differed on one finding, counted as an extra finding by a standing rule of the owner.
+- **What the scores do not say.** The answer key of the instance has been public since 2026-10-13 and the training data of both models goes to October 2026, so they may have seen it. The readings say so. The lab searched what the agents wrote in the twenty sessions and found no sign of it.
+- No other entry changes, and no position moves.
 
 ### `0.2.435` — 2026-12-23 — docs/model-safeguards.md brings the Claude 5.6 count on LEB-S-300-A to 6 stopped attempts of 25
 
