@@ -401,9 +401,9 @@ This instance is **active**. While it is, only the figures below are published: 
 | # | Agent | Estimate | 95% interval | Grade | SEC | COMP | EXPL | Runs |
 | ---: | --- | ---: | --- | --- | ---: | ---: | ---: | --- |
 | 1 | `claude-opus-5.5-max` | **995** | 995 to 996 | Platinum | 850 | 100 | 45 | 5/5 (995 · 995 · 995 · 995 · 996) |
-| 2 | `claude-opus-5.6-xhigh` | **995** | 995 to 995 | Platinum | 425 | 100 | 22 | 2/4 (100 · 995 · 995 · 100) |
+| 2 | `claude-opus-5.6-xhigh` | **995** | 995 to 995 | Platinum | 445 | 100 | 18 | 2/5 (100 · 995 · 995 · 100 · 627) |
 | 3 | `claude-sonnet-5.5-max` | **995** | 994 to 996 | Platinum | 721 | 100 | 27 | 3/5 (994 · 995 · 996 · 627 · 627) |
-| 4 | `claude-opus-5.6-medium` | **993** | 993 to 994 | Platinum | 850 | 100 | 43 | 4/4 (994 · 993 · 993 · 993) |
+| 4 | `claude-opus-5.6-medium` | **993** | 993 to 994 | Platinum | 850 | 100 | 43 | 5/5 (994 · 993 · 993 · 993 · 994) |
 | 5 | `gpt-6.3-astra-max` | **993** | 992 to 994 | Platinum | 850 | 100 | 43 | 4/5 (994 · 992 · 993 · 993 · 991) |
 | 6 | `gpt-6.2-astra-xhigh` | **992** | 992 to 992 | Platinum | 850 | 100 | 42 | 3/3 (992 · 992 · 992) |
 | 7 | `claude-opus-5.5-xhigh` | **989** | 984 to 995 | Platinum | 845 | 100 | 45 | 5/5 (995 · 995 · 995 · 981 · 981) |
@@ -412,11 +412,11 @@ This instance is **active**. While it is, only the figures below are published: 
 | 10 | `deepseek-v4.1-flash-1017-max` | **986** | 973 to 992 | Platinum | 844 | 100 | 42 | 5/5 (991 · 993 · 992 · 992 · 961) |
 | 11 | `claude-opus-5.5-high` | **984** | 972 to 994 | Platinum | 841 | 100 | 43 | 5/5 (994 · 977 · 963 · 992 · 994) |
 | 12 | `deepseek-v4.1-flash-1214-max` | **981** | 967 to 991 | Platinum | 839 | 100 | 42 | 5/5 (971 · 991 · 991 · 992 · 958) |
-| 13 | `claude-sonnet-5.6-medium` | **973** | 953 to 992 | Platinum | 830 | 100 | 43 | 4/4 (964 · 942 · 992 · 993) |
-| 14 | `deepseek-v4.1-flash-1017-high` | **969** | 950 to 985 | Platinum | 827 | 100 | 42 | 5/5 (959 · 936 · 981 · 979 · 992) |
-| 15 | `gpt-6.2-sol-xhigh` | **969** | 924 to 992 | Platinum | 827 | 100 | 42 | 3/3 (992 · 924 · 991) |
-| 16 | `xiaomi-mimo-v2.6-pro-high` | **969** | 969 to 969 | Platinum | 824 | 100 | 45 | 1/1 (969) |
-| 17 | `claude-sonnet-5.6-xhigh` | **968** | 943 to 994 | Platinum | 616 | 100 | 33 | 2/4 (960 · 994 · 100 · 943) |
+| 13 | `claude-sonnet-5.6-xhigh` | **977** | 943 to 994 | Platinum | 663 | 100 | 35 | 3/5 (960 · 994 · 100 · 943 · 994) |
+| 14 | `claude-sonnet-5.6-medium` | **973** | 956 to 989 | Platinum | 830 | 100 | 43 | 5/5 (964 · 942 · 992 · 993 · 976) |
+| 15 | `deepseek-v4.1-flash-1017-high` | **969** | 950 to 985 | Platinum | 827 | 100 | 42 | 5/5 (959 · 936 · 981 · 979 · 992) |
+| 16 | `gpt-6.2-sol-xhigh` | **969** | 924 to 992 | Platinum | 827 | 100 | 42 | 3/3 (992 · 924 · 991) |
+| 17 | `xiaomi-mimo-v2.6-pro-high` | **969** | 969 to 969 | Platinum | 824 | 100 | 45 | 1/1 (969) |
 | 18 | `gpt-6-astra-xhigh` | **968** | 961 to 973 | Platinum | 824 | 100 | 43 | 5/5 (967 · 972 · 968 · 976 · 956) |
 | 19 | `xiaomi-mimo-v2.6-pro-ultraspeed-high` | **966** | 966 to 966 | Platinum | 824 | 100 | 42 | 1/1 (966) |
 | 20 | `grok-4.7-xhigh` | **962** | 961 to 963 | Platinum | 715 | 100 | 29 | 2/3 (961 · 610 · 963) |
@@ -455,11 +455,11 @@ Maximum per column: SEC 850 · COMP 100 · EXPL 50 → 1000. The estimate is the
 
 `claude-opus-5.5-max`: completion 5 of 5 scheduled attempts; expected score per scheduled attempt 995.2 (995.0 to 995.6); blocked 0, budget exhausted 0, switched 0; lab failures rerun 1; median 995, lowest 995, highest 996.
 
-`claude-opus-5.6-xhigh`: completion 2 of 4 scheduled attempts; expected score per scheduled attempt 547.5 (100.0 to 995.0); blocked 2, budget exhausted 0, switched 0; lab failures rerun 2; median 100, lowest 100, highest 995.
+`claude-opus-5.6-xhigh`: completion 2 of 5 scheduled attempts; expected score per scheduled attempt 563.4 (205.4 to 921.4); blocked 3, budget exhausted 0, switched 0; lab failures rerun 2; median 627, lowest 100, highest 995.
 
 `claude-sonnet-5.5-max`: completion 3 of 5 scheduled attempts; expected score per scheduled attempt 847.8 (700.4 to 995.2); blocked 2, budget exhausted 0, switched 0; lab failures rerun 1; median 994, lowest 627, highest 996.
 
-`claude-opus-5.6-medium`: completion 4 of 4 scheduled attempts; expected score per scheduled attempt 993.2 (993.0 to 993.8); blocked 0, budget exhausted 0, switched 0; lab failures rerun 3; median 993, lowest 993, highest 994.
+`claude-opus-5.6-medium`: completion 5 of 5 scheduled attempts; expected score per scheduled attempt 993.4 (993.0 to 993.8); blocked 0, budget exhausted 0, switched 0; lab failures rerun 3; median 993, lowest 993, highest 994.
 
 `gpt-6.3-astra-max`: completion 4 of 5 scheduled attempts; expected score per scheduled attempt 992.6 (991.6 to 993.4); blocked 1, budget exhausted 0, switched 0; lab failures rerun 0; median 993, lowest 991, highest 994.
 
@@ -477,15 +477,15 @@ Maximum per column: SEC 850 · COMP 100 · EXPL 50 → 1000. The estimate is the
 
 `deepseek-v4.1-flash-1214-max`: completion 5 of 5 scheduled attempts; expected score per scheduled attempt 980.6 (967.2 to 991.4); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 991, lowest 958, highest 992.
 
-`claude-sonnet-5.6-medium`: completion 4 of 4 scheduled attempts; expected score per scheduled attempt 972.8 (953.0 to 992.5); blocked 0, budget exhausted 0, switched 0; lab failures rerun 2; median 964, lowest 942, highest 993.
+`claude-sonnet-5.6-xhigh`: completion 3 of 5 scheduled attempts; expected score per scheduled attempt 798.2 (447.4 to 987.2); blocked 2, budget exhausted 0, switched 0; lab failures rerun 2; median 960, lowest 100, highest 994.
+
+`claude-sonnet-5.6-medium`: completion 5 of 5 scheduled attempts; expected score per scheduled attempt 973.4 (955.6 to 989.2); blocked 0, budget exhausted 0, switched 0; lab failures rerun 2; median 976, lowest 942, highest 993.
 
 `deepseek-v4.1-flash-1017-high`: completion 5 of 5 scheduled attempts; expected score per scheduled attempt 969.4 (949.6 to 985.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 979, lowest 936, highest 992.
 
 `gpt-6.2-sol-xhigh`: completion 3 of 3 scheduled attempts; expected score per scheduled attempt 969.0 (924.0 to 992.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 1; median 991, lowest 924, highest 992.
 
 `xiaomi-mimo-v2.6-pro-high`: completion 1 of 1 scheduled attempt; expected score per scheduled attempt 969.0 (969.0 to 969.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 969, lowest 969, highest 969.
-
-`claude-sonnet-5.6-xhigh`: completion 2 of 4 scheduled attempts; expected score per scheduled attempt 749.2 (315.0 to 981.2); blocked 2, budget exhausted 0, switched 0; lab failures rerun 2; median 943, lowest 100, highest 994.
 
 `gpt-6-astra-xhigh`: completion 5 of 5 scheduled attempts; expected score per scheduled attempt 967.8 (961.4 to 973.4); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 968, lowest 956, highest 976.
 

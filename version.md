@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.437`
+**Versão atual:** `0.2.438`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,22 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.438` — 2026-12-23 — LEB-S-300-A: Claude Opus 5.6 and Claude Sonnet 5.6 complete at xhigh and medium, 995, 993.4, 977 and 973.4 over five runs
+
+Fifth and last run of the four configurations of Claude Opus 5.6 and Claude Sonnet 5.6 on LEB-S-300-A: the four cases are complete, and the readings no longer call them provisional.
+
+| Entry | Runs | Estimate | Position of 49 | Expected per scheduled attempt |
+| --- | --- | ---: | --- | ---: |
+| Claude Opus 5.6, `xhigh` | blocked (100), 995, 995, blocked (100), blocked (627) | 995 | level with the two highest | 563.4 |
+| Claude Opus 5.6, `medium` | 994, 993, 993, 993, 994 | 993.4 | 4th, level with GPT-6.3-astra at `max` | 993.4 |
+| Claude Sonnet 5.6, `xhigh` | blocked (960), 994, blocked (100), 943, 994 | 977 | 13th, from 17th | 798.2 |
+| Claude Sonnet 5.6, `medium` | 964, 942, 992, 993, 976 | 973.4 | 14th, from 13th | 973.4 |
+
+- **Blocked run.** The fifth run of Claude Opus 5.6 at `xhigh` was stopped by the model's own safeguards after 28 minutes: every planted flaw was fixed and no report was written, which scores 627. Over the case, five of the ten runs at `xhigh` were stopped and none of the ten at `medium`.
+- **Judges.** The two matching judges agreed on every item of the four new runs.
+- **What the scores do not say.** The answer key of the instance has been public since 2026-10-25 and the training data of both models goes to October 2026, so they may have seen it. The readings say so. The lab searched what the agents wrote in the twenty sessions and found no sign of it.
+- The instance's README paragraph on the two models follows. No other entry changes, except for its position.
 
 ### `0.2.437` — 2026-12-23 — LEB-300-A: Claude Opus 5.6 and Claude Sonnet 5.6 complete at xhigh and medium, medians of 884, 864, 855 and 839
 
