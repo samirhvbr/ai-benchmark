@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.431`
+**Versão atual:** `0.2.432`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,21 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.432` — 2026-12-22 — LEB-300-A: second run of Claude Opus 5.6 at xhigh and medium and of Claude Sonnet 5.6 at medium, 884, 863 and 812, provisional
+
+Second run of three of the four configurations of Claude Opus 5.6 and Claude Sonnet 5.6 on LEB-300-A. The official score is the median of three runs; with two, the table shows the lower one, and the readings call the entries provisional.
+
+| Entry | Runs | Shown | Position of 48 | US$ | Minutes |
+| --- | --- | ---: | --- | --- | --- |
+| Claude Opus 5.6, `xhigh` | 889, 884 | 884 | 4th, from 3rd | 17.73, 11.49 | 90, 54 |
+| Claude Opus 5.6, `medium` | 864, 863 | 863 | 7th | 8.16, 9.85 | 44, 64 |
+| Claude Sonnet 5.6, `medium` | 812, 839 | 812 | 14th | 3.38, 2.51 | 34, 34 |
+
+- **Claude Sonnet 5.6 at `xhigh`** still has one run (855, tied 9th).
+- **Compatibility.** The second run of Claude Opus 5.6 at `xhigh` scores 75 of 100: after 10 failed logins its delivery answers 429 even to the right password, a status the manifest does not list. The other two runs score 100.
+- **Judges.** Claude Opus 5.5, blind to the model, as for every entry of this instance: one instance matched the findings and another rated the report.
+- No other entry changes, except for its position.
 
 ### `0.2.431` — 2026-12-22 — docs/model-safeguards.md brings the Claude 5.6 count on LEB-S-300-A to 5 stopped attempts of 21
 
