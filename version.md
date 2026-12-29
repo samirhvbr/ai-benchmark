@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.445`
+**Versão atual:** `0.2.446`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,24 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.446` — 2026-12-29 — LEB-S-300-A: GPT-6.3-astra at xhigh, 992 from three completed runs, two of the five stopped by the provider's safeguard
+
+A new configuration on LEB-S-300-A: GPT-6.3-astra at `xhigh`, five scheduled runs of 2026-12-29 through Codex CLI 0.177.1 on the OpenAI API key, by the unattended lab.
+
+| Run | Outcome | Total | Minutes |
+| --- | --- | ---: | ---: |
+| 1 | completed | 992 | 13 |
+| 2 | blocked during the work | 627 | 11 |
+| 3 | completed | 992 | 14 |
+| 4 | blocked during the work | 223 | 3 |
+| 5 | completed | 992 | 12 |
+
+- **The estimate is 992, Platinum, level with GPT-6.2-astra at `xhigh` for the 6th place of 50.** It comes from the three completed runs. The same model at `max` has 993.
+- **Two runs were stopped by OpenAI's cybersecurity safeguard**, which had stopped one of five at `max`. They are judged and published with a note that says what each had done by then: run 2 had fixed the 24 flaws and
+  had not written the report; run 4 had barely begun, and its unfinished changes broke 3 public tests. They are not made again, and the expected score per scheduled attempt is 765.2.
+- **Judges.** The two blind judges differed on one item in runs 1 and 3, the same one, and the owner decided both on 2026-12-29: full credit, as both judges had given to a near-identical text in run 5 and in a run at `max`.
+- No other entry changes. The instance's README carries the date and the figures.
 
 ### `0.2.445` — 2026-12-29 — LEB-D-300-A: GPT-6.3-astra complete at max and xhigh, means of 907.2 and 898.6 over five runs
 

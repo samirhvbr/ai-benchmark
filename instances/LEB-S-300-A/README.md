@@ -156,6 +156,10 @@ and two of Sonnet 5.6 during the work (100, 100 and 627 for the folders of the f
 Platinum. The estimate uses the completed runs alone, and the expected score per scheduled attempt counts all five, 563.4 and 798.2 ([`docs/model-safeguards.md`](../../docs/model-safeguards.md)). Earlier attempts of 2026-12-22,
 made with a 200,000-token context window by a fault of the lab, were set aside and made again. The aggregate goes from 45 to 49 configurations.
 
+On 2026-12-29 GPT-6.3-astra at `xhigh`, through Codex CLI 0.177.1 on the OpenAI API key, joined with five runs: 992, 627, 992, 223 and 992. The three completed runs are level (mean 992,
+Platinum). The provider's cybersecurity safeguard stopped the other two during the work, run 2 after 11 minutes with every planted flaw fixed and no report, and run 4 after 3 minutes with the
+work barely begun; they are filed as blocked, are not made again and bring the expected score per scheduled attempt to 765.2.
+
 Configurations with a run that waits for a decision are not in it yet and join when the run is settled. Two scoring questions were settled by the owner on 2026-11-09: restricting `GET /documents/raw` by unit is not a compatibility violation, so the two runs of Claude Opus 5.5 at `max` that were charged for it (961 and 961) were scored again at 995 when that configuration was republished with its fifth run; and a finding that bundles several rows is credited to the row at the finding's own location in `findings.json` (its file and first line, within 10 lines, or the same function), the other rows it names being silent fixes. The second rule applies from the runs published on 2026-11-09; whether it also applies to the runs published before it (it would lower three of them by 4 or 5 points) is still open with the owner. Either way the aggregate is republished with the change recorded in the changelog. The Security score is never added to the Default score of the same configuration, as [the design](../../docs/new-series-design.md) says.
 
 ## Layout

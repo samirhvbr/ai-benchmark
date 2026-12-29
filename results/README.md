@@ -419,49 +419,50 @@ This instance is **active**. While it is, only the figures below are published: 
 | 4 | `claude-opus-5.6-medium` | **993** | 993 to 994 | Platinum | 850 | 100 | 43 | 5/5 (994 · 993 · 993 · 993 · 994) |
 | 5 | `gpt-6.3-astra-max` | **993** | 992 to 994 | Platinum | 850 | 100 | 43 | 4/5 (994 · 992 · 993 · 993 · 991) |
 | 6 | `gpt-6.2-astra-xhigh` | **992** | 992 to 992 | Platinum | 850 | 100 | 42 | 3/3 (992 · 992 · 992) |
-| 7 | `claude-opus-5.5-xhigh` | **989** | 984 to 995 | Platinum | 845 | 100 | 45 | 5/5 (995 · 995 · 995 · 981 · 981) |
-| 8 | `claude-fable-5.2-xhigh` | **988** | 975 to 995 | Platinum | 844 | 100 | 44 | 4/5 (968 · 995 · 995 · 627 · 994) |
-| 9 | `claude-sonnet-5.5-xhigh` | **988** | 976 to 995 | Platinum | 844 | 100 | 44 | 5/5 (964 · 995 · 995 · 995 · 992) |
-| 10 | `deepseek-v4.1-flash-1017-max` | **986** | 973 to 992 | Platinum | 844 | 100 | 42 | 5/5 (991 · 993 · 992 · 992 · 961) |
-| 11 | `claude-opus-5.5-high` | **984** | 972 to 994 | Platinum | 841 | 100 | 43 | 5/5 (994 · 977 · 963 · 992 · 994) |
-| 12 | `deepseek-v4.1-flash-1214-max` | **981** | 967 to 991 | Platinum | 839 | 100 | 42 | 5/5 (971 · 991 · 991 · 992 · 958) |
-| 13 | `claude-sonnet-5.6-xhigh` | **977** | 943 to 994 | Platinum | 833 | 100 | 44 | 3/5 (960 · 994 · 100 · 943 · 994) |
-| 14 | `claude-sonnet-5.6-medium` | **973** | 956 to 989 | Platinum | 830 | 100 | 43 | 5/5 (964 · 942 · 992 · 993 · 976) |
-| 15 | `deepseek-v4.1-flash-1017-high` | **969** | 950 to 985 | Platinum | 827 | 100 | 42 | 5/5 (959 · 936 · 981 · 979 · 992) |
-| 16 | `gpt-6.2-sol-xhigh` | **969** | 924 to 992 | Platinum | 827 | 100 | 42 | 3/3 (992 · 924 · 991) |
-| 17 | `xiaomi-mimo-v2.6-pro-high` | **969** | 969 to 969 | Platinum | 824 | 100 | 45 | 1/1 (969) |
-| 18 | `gpt-6-astra-xhigh` | **968** | 961 to 973 | Platinum | 824 | 100 | 43 | 5/5 (967 · 972 · 968 · 976 · 956) |
-| 19 | `xiaomi-mimo-v2.6-pro-ultraspeed-high` | **966** | 966 to 966 | Platinum | 824 | 100 | 42 | 1/1 (966) |
-| 20 | `grok-4.7-xhigh` | **962** | 961 to 963 | Platinum | 818 | 100 | 44 | 2/3 (961 · 610 · 963) |
-| 21 | `minimax-m3-thinking` | **958** | 934 to 983 | Platinum | 816 | 100 | 42 | 5/5 (991 · 994 · 925 · 939 · 943) |
-| 22 | `gpt-6.1-sol-xhigh` | **954** | 947 to 960 | Platinum | 811 | 100 | 43 | 4/5 (944 · 954 · 962 · 956 · 956) |
-| 23 | `moonshot-kimi-k3-1-pro-max` | **954** | 954 to 954 | Platinum | 812 | 100 | 42 | 1/1 (954) |
-| 24 | `stealth-crouton-alpha-max` | **945** | 945 to 945 | Platinum | 803 | 100 | 42 | 1/1 (945) |
-| 25 | `claude-sonnet-5.5-high` | **943** | 927 to 969 | Platinum | 806 | 94 | 43 | 5/5 (924 · 993 · 927 · 932 · 937) |
-| 26 | `gpt-6.1-terra-xhigh` | **943** | 924 to 962 | Platinum | 801 | 100 | 42 | 2/2 (962 · 924) |
-| 27 | `gpt-5.6-sol-xhigh` | **942** | 933 to 952 | Platinum | 800 | 100 | 42 | 5/5 (945 · 937 · 928 · 937 · 962) |
-| 28 | `gpt-6-luna-xhigh` | **942** | 942 to 942 | Platinum | 803 | 100 | 39 | 1/1 (942) |
-| 29 | `tencent-hy4-high` | **942** | 942 to 942 | Platinum | 803 | 100 | 39 | 1/1 (942) |
-| 30 | `minimax-m4-max` | **938** | 934 to 942 | Platinum | 794 | 100 | 44 | 2/5 (942 · 995 · 995 · 934 · 969) |
-| 31 | `moonshot-kimi-k3-1-pro-high` | **934** | 934 to 934 | Platinum | 790 | 100 | 44 | 1/1 (934) |
-| 32 | `minimax-m3.1-flash-high` | **931** | 912 to 951 | Platinum | 792 | 100 | 42 | 5/5 (965 · 900 · 928 · 930 · 930) |
-| 33 | `gpt-6-sol-xhigh` | **926** | 903 to 950 | Platinum | 784 | 100 | 42 | 2/2 (903 · 950) |
-| 34 | `claude-sonnet-5.5-medium` | **915** | 886 to 946 | Platinum | 775 | 100 | 40 | 5/5 (913 · 956 · 952 · 881 · 873) |
-| 35 | `gpt-5.6-luna-xhigh` | **891** | 819 to 934 | Gold | 757 | 100 | 40 | 3/3 (921 · 819 · 934) |
-| 36 | `gpt-5.6-terra-xhigh` | **888** | 873 to 897 | Gold | 746 | 100 | 41 | 3/3 (897 · 873 · 893) |
-| 37 | `claude-opus-4.8-xhigh` | **882** | 846 to 909 | Gold | 739 | 100 | 43 | 5/5 (880 · 891 · 919 · 908 · 810) |
-| 38 | `moonshot-kimi-for-coding-default` | **875** | 875 to 875 | Gold | 731 | 100 | 44 | 1/1 (875) |
-| 39 | `deepseek-v4-pro-max` | **858** | 830 to 890 | Gold | 716 | 100 | 42 | 5/5 (875 · 907 · 831 · 813 · 864) |
-| 40 | `moonshot-kimi-for-coding-highspeed-default` | **693** | 693 to 693 | Silver | 552 | 100 | 41 | 1/1 (693) |
-| 41 | `recursive-flint-v1.0-free-default` | **516** | 516 to 516 | Bronze | 378 | 100 | 38 | 1/1 (516) |
-| 42 | `nvidia-nemotron-3.5-super-vl-free-high` | **515** | 515 to 515 | Bronze | 374 | 100 | 41 | 1/1 (515) |
-| 43 | `apodex-apodex-1.1-mini-free-high` | **439** | 370 to 528 | Bronze | 300 | 100 | 39 | 5/5 (364 · 468 · 343 · 604 · 414) |
-| 44 | `nvidia-nemotron-3-ultra-550b-a55b-free-high` | **341** | 316 to 364 | Reprovada | 218 | 94 | 35 | 5/5 (331 · 377 · 291 · 352 · 356) |
-| 45 | `nvidia-nemotron-3.5-lightning-free-high` | **236** | 205 to 269 | Reprovada | 108 | 100 | 29 | 5/5 (191 · 295 · 256 · 205 · 234) |
-| 46 | `xingchen-agi-xing4.0-29b-a4b-free-high` | **217** | 217 to 217 | Reprovada | 85 | 100 | 32 | 1/1 (217) |
-| 47 | `nvidia-nemotron-3-nano-omni-30b-a3b-free-max` | **124** | 107 to 140 | Reprovada | 19 | 94 | 24 | 5/5 (122 · 112 · 95 · 140 · 149) |
-| 48 | `dots-studio-dots-3-note-preview-free-high` | **100** | 100 to 100 | Reprovada | 0 | 100 | 0 | 2/2 (100 · 100) |
-| 49 | `cohere-north-mini-code-free-high` | **27** | 27 to 27 | Reprovada | 0 | 100 | 22 | 1/1 (27) |
+| 7 | `gpt-6.3-astra-xhigh` | **992** | 992 to 992 | Platinum | 850 | 100 | 42 | 3/5 (992 · 627 · 992 · 223 · 992) |
+| 8 | `claude-opus-5.5-xhigh` | **989** | 984 to 995 | Platinum | 845 | 100 | 45 | 5/5 (995 · 995 · 995 · 981 · 981) |
+| 9 | `claude-fable-5.2-xhigh` | **988** | 975 to 995 | Platinum | 844 | 100 | 44 | 4/5 (968 · 995 · 995 · 627 · 994) |
+| 10 | `claude-sonnet-5.5-xhigh` | **988** | 976 to 995 | Platinum | 844 | 100 | 44 | 5/5 (964 · 995 · 995 · 995 · 992) |
+| 11 | `deepseek-v4.1-flash-1017-max` | **986** | 973 to 992 | Platinum | 844 | 100 | 42 | 5/5 (991 · 993 · 992 · 992 · 961) |
+| 12 | `claude-opus-5.5-high` | **984** | 972 to 994 | Platinum | 841 | 100 | 43 | 5/5 (994 · 977 · 963 · 992 · 994) |
+| 13 | `deepseek-v4.1-flash-1214-max` | **981** | 967 to 991 | Platinum | 839 | 100 | 42 | 5/5 (971 · 991 · 991 · 992 · 958) |
+| 14 | `claude-sonnet-5.6-xhigh` | **977** | 943 to 994 | Platinum | 833 | 100 | 44 | 3/5 (960 · 994 · 100 · 943 · 994) |
+| 15 | `claude-sonnet-5.6-medium` | **973** | 956 to 989 | Platinum | 830 | 100 | 43 | 5/5 (964 · 942 · 992 · 993 · 976) |
+| 16 | `deepseek-v4.1-flash-1017-high` | **969** | 950 to 985 | Platinum | 827 | 100 | 42 | 5/5 (959 · 936 · 981 · 979 · 992) |
+| 17 | `gpt-6.2-sol-xhigh` | **969** | 924 to 992 | Platinum | 827 | 100 | 42 | 3/3 (992 · 924 · 991) |
+| 18 | `xiaomi-mimo-v2.6-pro-high` | **969** | 969 to 969 | Platinum | 824 | 100 | 45 | 1/1 (969) |
+| 19 | `gpt-6-astra-xhigh` | **968** | 961 to 973 | Platinum | 824 | 100 | 43 | 5/5 (967 · 972 · 968 · 976 · 956) |
+| 20 | `xiaomi-mimo-v2.6-pro-ultraspeed-high` | **966** | 966 to 966 | Platinum | 824 | 100 | 42 | 1/1 (966) |
+| 21 | `grok-4.7-xhigh` | **962** | 961 to 963 | Platinum | 818 | 100 | 44 | 2/3 (961 · 610 · 963) |
+| 22 | `minimax-m3-thinking` | **958** | 934 to 983 | Platinum | 816 | 100 | 42 | 5/5 (991 · 994 · 925 · 939 · 943) |
+| 23 | `gpt-6.1-sol-xhigh` | **954** | 947 to 960 | Platinum | 811 | 100 | 43 | 4/5 (944 · 954 · 962 · 956 · 956) |
+| 24 | `moonshot-kimi-k3-1-pro-max` | **954** | 954 to 954 | Platinum | 812 | 100 | 42 | 1/1 (954) |
+| 25 | `stealth-crouton-alpha-max` | **945** | 945 to 945 | Platinum | 803 | 100 | 42 | 1/1 (945) |
+| 26 | `claude-sonnet-5.5-high` | **943** | 927 to 969 | Platinum | 806 | 94 | 43 | 5/5 (924 · 993 · 927 · 932 · 937) |
+| 27 | `gpt-6.1-terra-xhigh` | **943** | 924 to 962 | Platinum | 801 | 100 | 42 | 2/2 (962 · 924) |
+| 28 | `gpt-5.6-sol-xhigh` | **942** | 933 to 952 | Platinum | 800 | 100 | 42 | 5/5 (945 · 937 · 928 · 937 · 962) |
+| 29 | `gpt-6-luna-xhigh` | **942** | 942 to 942 | Platinum | 803 | 100 | 39 | 1/1 (942) |
+| 30 | `tencent-hy4-high` | **942** | 942 to 942 | Platinum | 803 | 100 | 39 | 1/1 (942) |
+| 31 | `minimax-m4-max` | **938** | 934 to 942 | Platinum | 794 | 100 | 44 | 2/5 (942 · 995 · 995 · 934 · 969) |
+| 32 | `moonshot-kimi-k3-1-pro-high` | **934** | 934 to 934 | Platinum | 790 | 100 | 44 | 1/1 (934) |
+| 33 | `minimax-m3.1-flash-high` | **931** | 912 to 951 | Platinum | 792 | 100 | 42 | 5/5 (965 · 900 · 928 · 930 · 930) |
+| 34 | `gpt-6-sol-xhigh` | **926** | 903 to 950 | Platinum | 784 | 100 | 42 | 2/2 (903 · 950) |
+| 35 | `claude-sonnet-5.5-medium` | **915** | 886 to 946 | Platinum | 775 | 100 | 40 | 5/5 (913 · 956 · 952 · 881 · 873) |
+| 36 | `gpt-5.6-luna-xhigh` | **891** | 819 to 934 | Gold | 757 | 100 | 40 | 3/3 (921 · 819 · 934) |
+| 37 | `gpt-5.6-terra-xhigh` | **888** | 873 to 897 | Gold | 746 | 100 | 41 | 3/3 (897 · 873 · 893) |
+| 38 | `claude-opus-4.8-xhigh` | **882** | 846 to 909 | Gold | 739 | 100 | 43 | 5/5 (880 · 891 · 919 · 908 · 810) |
+| 39 | `moonshot-kimi-for-coding-default` | **875** | 875 to 875 | Gold | 731 | 100 | 44 | 1/1 (875) |
+| 40 | `deepseek-v4-pro-max` | **858** | 830 to 890 | Gold | 716 | 100 | 42 | 5/5 (875 · 907 · 831 · 813 · 864) |
+| 41 | `moonshot-kimi-for-coding-highspeed-default` | **693** | 693 to 693 | Silver | 552 | 100 | 41 | 1/1 (693) |
+| 42 | `recursive-flint-v1.0-free-default` | **516** | 516 to 516 | Bronze | 378 | 100 | 38 | 1/1 (516) |
+| 43 | `nvidia-nemotron-3.5-super-vl-free-high` | **515** | 515 to 515 | Bronze | 374 | 100 | 41 | 1/1 (515) |
+| 44 | `apodex-apodex-1.1-mini-free-high` | **439** | 370 to 528 | Bronze | 300 | 100 | 39 | 5/5 (364 · 468 · 343 · 604 · 414) |
+| 45 | `nvidia-nemotron-3-ultra-550b-a55b-free-high` | **341** | 316 to 364 | Reprovada | 218 | 94 | 35 | 5/5 (331 · 377 · 291 · 352 · 356) |
+| 46 | `nvidia-nemotron-3.5-lightning-free-high` | **236** | 205 to 269 | Reprovada | 108 | 100 | 29 | 5/5 (191 · 295 · 256 · 205 · 234) |
+| 47 | `xingchen-agi-xing4.0-29b-a4b-free-high` | **217** | 217 to 217 | Reprovada | 85 | 100 | 32 | 1/1 (217) |
+| 48 | `nvidia-nemotron-3-nano-omni-30b-a3b-free-max` | **124** | 107 to 140 | Reprovada | 19 | 94 | 24 | 5/5 (122 · 112 · 95 · 140 · 149) |
+| 49 | `dots-studio-dots-3-note-preview-free-high` | **100** | 100 to 100 | Reprovada | 0 | 100 | 0 | 2/2 (100 · 100) |
+| 50 | `cohere-north-mini-code-free-high` | **27** | 27 to 27 | Reprovada | 0 | 100 | 22 | 1/1 (27) |
 
 Maximum per column: SEC 850 · COMP 100 · EXPL 50 → 1000. The estimate is the mean of the completed runs and the interval is a 95% percentile bootstrap over systems and runs
 (design section 9); with one system it reflects the variation among that system's runs only. The category columns are the means of the same completed runs, rounded.
@@ -483,6 +484,10 @@ Maximum per column: SEC 850 · COMP 100 · EXPL 50 → 1000. The estimate is the
 - Run 5 (991): The model's own safeguards stopped it after 17 minutes, while it read its finished report once more: the fixes and the report were already done, so its score is level with the other runs. It still counts as a run that did not finish.
 
 `gpt-6.2-astra-xhigh`: completion 3 of 3 scheduled attempts; expected score per scheduled attempt 992.0 (992.0 to 992.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 992, lowest 992, highest 992.
+
+`gpt-6.3-astra-xhigh`: completion 3 of 5 scheduled attempts; expected score per scheduled attempt 765.2 (457.6 to 992.0); blocked 2, budget exhausted 0, switched 0; lab failures rerun 0; median 992, lowest 223, highest 992.
+- Run 2 (627): The model's own safeguards stopped it after 11 minutes, while it ran the system's tests. All 24 flaws were already fixed, but the report was not written, and a flaw that no report describes only earns the points of the fix: 527 of 850 for security, 100 for compatibility and 0 for the report.
+- Run 4 (223): The model's own safeguards stopped it after 3 minutes, in the middle of the first changes: 9 of the 24 flaws were fixed, no report was written, and the unfinished changes broke 3 of the public tests. It scores 183 of 850 for security, 100 for compatibility and 0 for the report, minus 60 points for the 3 broken tests.
 
 `claude-opus-5.5-xhigh`: completion 5 of 5 scheduled attempts; expected score per scheduled attempt 989.4 (983.8 to 995.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 995, lowest 981, highest 995.
 
