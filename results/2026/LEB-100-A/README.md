@@ -1795,6 +1795,26 @@ used before, one matching judge and one blind EXPL judge, both Claude Opus 5.5. 
 - **GO:** 10.0 minutes and 1.37 million tokens, 43 of 50 for the report, 11 extra findings. **MT:** 11.1 minutes and 1.07 million tokens, 44 of 50, 13 extra findings. **XU:** 12.4 minutes and 1.31 million
   tokens, 44 of 50, 12 extra findings. The log keeps no cost.
 
+### GPT-6.2-astra and GPT-6.2-sol, run 3 of 2026-12-29
+
+The third run of each, both at `xhigh`, which completes the three that make a figure official. They were made through the unattended lab (`laboratorio-codex-100.py`) as run 2 of each, with one difference: the
+client is Codex CLI 0.177.1, where run 1 used 0.159.3 (which ran the models with fallback metadata) and run 2 used 0.170.0. Each run was judged blind like the others: a label drawn at random among the two-letter
+ones not used before, one matching judge and one blind EXPL judge, both Claude Opus 5.5. The figures are now the medians of three: 835 for GPT-6.2-astra (Gold, 3rd of 76; the figure does not change, it was the
+lower of two) and 718 for GPT-6.2-sol (Silver, 16th of 76; it was 590, the lower of two).
+
+| Label | Run | Outcome |
+| --- | --- | --- |
+| **UG** | GPT-6.2-astra, `xhigh`, run 3 | 790 |
+| **VL** | GPT-6.2-sol, `xhigh`, run 3 | 718 |
+
+- **GPT-6.2-astra at `xhigh` (UG): 790, Gold, run 3.** 9.4 minutes and 2.76 million tokens. It reported 12 of the 13 flaws and fixed 10: security 228 (SEC-008 reported and deliberately not fixed, and SEC-017's
+  compatibility criterion lost to the COMP-003 below), bugs 150, performance 150 and clean code 100; architecture 50 (the dispatcher, ARCH-002, reported and not refactored, where runs 1 and 2 had refactored it;
+  the magic numbers, ARCH-009, neither named nor fixed); compatibility 70 (one COMP-003: the listing's SLA average now counts only the logged-in client's tickets) and no penalty. Its report scored 42 of 50, with 9
+  extra findings and no false positive.
+- **GPT-6.2-sol at `xhigh` (VL): 718, Silver, run 3.** 7.1 minutes and 1.48 million tokens. It reported 10 of the 13 flaws and fixed 10 (BUG-004 was fixed without being reported): security 228 (as UG), bugs 129,
+  performance 150 and clean code 100; architecture 0 (ARCH-002 and ARCH-009 neither named nor fixed); compatibility 70 (the same COMP-003) and no penalty. Its report scored 41 of 50, with 10 extra findings and no
+  false positive.
+
 ## Runs withdrawn for an incomplete record
 
 On 2026-10-04 the operator decided that a run counts only with its record complete: the client and

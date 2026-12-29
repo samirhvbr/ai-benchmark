@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.442`
+**Versão atual:** `0.2.443`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,20 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.443` — 2026-12-29 — LEB-100-A: GPT-6.2-astra and GPT-6.2-sol complete at three runs, medians of 835 and 718
+
+The third run of GPT-6.2-astra and of GPT-6.2-sol on LEB-100-A, both at `xhigh`, made on 2026-12-29 through Codex CLI 0.177.1. Both agents reach the three runs that make a figure official.
+
+| Agent | Label | Runs | Median | Position of 76 | Was |
+| --- | --- | --- | ---: | --- | --- |
+| GPT-6.2-astra | UG | 846, 835, 790 | 835 Gold | 3rd | 835, the lower of two |
+| GPT-6.2-sol | VL | 590, 772, 718 | 718 Silver | 16th | 590, the lower of two, 48th |
+
+- **GPT-6.2-sol rises 32 places** because its published figure was the low one of two runs, and the third shows that run 1 was the exception.
+- **GPT-6.2-astra keeps its figure.** Its third run is the lowest of the three: it reported the dispatcher (ARCH-002) and left it, where the first two had refactored it.
+- No false positive and no penalty in the two new runs, and one compatibility violation (COMP-003) in each.
+- The readings of both agents were rewritten for three runs, and the pins of `tests/test_saturacao.py` follow the data (214 runs, mean 580).
 
 ### `0.2.442` — 2026-12-29 — LEB-100-A: GPT-6.3-astra at xhigh, three runs of 854, 855 and 855, the median of 855 is 1st of 76
 
