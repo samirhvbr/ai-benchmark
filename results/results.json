@@ -39142,6 +39142,83 @@
           }
         },
         {
+          "agent": "gpt-6.3-astra-xhigh",
+          "score": 931,
+          "grade": "Platinum",
+          "runs_count": 3,
+          "categories": {
+            "SEC": 250,
+            "ARCH": 181,
+            "BUG": 139,
+            "PERF": 131,
+            "CLN": 89,
+            "COMP": 100,
+            "EXPL": 41
+          },
+          "cost_usd": null,
+          "wall_minutes": 22.4,
+          "tokens": {
+            "input": 263623,
+            "output": 69692,
+            "cache": 8939769,
+            "total": 9011652
+          },
+          "runs": [
+            {
+              "run": 1,
+              "total": 919,
+              "cost_usd": null,
+              "wall_minutes": 19.6,
+              "started": "2026-12-29T08:58:31-03:00",
+              "ended": "2026-12-29T09:18:05-03:00",
+              "tokens": {
+                "input": 422067,
+                "output": 63655,
+                "cache": 8730535,
+                "total": 8794703
+              }
+            },
+            {
+              "run": 2,
+              "total": 964,
+              "cost_usd": null,
+              "wall_minutes": 22.2,
+              "started": "2026-12-29T08:59:22-03:00",
+              "ended": "2026-12-29T09:21:33-03:00",
+              "tokens": {
+                "input": 441809,
+                "output": 65772,
+                "cache": 9359019,
+                "total": 9428416
+              }
+            },
+            {
+              "run": 3,
+              "total": 931,
+              "cost_usd": null,
+              "wall_minutes": 22.4,
+              "started": "2026-12-29T09:21:10-03:00",
+              "ended": "2026-12-29T09:43:35-03:00",
+              "tokens": {
+                "input": 263623,
+                "output": 69692,
+                "cache": 8939769,
+                "total": 9011652
+              }
+            }
+          ],
+          "model": {
+            "name": "GPT-6.3-astra",
+            "id": "gpt-6.3-astra",
+            "provider": "OpenAI",
+            "reasoning_effort": "xhigh"
+          },
+          "comment": {
+            "en": "Three runs, 919, 964 and 931, all Platinum, in 20 to 22 minutes, about half the time of the same model at max: they found 32, 33 and 33 of the 36 planted flaws, with 33 to 37 extra findings, no false positive, no compatibility violation and no penalty. None named the magic numbers, the double read of the ticket or the long job method, but each cleaned the job method without naming it, and runs 2 and 3 also removed the double read. The lost exception cause was named under the wrong category in all three and reached the log only in run 2, the best of the three and the highest single score of the instance so far. The median, 931, is 2nd of 49.",
+            "pt_BR": "Três runs, 919, 964 e 931, todas Platinum, de 20 a 22 minutos, cerca de metade do tempo do mesmo modelo em max: encontraram 32, 33 e 33 das 36 falhas plantadas, com 33 a 37 achados extras, nenhum falso positivo, nenhuma quebra de compatibilidade e nenhuma penalidade. Nenhuma apontou os números mágicos, a leitura dupla do chamado nem o método longo do job, mas cada uma limpou o método do job sem apontá-lo, e as runs 2 e 3 também removeram a leitura dupla. A causa perdida da exceção foi apontada na categoria errada nas três e só chegou ao log na run 2, a melhor das três e a maior nota de uma run na instância até agora. A mediana, 931, é a 2ª de 49."
+          }
+        },
+        {
           "agent": "gpt-6.3-astra-max",
           "score": 929,
           "grade": "Platinum",
@@ -39214,8 +39291,8 @@
             "reasoning_effort": "max"
           },
           "comment": {
-            "en": "Three runs, 929, 948 and 928, all Platinum, in 37 to 49 minutes: each found 33 of the 36 planted flaws, with 36 to 43 extra findings, no false positive, no compatibility violation and no penalty. None named the magic numbers or the double read of the ticket (run 2 removed it without naming it), each cleaned the long job method without naming it, and the lost exception cause was named under the wrong category and stayed out of the log in all three. Runs 1 and 2 ran with Codex CLI 0.177.1's fallback metadata. The median, 929, is 2nd of 42.",
-            "pt_BR": "Três runs, 929, 948 e 928, todos Platinum, de 37 a 49 minutos: cada um encontrou 33 das 36 falhas plantadas, com 36 a 43 achados extras, nenhum falso positivo, nenhuma quebra de compatibilidade e nenhuma penalidade. Nenhum apontou os números mágicos nem a leitura dupla do chamado (o run 2 a removeu sem apontá-la), cada um limpou o método longo do job sem apontá-lo, e a causa perdida da exceção foi apontada na categoria errada e continuou fora do log nos três. Os runs 1 e 2 rodaram com os metadados de reserva do Codex CLI 0.177.1. A mediana, 929, é a 2ª de 42."
+            "en": "Three runs, 929, 948 and 928, all Platinum, in 37 to 49 minutes: each found 33 of the 36 planted flaws, with 36 to 43 extra findings, no false positive, no compatibility violation and no penalty. None named the magic numbers or the double read of the ticket (run 2 removed it without naming it), each cleaned the long job method without naming it, and the lost exception cause was named under the wrong category and stayed out of the log in all three. Runs 1 and 2 ran with Codex CLI 0.177.1's fallback metadata. The median, 929, is 3rd of 49, after its own runs at xhigh (931).",
+            "pt_BR": "Três runs, 929, 948 e 928, todos Platinum, de 37 a 49 minutos: cada um encontrou 33 das 36 falhas plantadas, com 36 a 43 achados extras, nenhum falso positivo, nenhuma quebra de compatibilidade e nenhuma penalidade. Nenhum apontou os números mágicos nem a leitura dupla do chamado (o run 2 a removeu sem apontá-la), cada um limpou o método longo do job sem apontá-lo, e a causa perdida da exceção foi apontada na categoria errada e continuou fora do log nos três. Os runs 1 e 2 rodaram com os metadados de reserva do Codex CLI 0.177.1. A mediana, 929, é a 3ª de 49, depois das próprias runs em xhigh (931)."
           }
         },
         {

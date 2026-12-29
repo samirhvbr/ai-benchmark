@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.443`
+**Versão atual:** `0.2.444`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,20 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.444` — 2026-12-29 — LEB-300-A: GPT-6.3-astra at xhigh, three runs of 919, 964 and 931, the median of 931 is 2nd of 49
+
+A new agent on LEB-300-A: GPT-6.3-astra at `xhigh`, three runs of 2026-12-29 through Codex CLI 0.177.1 on the OpenAI API key, by the unattended lab.
+
+| Run | Total | Minutes | Flaws reported of 36 |
+| --- | ---: | ---: | ---: |
+| 1 | 919 | 20 | 32 |
+| 2 | 964 | 22 | 33 |
+| 3 | 931 | 22 | 33 |
+
+- **The median is 931, Platinum, 2nd of 49**, after Claude Fable 5.2 at `xhigh` (946). The same model at `max` has 929 and is now third; its reading says so, and nothing else changes in its entry.
+- Run 2's 964 is the highest score of a single run on the instance so far.
+- No false positive, no compatibility violation and no penalty in the three runs. They took about half the time of the runs at `max`.
 
 ### `0.2.443` — 2026-12-29 — LEB-100-A: GPT-6.2-astra and GPT-6.2-sol complete at three runs, medians of 835 and 718
 
