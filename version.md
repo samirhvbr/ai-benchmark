@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.444`
+**Versão atual:** `0.2.445`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,23 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.445` — 2026-12-29 — LEB-D-300-A: GPT-6.3-astra complete at max and xhigh, means of 907.2 and 898.6 over five runs
+
+The fifth run of GPT-6.3-astra at `max` and a new configuration, the same model at `xhigh`, both on LEB-D-300-A through Codex CLI 0.177.1, made on 2026-12-29.
+
+| Entry | Runs | Mean | 95% interval | Position of 72 | Minutes per run |
+| --- | --- | ---: | --- | --- | ---: |
+| GPT-6.3-astra, `max` | 909, 902, 933, 887, 905 | 907.2 | 895 to 921 | 3rd | 32 |
+| GPT-6.3-astra, `xhigh` | 908, 908, 893, 901, 883 | 898.6 | 890 to 907 | 5th | 16 |
+
+- **`max` complete.** Its fifth attempt of 2026-12-11 was lost when the API credit ran out and was set aside; this run takes its place. The mean moves from 908 to 907 and the position stays. The reading no longer
+  calls the case incomplete.
+- **`xhigh`, half the time and about 9 points below.** Its interval overlaps the one of `max`, so the runs do not tell the two efforts apart.
+- All six new runs completed inside the 90-minute budget with compatibility at 100. Every run lost 5 points for reporting something that is not a flaw, and run 3 at `xhigh` lost 15 for a new defect.
+- **Judges.** The two blind judges agreed on every item of two of the six runs. On the other four they differed on one item each, settled by standing rules of the owner: a finding written under two names, a finding one judge
+  confirmed as real, a penalty of a class already ruled, and a half credit of a class already ruled.
+- No other entry changes.
 
 ### `0.2.444` — 2026-12-29 — LEB-300-A: GPT-6.3-astra at xhigh, three runs of 919, 964 and 931, the median of 931 is 2nd of 49
 
