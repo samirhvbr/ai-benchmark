@@ -1773,6 +1773,28 @@ the earlier runs, and not the new Opus, which is one of the models judged here.
 - **Claude Sonnet 5.6 at `medium`:** 2.4 to 3.0 minutes, 0.3 to 0.5 million tokens and US$ 0.33 to 0.39. SI and HI left SEC-014 and SEC-015 as UD did (207) and did not report the dispatcher. No run
   simplified the priority labels (clean code 0, 38 and 0), and BUG-004 is again a silent fix in all three.
 
+### GPT-6.3-astra at `xhigh`, three runs of 2026-12-29
+
+A new agent: GPT-6.3-astra at `xhigh`, one level below the `max` of the runs of 2026-12-11. Three runs through Codex on the OpenAI API key, made through the unattended lab (`laboratorio-codex-100.py`) as
+those were: one `codex exec` session each that got the fixed first message once and ran to its own end under a 90-minute cap (`operator_replies` 0), with approvals and sandbox bypassed (the Codex lane's
+recorded exception), as the unprivileged user `leb` on a restored machine with GitHub blocked and the package as the only instance folder in `/srv`. The client is Codex CLI 0.177.1, the same as at `max`, but it
+now received the model's own metadata: none of the three logs carries the fallback warning of the runs at `max`. Each run was judged blind like the others: a label drawn at random among the two-letter ones not
+used before, one matching judge and one blind EXPL judge, both Claude Opus 5.5. With three runs the agent's figure is the median, 855, Gold, 1st of 76.
+
+| Label | Run | Outcome |
+| --- | --- | --- |
+| **GO** | GPT-6.3-astra, `xhigh`, run 1 | 854 |
+| **MT** | GPT-6.3-astra, `xhigh`, run 2 | 855 |
+| **XU** | GPT-6.3-astra, `xhigh`, run 3 | 855 |
+
+- **All three runs, one point apart.** Each reported 12 of the 13 flaws and fixed the four the probes check: security 246 (SEC-017's compatibility criterion lost to the first COMP-003 below), bugs 150,
+  performance 150 and clean code 100. Each lost the same 60 points of compatibility (40): two COMP-003, the listing's SLA average, which now counts only the logged-in client's tickets, and `formatarStatus`,
+  which returns "Desconhecido" for a status it used to show as "Resolvido". No false positive and no penalty.
+- **What separates it from `max`: the dispatcher.** All three reported the dispatcher that mixes routing, authorization and HTML (ARCH-002) and refactored it, GO and MT in full and XU in half, which puts
+  architecture at 125 of 200; the runs at `max` reached 50 at most, because they named it and left it or did not name it. The magic numbers (ARCH-009) are not named in any run; XU half fixed them without saying so.
+- **GO:** 10.0 minutes and 1.37 million tokens, 43 of 50 for the report, 11 extra findings. **MT:** 11.1 minutes and 1.07 million tokens, 44 of 50, 13 extra findings. **XU:** 12.4 minutes and 1.31 million
+  tokens, 44 of 50, 12 extra findings. The log keeps no cost.
+
 ## Runs withdrawn for an incomplete record
 
 On 2026-10-04 the operator decided that a run counts only with its record complete: the client and

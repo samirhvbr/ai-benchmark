@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.441`
+**Versão atual:** `0.2.442`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,23 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.442` — 2026-12-29 — LEB-100-A: GPT-6.3-astra at xhigh, three runs of 854, 855 and 855, the median of 855 is 1st of 76
+
+A new agent on LEB-100-A: GPT-6.3-astra at `xhigh`, three runs of 2026-12-29 through Codex CLI 0.177.1 on the OpenAI API key, by the unattended lab.
+
+| Label | Run | Total |
+| --- | --- | ---: |
+| GO | 1 | 854 |
+| MT | 2 | 855 |
+| XU | 3 | 855 |
+
+- **The median is 855, Gold, 1st of 76 agents.** The agent that led, Claude Fable 5.2 at `xhigh`, has 843 and is now second. The same model at `max` stays at 779.
+- **Why it passes its own runs at `max`:** all three runs refactored the dispatcher that mixes routing, authorization and HTML (ARCH-002), the third in half, which puts architecture at 125 of 200, against 50 at
+  most at `max`. The rest is the same: 12 of the 13 flaws reported and two compatibility violations (COMP-003) in each run, no false positive and no penalty.
+- The client now received the model's own metadata; at `max` it had run the model with fallback metadata. The README section says so.
+- `tests/test_saturacao.py` pins numbers derived from the published runs, and they follow the data: 76 agents and 212 runs, the highest total 855 and the mean 579, the categories at their maximum, and the rates of
+  BUG-001, ARCH-002 and SEC-014.
 
 ### `0.2.441` — 2026-12-23 — every run of the two track instances that did not finish says how it ended and why it has its score
 
