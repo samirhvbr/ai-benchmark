@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.454`
+**Versão atual:** `0.2.455`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,12 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.455` — 2026-12-30 — LEB-D-300-A: a sixth Claude Fable 5.2 run without the time limit scored 860, shown in the details only
+
+The owner asked for one more run of Claude Fable 5.2 at xhigh on LEB-D-300-A, to have the result when time does not cut the work: one of the five runs of the case had used up the 90 minutes before writing its report (619). The sixth run was made on 2026-12-30 with the lab's limit raised to 180 minutes; the task never states a limit, so the agent received the same case. It finished in 79 minutes, inside the original limit, and scored 860 (Gold), with no disagreement between the blind judges. In place of the cut run it would leave the mean at 858, the score already published.
+
+By the owner's decision it is a curiosity in the notes: it is listed in the details, outside the case (`extra_runs`), and no figure of the entry changes. The reading no longer describes the route and cost of the runs.
 
 ### `0.2.454` — 2026-12-30 — A run outside the case may have its own time limit, and its line says which
 
