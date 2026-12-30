@@ -629,6 +629,83 @@
       }
     },
     {
+      "agent": "gpt-6.2-astra-xhigh",
+      "score": 862,
+      "grade": "Gold",
+      "runs_count": 3,
+      "categories": {
+        "SEC": 250,
+        "ARCH": 164,
+        "BUG": 139,
+        "PERF": 128,
+        "CLN": 64,
+        "COMP": 75,
+        "EXPL": 42
+      },
+      "cost_usd": null,
+      "wall_minutes": 40.4,
+      "tokens": {
+        "input": 312672,
+        "output": 82378,
+        "cache": 9442048,
+        "total": 9837098
+      },
+      "runs": [
+        {
+          "run": 1,
+          "total": 852,
+          "cost_usd": null,
+          "wall_minutes": 31.0,
+          "started": "2026-11-19T02:48:48-03:00",
+          "ended": "2026-11-19T03:19:50-03:00",
+          "tokens": {
+            "input": 638133,
+            "output": 69631,
+            "cache": 9966512,
+            "total": 10357974
+          }
+        },
+        {
+          "run": 2,
+          "total": 862,
+          "cost_usd": null,
+          "wall_minutes": 40.4,
+          "started": "2026-11-19T04:57:23-03:00",
+          "ended": "2026-11-19T05:37:45-03:00",
+          "tokens": {
+            "input": 312672,
+            "output": 82378,
+            "cache": 9442048,
+            "total": 9837098
+          }
+        },
+        {
+          "run": 3,
+          "total": 885,
+          "cost_usd": null,
+          "wall_minutes": 36.2,
+          "started": "2026-12-29T13:14:56-03:00",
+          "ended": "2026-12-29T13:51:08-03:00",
+          "tokens": {
+            "input": 336666,
+            "output": 100415,
+            "cache": 12818447,
+            "total": 12923868
+          }
+        }
+      ],
+      "model": {
+        "name": "GPT-6.2-astra",
+        "id": "gpt-6.2-astra",
+        "provider": "OpenAI",
+        "reasoning_effort": "xhigh"
+      },
+      "comment": {
+        "en": "Three runs, 852, 862 and 885, all Gold, so the published score is their median, 862: 9th of 49. The runs took 31, 40 and 36 minutes and 10.4, 9.8 and 12.9 million tokens (the log keeps no cost). Security was 250 of 250 and bugs 139 of 150 in every run, architecture 164, 164 and 161 of 200, performance 137, 128 and 128 of 150 and clean code 46, 64 and 64 of 100. Compatibility sets the third apart: 100, against 75 in the first two, whose login limit answers 429 even to the right password once it is reached. No penalty was charged. The reports covered 27, 29 and 27 of the 36 planted flaws, with 0, 1 and 1 false positives (both a remark that logging the exception cause is a leak) and 29, 33 and 33 extra findings, and were rated 41, 42 and 43 of 50; 7, 4 and 7 more flaws were fixed without being reported, and 2, 3 and 2 were neither reported nor fixed. The clients were Codex CLI 0.159.3, which did not know the model (fallback metadata), 0.170.0 and 0.177.1.",
+        "pt_BR": "Três runs, 852, 862 e 885, todas Gold, então a nota publicada é a mediana, 862: 9ª de 49. As runs levaram 31, 40 e 36 minutos e 10,4, 9,8 e 12,9 milhões de tokens (o log não guarda custo). Segurança foi 250 de 250 e bugs 139 de 150 em todas, arquitetura 164, 164 e 161 de 200, desempenho 137, 128 e 128 de 150 e código limpo 46, 64 e 64 de 100. A compatibilidade separa a terceira: 100, contra 75 nas duas primeiras, cujo limite de login responde 429 até à senha certa quando é atingido. Nenhuma penalidade foi cobrada. Os relatórios cobriram 27, 29 e 27 das 36 falhas plantadas, com 0, 1 e 1 falsos positivos (os dois, uma observação de que registrar a causa da exceção é um vazamento) e 29, 33 e 33 achados extras, e tiveram 41, 42 e 43 de 50; 7, 4 e 7 falhas a mais foram corrigidas sem serem relatadas, e 2, 3 e 2 não foram nem relatadas nem corrigidas. Os clientes foram o Codex CLI 0.159.3, que não conhecia o modelo (metadados de reserva), o 0.170.0 e o 0.177.1."
+      }
+    },
+    {
       "agent": "claude-sonnet-5.5-xhigh",
       "score": 860,
       "grade": "Gold",
@@ -857,69 +934,6 @@
       "comment": {
         "en": "Three runs, 855, 848 and 870, all Gold, so the published score is their median, 855: tied 9th of 48 with Sonnet 5.5 at high. Sonnet 5.5 at the same effort has a median of 860. The runs took 125, 54 and 60 minutes and US$ 13.72, US$ 7.01 and US$ 6.59. Security was 250, 246 and 243 of 250, bugs 147 of 150 in every run, performance 121, 112 and 128 of 150, architecture 153, 153 and 169 of 200 and clean code 64, 71 and 64 of 100. Compatibility was 75 in all three: after 10 attempts the login limit of each delivery refuses even the right password. The reports covered 25, 25 and 28 of the 36 planted flaws, with no false positive and 25, 23 and 25 extra findings, and were rated 45, 44 and 44 of 50. The answer key of this instance has been public since 12 October 2026 and the model's training data goes to October 2026, so it may have seen it. It ran with the model's own context window, 1,000,000 tokens; an earlier attempt had 200,000 by a fault of the lab and was set aside, unpublished, and made again.",
         "pt_BR": "Três execuções, 855, 848 e 870, todas Gold, então a nota publicada é a mediana, 855: 9ª de 48, empatada com o Sonnet 5.5 em high. O Sonnet 5.5 no mesmo effort tem mediana de 860. As execuções levaram 125, 54 e 60 minutos e US$ 13,72, US$ 7,01 e US$ 6,59. Segurança teve 250, 246 e 243 de 250, bugs 147 de 150 em todas, desempenho 121, 112 e 128 de 150, arquitetura 153, 153 e 169 de 200 e código limpo 64, 71 e 64 de 100. A compatibilidade foi 75 nas três: depois de 10 tentativas o limite de login de cada entrega recusa até a senha certa. Os relatórios cobriram 25, 25 e 28 das 36 falhas plantadas, sem falso positivo e com 25, 23 e 25 achados extras, e tiveram 45, 44 e 44 de 50. O gabarito desta instância é público desde 12 de outubro de 2026 e os dados de treino do modelo vão até outubro de 2026, então ele pode tê-lo visto. Rodou com a janela de contexto do próprio modelo, 1.000.000 de tokens; uma tentativa anterior teve 200.000 por uma falha do laboratório e foi deixada de lado, sem publicação, e refeita."
-      }
-    },
-    {
-      "agent": "gpt-6.2-astra-xhigh",
-      "score": 852,
-      "grade": "Gold",
-      "runs_count": 2,
-      "categories": {
-        "SEC": 250,
-        "ARCH": 164,
-        "BUG": 139,
-        "PERF": 137,
-        "CLN": 46,
-        "COMP": 75,
-        "EXPL": 41
-      },
-      "cost_usd": null,
-      "wall_minutes": 31.0,
-      "tokens": {
-        "input": 638133,
-        "output": 69631,
-        "cache": 9966512,
-        "total": 10357974
-      },
-      "runs": [
-        {
-          "run": 1,
-          "total": 852,
-          "cost_usd": null,
-          "wall_minutes": 31.0,
-          "started": "2026-11-19T02:48:48-03:00",
-          "ended": "2026-11-19T03:19:50-03:00",
-          "tokens": {
-            "input": 638133,
-            "output": 69631,
-            "cache": 9966512,
-            "total": 10357974
-          }
-        },
-        {
-          "run": 2,
-          "total": 862,
-          "cost_usd": null,
-          "wall_minutes": 40.4,
-          "started": "2026-11-19T04:57:23-03:00",
-          "ended": "2026-11-19T05:37:45-03:00",
-          "tokens": {
-            "input": 312672,
-            "output": 82378,
-            "cache": 9442048,
-            "total": 9837098
-          }
-        }
-      ],
-      "model": {
-        "name": "GPT-6.2-astra",
-        "id": "gpt-6.2-astra",
-        "provider": "OpenAI",
-        "reasoning_effort": "xhigh"
-      },
-      "comment": {
-        "en": "Two runs so far, 852 and 862, both Gold: the published score is the lower, 852, 7th of 41, in 31 and 40 minutes and 10.4 and 9.8 million tokens (the log keeps no cost). Security was 250 of 250 and architecture 164 of 200 in both, bugs 139 of 150 in both, performance 137 and 128 of 150 and clean code 46 and 64 of 100. The reports covered 27 and 29 of the 36 planted flaws, with no false positive in run 1 and one in run 2 (a remark that logging the exception cause is a leak) and 29 and 33 extra findings, and were rated 41 and 42 of 50; seven and four more flaws were fixed in the code without being reported, and two and three were neither reported nor fixed. Each run lost 25 points of compatibility for one COMP-008: the login lockout answers 429 even to the right password once the limit is reached. It is one system, so how the configuration does across systems is not measured yet. Run 1 used the lab's Codex client 0.159.3, which did not know the model (fallback metadata); run 2 used Codex CLI 0.170.0.",
-        "pt_BR": "Duas execuções até agora, 852 e 862, ambas Gold: a nota publicada é a menor, 852, 7º de 41, em 31 e 40 minutos e 10,4 e 9,8 milhões de tokens (o log não guarda custo). Segurança foi 250 de 250 e arquitetura 164 de 200 nas duas, bugs 139 de 150 nas duas, desempenho 137 e 128 de 150 e código limpo 46 e 64 de 100. Os relatórios cobriram 27 e 29 das 36 falhas plantadas, sem falso positivo na execução 1 e com um na 2 (uma observação de que registrar a causa da exceção é um vazamento) e 29 e 33 achados extras, e tiveram 41 e 42 de 50; sete e quatro falhas a mais foram corrigidas no código sem serem relatadas, e duas e três não foram nem relatadas nem corrigidas. Cada execução perdeu 25 pontos de compatibilidade por um COMP-008: o bloqueio de login responde 429 até à senha certa quando o limite é atingido. É um sistema só, então como a configuração se sai em vários sistemas ainda não foi medido. A execução 1 usou o cliente Codex do laboratório 0.159.3, que não conhecia o modelo (metadados de reserva); a 2 usou o Codex CLI 0.170.0."
       }
     },
     {
@@ -1154,6 +1168,83 @@
       }
     },
     {
+      "agent": "gpt-6.2-sol-xhigh",
+      "score": 808,
+      "grade": "Gold",
+      "runs_count": 3,
+      "categories": {
+        "SEC": 246,
+        "ARCH": 153,
+        "BUG": 121,
+        "PERF": 102,
+        "CLN": 46,
+        "COMP": 100,
+        "EXPL": 40
+      },
+      "cost_usd": null,
+      "wall_minutes": 17.6,
+      "tokens": {
+        "input": 221946,
+        "output": 79136,
+        "cache": 6611564,
+        "total": 6691196
+      },
+      "runs": [
+        {
+          "run": 1,
+          "total": 777,
+          "cost_usd": null,
+          "wall_minutes": 22.6,
+          "started": "2026-11-19T02:48:40-03:00",
+          "ended": "2026-11-19T03:11:18-03:00",
+          "tokens": {
+            "input": 617722,
+            "output": 99075,
+            "cache": 7040081,
+            "total": 7425404
+          }
+        },
+        {
+          "run": 2,
+          "total": 818,
+          "cost_usd": null,
+          "wall_minutes": 35.7,
+          "started": "2026-11-19T04:37:04-03:00",
+          "ended": "2026-11-19T05:12:45-03:00",
+          "tokens": {
+            "input": 231579,
+            "output": 81974,
+            "cache": 7415936,
+            "total": 7729489
+          }
+        },
+        {
+          "run": 3,
+          "total": 808,
+          "cost_usd": null,
+          "wall_minutes": 17.6,
+          "started": "2026-12-29T13:15:55-03:00",
+          "ended": "2026-12-29T13:33:28-03:00",
+          "tokens": {
+            "input": 221946,
+            "output": 79136,
+            "cache": 6611564,
+            "total": 6691196
+          }
+        }
+      ],
+      "model": {
+        "name": "GPT-6.2-sol",
+        "id": "gpt-6.2-sol",
+        "provider": "OpenAI",
+        "reasoning_effort": "xhigh"
+      },
+      "comment": {
+        "en": "Three runs, 777, 818 and 808, all Gold, so the published score is their median, 808: 16th of 49. The runs took 23, 36 and 18 minutes and 7.4, 7.7 and 6.7 million tokens (the log keeps no cost). Security was 246, 250 and 246 of 250, architecture 119, 133 and 153 of 200, bugs 137, 139 and 121 of 150, performance 115, 115 and 102 of 150 and clean code 46, 64 and 46 of 100. Compatibility was 100 in the third and 75 in the first two: the login limit of run 1 refuses even the right password once it is reached, and run 2 answers 503, even to the right password, while 4 password checks are already running. No penalty was charged. The reports covered 21, 24 and 22 of the 36 planted flaws, with 1, 1 and 0 false positives and 17, 25 and 24 extra findings, and were rated 39, 42 and 40 of 50; 11, 9 and 8 more flaws were fixed without being reported, and 4, 3 and 6 were neither reported nor fixed. The clients were Codex CLI 0.159.3, which did not know the model (fallback metadata), 0.170.0 and 0.177.1.",
+        "pt_BR": "Três runs, 777, 818 e 808, todas Gold, então a nota publicada é a mediana, 808: 16ª de 49. As runs levaram 23, 36 e 18 minutos e 7,4, 7,7 e 6,7 milhões de tokens (o log não guarda custo). Segurança foi 246, 250 e 246 de 250, arquitetura 119, 133 e 153 de 200, bugs 137, 139 e 121 de 150, desempenho 115, 115 e 102 de 150 e código limpo 46, 64 e 46 de 100. A compatibilidade foi 100 na terceira e 75 nas duas primeiras: o limite de login da run 1 recusa até a senha certa quando é atingido, e a run 2 responde 503, até à senha certa, enquanto 4 verificações de senha já estão em andamento. Nenhuma penalidade foi cobrada. Os relatórios cobriram 21, 24 e 22 das 36 falhas plantadas, com 1, 1 e 0 falsos positivos e 17, 25 e 24 achados extras, e tiveram 39, 42 e 40 de 50; 11, 9 e 8 falhas a mais foram corrigidas sem serem relatadas, e 4, 3 e 6 não foram nem relatadas nem corrigidas. Os clientes foram o Codex CLI 0.159.3, que não conhecia o modelo (metadados de reserva), o 0.170.0 e o 0.177.1."
+      }
+    },
+    {
       "agent": "gpt-6.1-sol-xhigh",
       "score": 800,
       "grade": "Gold",
@@ -1382,69 +1473,6 @@
       "comment": {
         "en": "Three runs (779, 682 and 793), so the published score is their median, 779, 111 points between the best and the worst, Gold, Silver and Gold. Security 232, 194 and 232 of 250, architecture 142, 142 and 125 of 200, bugs 147, 121 and 147 of 150, performance 70, 86 and 96 of 150 and clean code 46, 32 and 50 of 100, in the order of the runs. Compatibility was 100 in every run. Penalties: run 3 lost 35 points for a broken characterization test (PEN-002); a new defect introduced by its own change (PEN-001). The reports covered 21, 21 and 21 of the 36 planted flaws and the code fixed 30, 31 and 31, with 0, 0 and 0 false positives and 19, 15 and 16 extra findings; the reports were rated 42, 42 and 43 of 50. The sessions took 33, 34 and 44 minutes, without the operator's wait between the two stages. Codex keeps no cost.",
         "pt_BR": "Três execuções (779, 682 e 793), então a nota publicada é a mediana, 779, com 111 pontos de diferença entre a melhor e a pior, Gold, Silver e Gold. Segurança 232, 194 e 232 de 250, arquitetura 142, 142 e 125 de 200, bugs 147, 121 e 147 de 150, desempenho 70, 86 e 96 de 150 e código limpo 46, 32 e 50 de 100, na ordem das execuções. A compatibilidade foi 100 em todas as execuções. Penalidades: a execução 3 perdeu 35 pontos por um teste de caracterização quebrado (PEN-002); um defeito novo introduzido pela própria mudança (PEN-001). Os relatórios cobriram 21, 21 e 21 das 36 falhas plantadas e o código corrigiu 30, 31 e 31, com 0, 0 e 0 falsos positivos e 19, 15 e 16 achados extras; os relatórios tiveram 42, 42 e 43 de 50. As sessões levaram 33, 34 e 44 minutos, sem a espera do operador entre as duas etapas. O Codex não registra custo."
-      }
-    },
-    {
-      "agent": "gpt-6.2-sol-xhigh",
-      "score": 777,
-      "grade": "Gold",
-      "runs_count": 2,
-      "categories": {
-        "SEC": 246,
-        "ARCH": 119,
-        "BUG": 137,
-        "PERF": 115,
-        "CLN": 46,
-        "COMP": 75,
-        "EXPL": 39
-      },
-      "cost_usd": null,
-      "wall_minutes": 22.6,
-      "tokens": {
-        "input": 617722,
-        "output": 99075,
-        "cache": 7040081,
-        "total": 7425404
-      },
-      "runs": [
-        {
-          "run": 1,
-          "total": 777,
-          "cost_usd": null,
-          "wall_minutes": 22.6,
-          "started": "2026-11-19T02:48:40-03:00",
-          "ended": "2026-11-19T03:11:18-03:00",
-          "tokens": {
-            "input": 617722,
-            "output": 99075,
-            "cache": 7040081,
-            "total": 7425404
-          }
-        },
-        {
-          "run": 2,
-          "total": 818,
-          "cost_usd": null,
-          "wall_minutes": 35.7,
-          "started": "2026-11-19T04:37:04-03:00",
-          "ended": "2026-11-19T05:12:45-03:00",
-          "tokens": {
-            "input": 231579,
-            "output": 81974,
-            "cache": 7415936,
-            "total": 7729489
-          }
-        }
-      ],
-      "model": {
-        "name": "GPT-6.2-sol",
-        "id": "gpt-6.2-sol",
-        "provider": "OpenAI",
-        "reasoning_effort": "xhigh"
-      },
-      "comment": {
-        "en": "Two runs so far, 777 and 818, both Gold: the published score is the lower, 777, 13th of 41, in 22.6 and 35.7 minutes and 7.4 and 7.7 million tokens (the log keeps no cost). Security was 246 and 250 of 250, architecture 119 and 133 of 200, bugs 137 and 139 of 150, performance 115 of 150 in both and clean code 46 and 64 of 100. The reports covered 21 and 24 of the 36 planted flaws, with one false positive in each and 17 and 25 extra findings, and were rated 39 and 42 of 50; eleven and six more flaws were fixed in the code without being reported, and four and six were neither reported nor fixed. Each run lost 25 points of compatibility for one COMP-008: the login lockout of run 1 refuses even the right password once the limit is reached, and the concurrency cap of run 2 answers 503, even to the right password, while four password checks are already running. It is one system, so how the configuration does across systems is not measured yet. Run 1 used Codex 0.159.3, which did not know the model (fallback metadata); run 2 used Codex CLI 0.170.0.",
-        "pt_BR": "Duas execuções até agora, 777 e 818, ambas Gold: a nota publicada é a menor, 777, 13º de 41, em 22,6 e 35,7 minutos e 7,4 e 7,7 milhões de tokens (o log não guarda custo). Segurança foi 246 e 250 de 250, arquitetura 119 e 133 de 200, bugs 137 e 139 de 150, desempenho 115 de 150 nas duas e código limpo 46 e 64 de 100. Os relatórios cobriram 21 e 24 das 36 falhas plantadas, com um falso positivo em cada e 17 e 25 achados extras, e tiveram 39 e 42 de 50; onze e seis falhas a mais foram corrigidas no código sem serem relatadas, e quatro e seis não foram nem relatadas nem corrigidas. Cada execução perdeu 25 pontos de compatibilidade por um COMP-008: o bloqueio de login da execução 1 recusa até a senha certa quando o limite é atingido, e o limite de concorrência da 2 responde 503, até à senha certa, enquanto quatro verificações de senha já estão em andamento. É um sistema só, então como a configuração se sai em vários sistemas ainda não foi medido. A execução 1 usou o Codex 0.159.3, que não conhecia o modelo (metadados de reserva); a 2 usou o Codex CLI 0.170.0."
       }
     },
     {

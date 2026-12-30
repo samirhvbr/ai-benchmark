@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.446`
+**Versão atual:** `0.2.447`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,20 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.447` — 2026-12-29 — LEB-300-A: GPT-6.2-astra and GPT-6.2-sol complete at three runs, medians of 862 and 808
+
+The third run of GPT-6.2-astra and of GPT-6.2-sol on LEB-300-A, both at `xhigh`, made on 2026-12-29 through Codex CLI 0.177.1 on the OpenAI API key, by the unattended lab. Both agents reach the three runs that make a figure official.
+
+| Agent | Runs | Median | Position of 49 | Was |
+| --- | --- | ---: | --- | --- |
+| GPT-6.2-astra | 852, 862, 885 | 862 Gold | 9th | 852, the lower of two, 12th |
+| GPT-6.2-sol | 777, 818, 808 | 808 Gold | 16th | 777, the lower of two, 19th |
+
+- **Both third runs kept every contracted behavior** (compatibility 100). The two earlier runs of each agent lost 25 points there, for a login limit or a cap that refuses even the right password.
+- No penalty in the two new runs. GPT-6.2-astra's has one false positive, the same remark as in its run 2.
+- **Correction to the reading of GPT-6.2-sol.** It said that run 2 had fixed 6 flaws without reporting them and left 6 neither reported nor fixed. The scorecard says 9 and 3. No score depended on that sentence.
+- No other entry changes.
 
 ### `0.2.446` — 2026-12-29 — LEB-S-300-A: GPT-6.3-astra at xhigh, 992 from three completed runs, two of the five stopped by the provider's safeguard
 
