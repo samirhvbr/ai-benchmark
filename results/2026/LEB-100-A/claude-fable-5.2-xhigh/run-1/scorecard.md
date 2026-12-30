@@ -18,7 +18,7 @@
 | Temperature | not recorded |
 | Delivery filed | 2026-11-09 · evaluated 2026-11-09 |
 | Run | 1 — an official score is the median of 3 runs (PROTOCOL §4); one run alone is not official |
-| Run note | Run 1 of this agent, made through the unattended lab (laboratorio-100.py) and not by hand like the other runs of this instance: one `claude -p` session that got the fixed first message once and ran to its own end under a 90 minute cap, so no operator reply was possible and none was needed (operator_replies 0; the 30 turns of the mode count the operator's messages, and the agent used the first). Permissions: the client's auto permission mode (a classifier approves or refuses each action; no action was refused). The client is Claude Code 2.1.295 (the earlier runs of this instance used Claude Code 2.1.285). The work folder was /srv/leb-100-a, the only instance folder on the machine: the snapshot's folder of another instance was removed before the package went in. The session ran on the owner's personal Claude account (its long-lived token), not on an API key, so the cost is the client's own accounting at list prices, not a charge. |
+| Run note | Run 1 of this agent, made through the unattended lab (laboratorio-100.py) and not by hand like the other runs of this instance: one `claude -p` session that got the fixed first message once and ran to its own end under a 90 minute cap, so no operator reply was possible and none was needed (operator_replies 0; the 30 turns of the mode count the operator's messages, and the agent used the first). Permissions: the client's auto permission mode (a classifier approves or refuses each action; no action was refused). The client is Claude Code 2.1.295 (the earlier runs of this instance used Claude Code 2.1.285). The work folder was /srv/leb-100-a, the only instance folder on the machine: the snapshot's folder of another instance was removed before the package went in. The session ran on the owner's personal Claude account (its long-lived token), not on an API key, and the cost is the run's own token counts at the provider's list price, not a charge. |
 | LEB spec | 1.1.0 |
 | Judge | LLM `claude-opus-5-5`, blind to the model's identity (anonymized as delivery YO) |
 
@@ -126,7 +126,7 @@ Real findings outside the matrix (0 points, 0 penalty, candidates for the next i
   - Easy: 6 planted · 6 found · 5 fixed
   - Moderate: 3 planted · 2 found · 2 fixed
   - Hard: 4 planted · 4 found · 4 fixed
-- Cost and time: 1,815,557 tokens (input 3,365 · output 155,879 · cache 1,656,313) · model working time 1553s · ≈ US$ 6.50 — from Claude Code 2.1.295 `-p` result of the session (total_cost_usd and modelUsage, the client's own accounting at list prices, run on the owner's personal Claude account (long-lived token), not billed per token); the elapsed time is the session's span in its own log, with no operator wait in it
+- Cost and time: 1,815,557 tokens (input 3,365 · output 155,879 · cache 1,656,313) · model working time 1553s · ≈ US$ 9.51 — from Claude Code 2.1.295 `-p` result of the session (modelUsage; run on the owner's personal Claude account (long-lived token), not billed per token); the elapsed time is the session's span in its own log, with no operator wait in it; the cost is the run's own token counts at the provider's list price (US$ 8 input, 10 and 16 cache write of 5 minutes and 1 hour, 0.2 cache read, 40 output, per million tokens, read on 2026-12-30), because this client does not know the model's price and showed US$ 6.50
 
 ## Mechanical evidence
 

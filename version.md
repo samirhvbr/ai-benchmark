@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.455`
+**Versão atual:** `0.2.456`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,17 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.456` — 2026-12-30 — Claude Fable 5.2: the cost of its runs corrected to the provider's list price on the four LEBs
+
+The published costs of Claude Fable 5.2 at xhigh were too low. The bench client (Claude Code 2.1.295) is older than the model and, on the token route, priced it at a fallback of US$ 5 per million input tokens and US$ 25 per million output tokens instead of the provider's list price, US$ 8 and US$ 40 (cache read US$ 0.20, cache write US$ 10 for 5 minutes and US$ 16 for 1 hour, read on 2026-12-30). The new figures are the runs' own token counts at the list price. The fallback reproduces every old figure to the token, and the list price reproduces the client's own figure for the run of 2026-12-30, made on a route where it does know the price (US$ 33.15).
+
+- LEB-D-300-A: mean of US$ 29.34 a run, now US$ 35.93.
+- LEB-S-300-A: mean of US$ 22.90 a run, now US$ 28.52.
+- LEB-300-A: US$ 28.22 for the median run, now US$ 42.65; the three runs cost US$ 37.56 to 45.66.
+- LEB-100-A: US$ 6.29 for the median run, now US$ 9.49; the three runs cost US$ 9.49 to 9.66.
+
+No score, count, time or token figure changes. The readings that stated the cost, and the LEB-100-A sections of 2026-11-09 and 2026-11-15, say the new one. The other published Claude entries were checked: none of them carries a cost made with this fallback.
 
 ### `0.2.455` — 2026-12-30 — LEB-D-300-A: a sixth Claude Fable 5.2 run without the time limit scored 860, shown in the details only
 
