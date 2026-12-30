@@ -163,6 +163,10 @@ work barely begun; they are filed as blocked, are not made again and bring the e
 The same day the seven OpenAI configurations that still lacked runs, all at `xhigh`, were completed. GPT-6.2-astra got runs 4 and 5 (983 and 992), through Codex CLI 0.177.1: with the first three
 (992 each) all five completed: mean 990.2, Platinum, interval 987 to 992, about 18 minutes a run.
 
+GPT-6.2-sol got run 5 (955), and its attempt of 2026-11-19 that had been filed as lost to the lab turned out to be a stop by the provider's cybersecurity safeguard: it is now run 3, blocked during the
+work, 949 with its report written. With 992, 924 and 991 the four completed runs give 966, Platinum, interval 940 to 992, and the expected score per scheduled attempt is 962.2. A sixth run, made while
+run 3 was thought lost and stopped by the same safeguard after 4 minutes (606), is past the case and shown in the details only.
+
 Configurations with a run that waits for a decision are not in it yet and join when the run is settled. Two scoring questions were settled by the owner on 2026-11-09: restricting `GET /documents/raw` by unit is not a compatibility violation, so the two runs of Claude Opus 5.5 at `max` that were charged for it (961 and 961) were scored again at 995 when that configuration was republished with its fifth run; and a finding that bundles several rows is credited to the row at the finding's own location in `findings.json` (its file and first line, within 10 lines, or the same function), the other rows it names being silent fixes. The second rule applies from the runs published on 2026-11-09; whether it also applies to the runs published before it (it would lower three of them by 4 or 5 points) is still open with the owner. Either way the aggregate is republished with the change recorded in the changelog. The Security score is never added to the Default score of the same configuration, as [the design](../../docs/new-series-design.md) says.
 
 ## Layout

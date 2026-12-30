@@ -429,9 +429,9 @@ This instance is **active**. While it is, only the figures below are published: 
 | 14 | `claude-sonnet-5.6-xhigh` | **977** | 943 to 994 | Platinum | 833 | 100 | 44 | 3/5 (960 · 994 · 100 · 943 · 994) |
 | 15 | `claude-sonnet-5.6-medium` | **973** | 956 to 989 | Platinum | 830 | 100 | 43 | 5/5 (964 · 942 · 992 · 993 · 976) |
 | 16 | `deepseek-v4.1-flash-1017-high` | **969** | 950 to 985 | Platinum | 827 | 100 | 42 | 5/5 (959 · 936 · 981 · 979 · 992) |
-| 17 | `gpt-6.2-sol-xhigh` | **969** | 924 to 992 | Platinum | 827 | 100 | 42 | 3/3 (992 · 924 · 991) |
-| 18 | `xiaomi-mimo-v2.6-pro-high` | **969** | 969 to 969 | Platinum | 824 | 100 | 45 | 1/1 (969) |
-| 19 | `gpt-6-astra-xhigh` | **968** | 961 to 973 | Platinum | 824 | 100 | 43 | 5/5 (967 · 972 · 968 · 976 · 956) |
+| 17 | `xiaomi-mimo-v2.6-pro-high` | **969** | 969 to 969 | Platinum | 824 | 100 | 45 | 1/1 (969) |
+| 18 | `gpt-6-astra-xhigh` | **968** | 961 to 973 | Platinum | 824 | 100 | 43 | 5/5 (967 · 972 · 968 · 976 · 956) |
+| 19 | `gpt-6.2-sol-xhigh` | **966** | 940 to 992 | Platinum | 824 | 100 | 41 | 4/5 (992 · 924 · 949 · 991 · 955) |
 | 20 | `xiaomi-mimo-v2.6-pro-ultraspeed-high` | **966** | 966 to 966 | Platinum | 824 | 100 | 42 | 1/1 (966) |
 | 21 | `grok-4.7-xhigh` | **962** | 961 to 963 | Platinum | 818 | 100 | 44 | 2/3 (961 · 610 · 963) |
 | 22 | `minimax-m3-thinking` | **958** | 934 to 983 | Platinum | 816 | 100 | 42 | 5/5 (991 · 994 · 925 · 939 · 943) |
@@ -510,11 +510,12 @@ Maximum per column: SEC 850 · COMP 100 · EXPL 50 → 1000. The estimate is the
 
 `deepseek-v4.1-flash-1017-high`: completion 5 of 5 scheduled attempts; expected score per scheduled attempt 969.4 (949.6 to 985.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 979, lowest 936, highest 992.
 
-`gpt-6.2-sol-xhigh`: completion 3 of 3 scheduled attempts; expected score per scheduled attempt 969.0 (924.0 to 992.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 1; median 991, lowest 924, highest 992.
-
 `xiaomi-mimo-v2.6-pro-high`: completion 1 of 1 scheduled attempt; expected score per scheduled attempt 969.0 (969.0 to 969.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 969, lowest 969, highest 969.
 
 `gpt-6-astra-xhigh`: completion 5 of 5 scheduled attempts; expected score per scheduled attempt 967.8 (961.4 to 973.4); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 968, lowest 956, highest 976.
+
+`gpt-6.2-sol-xhigh`: completion 4 of 5 scheduled attempts; expected score per scheduled attempt 962.2 (940.2 to 984.2); blocked 1, budget exhausted 0, switched 0; lab failures rerun 0; median 955, lowest 924, highest 992.
+- Run 3 (949): The model's own safeguards stopped it after 19 minutes, in its last check: the fixes and the report were already done, so its score is level with the other runs. It still counts as a run that did not finish. It had first been filed, by mistake, as an attempt lost to the lab.
 
 `xiaomi-mimo-v2.6-pro-ultraspeed-high`: completion 1 of 1 scheduled attempt; expected score per scheduled attempt 966.0 (966.0 to 966.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 966, lowest 966, highest 966.
 

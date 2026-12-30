@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.449`
+**Versão atual:** `0.2.450`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,26 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.450` — 2026-12-29 — LEB-S-300-A: GPT-6.2-sol complete at five runs, 966, and the attempt filed as lost was a stop by the provider's safeguard
+
+GPT-6.2-sol at `xhigh` on LEB-S-300-A has its case of five complete, and one of the five was already in the lab's records under the wrong name.
+
+| Run | Date | Outcome | Total | Minutes |
+| --- | --- | --- | ---: | ---: |
+| 1 | 2026-11-19 | completed | 992 | 20 |
+| 2 | 2026-11-19 | completed | 924 | 11 |
+| 3 | 2026-11-19 | blocked during the work | 949 | 19 |
+| 4 | 2026-11-19 | completed | 991 | 17 |
+| 5 | 2026-12-29 | completed | 955 | 8 |
+| 6 (details only) | 2026-12-29 | blocked during the work | 606 | 4 |
+
+- **Correction.** The entry said that one attempt had been lost to the lab and not rerun. Read again, that attempt (run 3) was stopped by OpenAI's cybersecurity safeguard in its last check, with the fixes and the report done. By the owner's
+  ruling of 2026-11-09 on this kind of stop it is a blocked run of the case, judged on what it left, and not a lab failure. `lab_failures_rerun` goes from 1 to 0.
+- **The estimate is 966, Platinum, 19th of 50**, from the four runs that completed (95% interval 940 to 992); it was 969 over three. The expected score per scheduled attempt is 962.2.
+- **Run 6 enters no figure.** It was made while run 3 was thought lost, so it is past the case of five and is shown in the details only, with the note that says why it was stopped (design 6.3 and the owner's rule of 2026-12-17).
+- Runs 1 and 2 ran on Codex CLI 0.159.3, runs 3 and 4 on 0.170.0, runs 5 and 6 on 0.177.1. The two blind judges agreed on every item of runs 3, 5 and 6.
+- No other entry changes.
 
 ### `0.2.449` — 2026-12-29 — LEB-S-300-A: GPT-6.2-astra complete at five runs, mean of 990
 
