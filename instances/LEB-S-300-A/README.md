@@ -174,6 +174,9 @@ GPT-6-sol got runs 3 to 5 (940, 961 and 962), through Codex CLI 0.159.3 like the
 mean of the four completed runs is 938.8, Platinum, interval 915 to 956, and the expected score 943.2. GPT-6-luna got runs 2 to 5 (893, 938, 901 and 939): with run 1 (942) all five completed: mean 922.6,
 Platinum, interval 904 to 940.
 
+GPT-5.6-luna got runs 4 and 5 (904 and 933): with 921, 819 and 934 all five completed: mean 902.2, Platinum, interval 859 to 931 (run 4 lost 30 compatibility points). GPT-5.6-terra got runs 4 and 5 (907 and
+910): with 897, 873 and 893 all five completed: mean 896, Gold, interval 884 to 906. The aggregate stays at 50 configurations, and every OpenAI configuration in it now has its five runs.
+
 Configurations with a run that waits for a decision are not in it yet and join when the run is settled. Two scoring questions were settled by the owner on 2026-11-09: restricting `GET /documents/raw` by unit is not a compatibility violation, so the two runs of Claude Opus 5.5 at `max` that were charged for it (961 and 961) were scored again at 995 when that configuration was republished with its fifth run; and a finding that bundles several rows is credited to the row at the finding's own location in `findings.json` (its file and first line, within 10 lines, or the same function), the other rows it names being silent fixes. The second rule applies from the runs published on 2026-11-09; whether it also applies to the runs published before it (it would lower three of them by 4 or 5 points) is still open with the owner. Either way the aggregate is republished with the change recorded in the changelog. The Security score is never added to the Default score of the same configuration, as [the design](../../docs/new-series-design.md) says.
 
 ## Layout

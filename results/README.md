@@ -448,8 +448,8 @@ This instance is **active**. While it is, only the figures below are published: 
 | 33 | `gpt-6-luna-xhigh` | **923** | 904 to 940 | Platinum | 783 | 100 | 40 | 5/5 (942 · 893 · 938 · 901 · 939) |
 | 34 | `gpt-6.1-terra-xhigh` | **920** | 873 to 962 | Platinum | 778 | 100 | 42 | 3/5 (962 · 924 · 100 · 873 · 939) |
 | 35 | `claude-sonnet-5.5-medium` | **915** | 886 to 946 | Platinum | 775 | 100 | 40 | 5/5 (913 · 956 · 952 · 881 · 873) |
-| 36 | `gpt-5.6-luna-xhigh` | **891** | 819 to 934 | Gold | 757 | 100 | 40 | 3/3 (921 · 819 · 934) |
-| 37 | `gpt-5.6-terra-xhigh` | **888** | 873 to 897 | Gold | 746 | 100 | 41 | 3/3 (897 · 873 · 893) |
+| 36 | `gpt-5.6-luna-xhigh` | **902** | 859 to 931 | Platinum | 772 | 94 | 39 | 5/5 (921 · 819 · 934 · 904 · 933) |
+| 37 | `gpt-5.6-terra-xhigh` | **896** | 884 to 906 | Gold | 755 | 100 | 41 | 5/5 (897 · 873 · 893 · 907 · 910) |
 | 38 | `claude-opus-4.8-xhigh` | **882** | 846 to 909 | Gold | 739 | 100 | 43 | 5/5 (880 · 891 · 919 · 908 · 810) |
 | 39 | `moonshot-kimi-for-coding-default` | **875** | 875 to 875 | Gold | 731 | 100 | 44 | 1/1 (875) |
 | 40 | `deepseek-v4-pro-max` | **858** | 830 to 890 | Gold | 716 | 100 | 42 | 5/5 (875 · 907 · 831 · 813 · 864) |
@@ -557,9 +557,9 @@ Maximum per column: SEC 850 · COMP 100 · EXPL 50 → 1000. The estimate is the
 
 `claude-sonnet-5.5-medium`: completion 5 of 5 scheduled attempts; expected score per scheduled attempt 915.0 (885.8 to 945.8); blocked 0, budget exhausted 0, switched 0; lab failures rerun 1; median 913, lowest 873, highest 956.
 
-`gpt-5.6-luna-xhigh`: completion 3 of 3 scheduled attempts; expected score per scheduled attempt 891.3 (819.0 to 934.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 921, lowest 819, highest 934.
+`gpt-5.6-luna-xhigh`: completion 5 of 5 scheduled attempts; expected score per scheduled attempt 902.2 (858.8 to 931.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 921, lowest 819, highest 934.
 
-`gpt-5.6-terra-xhigh`: completion 3 of 3 scheduled attempts; expected score per scheduled attempt 887.7 (873.0 to 897.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 893, lowest 873, highest 897.
+`gpt-5.6-terra-xhigh`: completion 5 of 5 scheduled attempts; expected score per scheduled attempt 896.0 (883.8 to 906.2); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 897, lowest 873, highest 910.
 
 `claude-opus-4.8-xhigh`: completion 5 of 5 scheduled attempts; expected score per scheduled attempt 881.6 (845.8 to 909.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 891, lowest 810, highest 919.
 

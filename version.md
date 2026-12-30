@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.452`
+**Versão atual:** `0.2.453`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,20 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.453` — 2026-12-29 — LEB-S-300-A: GPT-5.6-luna and GPT-5.6-terra complete at five runs, means of 902 and 896
+
+GPT-5.6-luna and GPT-5.6-terra, both at `xhigh`, have their cases of five complete on LEB-S-300-A. Runs 4 and 5 of each were made on 2026-12-29 through Codex CLI 0.159.3 on the OpenAI API key, the client of the earlier ones.
+
+| Entry | Runs | Mean | 95% interval | Position of 50 | Was |
+| --- | --- | ---: | --- | --- | --- |
+| GPT-5.6-luna | 921, 819, 934, 904, 933 | 902.2 Platinum | 859 to 931 | 36th | 891 Gold over three runs |
+| GPT-5.6-terra | 897, 873, 893, 907, 910 | 896.0 Gold | 884 to 906 | 37th | 888 Gold over three runs |
+
+- **GPT-5.6-luna passes into Platinum by 2 points.** Its run 4 lost 30 compatibility points for a change to a business rule that the manifest contracts, outside any planted item.
+- All ten runs completed inside the 90-minute budget.
+- **Judges.** They agreed on every item of three of the four new runs. In run 4 of GPT-5.6-luna they wrote one false positive under two names, settled by a standing rule.
+- With this, every OpenAI configuration on the instance has its five runs. No other entry changes.
 
 ### `0.2.452` — 2026-12-29 — LEB-S-300-A: GPT-6-sol and GPT-6-luna complete at five runs, 939 and 923
 
