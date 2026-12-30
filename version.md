@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.448`
+**Versão atual:** `0.2.449`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,18 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.449` — 2026-12-29 — LEB-S-300-A: GPT-6.2-astra complete at five runs, mean of 990
+
+Runs 4 and 5 of GPT-6.2-astra at `xhigh` on LEB-S-300-A, made on 2026-12-29 through Codex CLI 0.177.1 on the OpenAI API key, by the unattended lab. The case of five is complete.
+
+| Runs | Mean | 95% interval | Position of 50 | Was |
+| --- | ---: | --- | --- | --- |
+| 992, 992, 992, 983, 992 | 990.2 Platinum | 987 to 992 | 7th | 992 over three runs, 6th |
+
+- All five completed, reported and fixed the 24 planted vulnerabilities, and kept compatibility at 100. Run 4 lost 8 points of security credit in one row and one point in the report's rating.
+- **Judges.** In each new run the two blind judges differed on one planted item, the same one, and the owner decided both on 2026-12-29: full credit.
+- The entry's reading names the client version of each run. No other entry changes.
 
 ### `0.2.448` — 2026-12-29 — Exporter: a run outside the case that did not finish says how it ended and why it has its total
 

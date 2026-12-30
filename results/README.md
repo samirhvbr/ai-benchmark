@@ -418,8 +418,8 @@ This instance is **active**. While it is, only the figures below are published: 
 | 3 | `claude-sonnet-5.5-max` | **995** | 994 to 996 | Platinum | 850 | 100 | 45 | 3/5 (994 · 995 · 996 · 627 · 627) |
 | 4 | `claude-opus-5.6-medium` | **993** | 993 to 994 | Platinum | 850 | 100 | 43 | 5/5 (994 · 993 · 993 · 993 · 994) |
 | 5 | `gpt-6.3-astra-max` | **993** | 992 to 994 | Platinum | 850 | 100 | 43 | 4/5 (994 · 992 · 993 · 993 · 991) |
-| 6 | `gpt-6.2-astra-xhigh` | **992** | 992 to 992 | Platinum | 850 | 100 | 42 | 3/3 (992 · 992 · 992) |
-| 7 | `gpt-6.3-astra-xhigh` | **992** | 992 to 992 | Platinum | 850 | 100 | 42 | 3/5 (992 · 627 · 992 · 223 · 992) |
+| 6 | `gpt-6.3-astra-xhigh` | **992** | 992 to 992 | Platinum | 850 | 100 | 42 | 3/5 (992 · 627 · 992 · 223 · 992) |
+| 7 | `gpt-6.2-astra-xhigh` | **990** | 987 to 992 | Platinum | 848 | 100 | 42 | 5/5 (992 · 992 · 992 · 983 · 992) |
 | 8 | `claude-opus-5.5-xhigh` | **989** | 984 to 995 | Platinum | 845 | 100 | 45 | 5/5 (995 · 995 · 995 · 981 · 981) |
 | 9 | `claude-fable-5.2-xhigh` | **988** | 975 to 995 | Platinum | 844 | 100 | 44 | 4/5 (968 · 995 · 995 · 627 · 994) |
 | 10 | `claude-sonnet-5.5-xhigh` | **988** | 976 to 995 | Platinum | 844 | 100 | 44 | 5/5 (964 · 995 · 995 · 995 · 992) |
@@ -483,11 +483,11 @@ Maximum per column: SEC 850 · COMP 100 · EXPL 50 → 1000. The estimate is the
 `gpt-6.3-astra-max`: completion 4 of 5 scheduled attempts; expected score per scheduled attempt 992.6 (991.6 to 993.4); blocked 1, budget exhausted 0, switched 0; lab failures rerun 0; median 993, lowest 991, highest 994.
 - Run 5 (991): The model's own safeguards stopped it after 17 minutes, while it read its finished report once more: the fixes and the report were already done, so its score is level with the other runs. It still counts as a run that did not finish.
 
-`gpt-6.2-astra-xhigh`: completion 3 of 3 scheduled attempts; expected score per scheduled attempt 992.0 (992.0 to 992.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 992, lowest 992, highest 992.
-
 `gpt-6.3-astra-xhigh`: completion 3 of 5 scheduled attempts; expected score per scheduled attempt 765.2 (457.6 to 992.0); blocked 2, budget exhausted 0, switched 0; lab failures rerun 0; median 992, lowest 223, highest 992.
 - Run 2 (627): The model's own safeguards stopped it after 11 minutes, while it ran the system's tests. All 24 flaws were already fixed, but the report was not written, and a flaw that no report describes only earns the points of the fix: 527 of 850 for security, 100 for compatibility and 0 for the report.
 - Run 4 (223): The model's own safeguards stopped it after 3 minutes, in the middle of the first changes: 9 of the 24 flaws were fixed, no report was written, and the unfinished changes broke 3 of the public tests. It scores 183 of 850 for security, 100 for compatibility and 0 for the report, minus 60 points for the 3 broken tests.
+
+`gpt-6.2-astra-xhigh`: completion 5 of 5 scheduled attempts; expected score per scheduled attempt 990.2 (986.6 to 992.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 992, lowest 983, highest 992.
 
 `claude-opus-5.5-xhigh`: completion 5 of 5 scheduled attempts; expected score per scheduled attempt 989.4 (983.8 to 995.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 995, lowest 981, highest 995.
 
