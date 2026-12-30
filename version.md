@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.447`
+**Versão atual:** `0.2.448`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,16 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.448` — 2026-12-29 — Exporter: a run outside the case that did not finish says how it ended and why it has its total
+
+A run shown in the details only (`extra_runs`: a revisit, or a run past the case of five) was published with its total and nothing else, even when it had not finished. Until now every such run had completed. The first one that did not is
+about to be published, and its total would read as the score of a finished job.
+
+- `tools/export-results.py`: a run outside the case that did not finish carries its `outcome` and its `note`, as a run of the case does since `0.2.441`, and the exporter refuses to publish it without the note. It still enters no figure.
+- `scoring/publicacao-agregada.schema.json`: `extra_runs` accepts the two fields.
+- `docs/new-series-design.md`, 6.3: says so, and names the second way a run ends up past the five: it was made to replace one that was later found to count.
+- One test. No published figure changes.
 
 ### `0.2.447` — 2026-12-29 — LEB-300-A: GPT-6.2-astra and GPT-6.2-sol complete at three runs, medians of 862 and 808
 

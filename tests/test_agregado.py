@@ -456,6 +456,26 @@ class SeriesPublishing(unittest.TestCase):
         self.assertEqual([r["run"] for r in entry["runs"]], [1, 2, 3, 4, 5])
         self.assertEqual([(r["run"], r["kind"]) for r in entry["extra_runs"]], [(6, "beyond_case")])
 
+    def test_a_run_outside_the_case_that_did_not_finish_says_so(self):
+        self.build(failed=())
+        self.run_folder(2, 500)
+        run6 = os.path.join(self.archive, "run-6", "run.json")
+        write_json(run6, dict(read_json(run6), outcome="blocked", blocked_at="work"))
+        write_json(os.path.join(self.archive, "outside-case.json"),
+                   {"entries": [{"runs": [6], "kind": "beyond_case", "decided_by": "the owner, in chat", "reason": "a sixth run"}]})
+        code, err = self.export("--publish-aggregate", self.INSTANCE)
+        self.assertNotEqual(code, 0)
+        self.assertIn("run-notes.json", err)
+        note = {"en": "Stopped after 3 minutes.", "pt_BR": "Interrompida aos 3 minutos."}
+        write_json(os.path.join(self.priv, self.INSTANCE, "run-notes.json"), {"claude-test-high": {"6": note}})
+        code, err = self.export("--publish-aggregate", self.INSTANCE)
+        self.assertEqual(code, 0, err)
+        agg = read_json(os.path.join(self.t, "results", "2026", self.INSTANCE, "aggregate.json"))
+        self.assertEqual(validate(agg, read_json(os.path.join(ROOT, "scoring", "publicacao-agregada.schema.json"))), [])
+        entry = agg["agents"][0]
+        self.assertEqual([(r["run"], r["outcome"], r["note"]) for r in entry["extra_runs"]], [(6, "blocked", note)])
+        self.assertEqual(entry["statistics"]["outcomes"]["blocked"], 0)
+
     def test_the_old_every_run_counted_decision_is_refused(self):
         self.build(failed=())
         self.run_folder(2, 500)

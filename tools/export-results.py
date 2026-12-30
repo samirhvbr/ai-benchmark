@@ -824,9 +824,9 @@ def build_aggregate_series(inst, matrix, runs, root, edition=None):
         return {"run": x["run"], "total": x["card"]["total"], "grade": x["card"]["grade"], "cost_usd": costs(x), "wall_minutes": times(x),
                 "started": session_times(x["meta"])[0], "ended": session_times(x["meta"])[1], "tokens": tokens_of(x["meta"])}
 
-    def case_line(x):
-        """A run of the case: one that did not finish also says how it ended and why it has the total it has, so that nobody reads the score of
-        the folder it left as the score of a finished job."""
+    def full_line(x):
+        """A run of the entry, of the case or shown outside it: one that did not finish also says how it ended and why it has the total it has, so
+        that nobody reads the score of the folder it left as the score of a finished job."""
         line, note = run_line(x), (side["run-notes"].get(x["agent"]) or {}).get(str(x["run"]))
         if outcome_of(x) != "completed":
             if not note:
@@ -857,9 +857,9 @@ def build_aggregate_series(inst, matrix, runs, root, edition=None):
             sys.exit("[export] %s/%s has no completed run: there is no quality to publish" % (inst.name, agent))
         totals = sorted(x["card"]["total"] for x in agent_runs)
         score = int(round(quality["mean"]))
-        stray = sorted(set(side["run-notes"].get(agent) or {}) - {str(x["run"]) for x in agent_runs})
+        stray = sorted(set(side["run-notes"].get(agent) or {}) - {str(x["run"]) for x in all_runs})
         if stray:
-            sys.exit("[export] %s names no run of %s's case: %s" % (os.path.join(root, inst.name, "run-notes.json"), agent, ", ".join(stray)))
+            sys.exit("[export] %s names no run of %s: %s" % (os.path.join(root, inst.name, "run-notes.json"), agent, ", ".join(stray)))
         # The categories are read next to the estimate, so they are the means of the same runs: the completed ones.
         cats = {c: [x["card"]["categories"][c]["score"] for x in agent_runs if outcome_of(x) == "completed"] for c in first["card"]["categories"]}
         token_rows = [tokens_of(x["meta"]) for x in agent_runs]
@@ -878,8 +878,8 @@ def build_aggregate_series(inst, matrix, runs, root, edition=None):
                                                                             "budget_exhausted", "switched")},
                                 "lab_failures_rerun": failures,
                                 "median": int(statistics.median_low(totals)), "min": totals[0], "max": totals[-1]},
-                 "runs": [case_line(x) for x in agent_runs]}
-        extra = [dict(run_line(x), kind=outside[x["run"]]) for x in all_runs if x["run"] in outside]
+                 "runs": [full_line(x) for x in agent_runs]}
+        extra = [dict(full_line(x), kind=outside[x["run"]]) for x in all_runs if x["run"] in outside]
         if extra:
             entry["extra_runs"] = extra
         block = agent_runs[0]["meta"].get("model") or {}

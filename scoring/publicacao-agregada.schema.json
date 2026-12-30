@@ -362,8 +362,38 @@
                     "Reprovada"
                   ]
                 },
+                "outcome": {
+                  "description": "How a run outside the case that did not finish ended, as in `runs`. Absent when the run completed.",
+                  "type": "string",
+                  "enum": [
+                    "blocked",
+                    "budget_exhausted",
+                    "switched"
+                  ]
+                },
+                "note": {
+                  "type": "object",
+                  "description": "Why the run has the total it has, as in `runs`: the exporter asks for one in every run with an outcome.",
+                  "required": [
+                    "en",
+                    "pt_BR"
+                  ],
+                  "properties": {
+                    "en": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 500
+                    },
+                    "pt_BR": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 500
+                    }
+                  },
+                  "additionalProperties": false
+                },
                 "kind": {
-                  "description": "Why the run is outside the case: `revisit`, one dated run made later from the owner's list, or `beyond_case`, a run past the case of five (two merged entries).",
+                  "description": "Why the run is outside the case: `revisit`, one dated run made later from the owner's list, or `beyond_case`, a run past the case of five (two merged entries, or a run made to replace one that was later found to count).",
                   "type": "string",
                   "enum": [
                     "beyond_case",
