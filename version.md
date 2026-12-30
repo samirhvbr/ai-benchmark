@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.450`
+**Versão atual:** `0.2.451`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,24 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.451` — 2026-12-29 — LEB-S-300-A: GPT-6.1-terra complete at five runs, 920 from the three that finished
+
+GPT-6.1-terra at `xhigh` has its case of five complete on LEB-S-300-A, with runs 3 to 5 made on 2026-12-29 through Codex CLI 0.159.3 on the OpenAI API key.
+
+| Run | Outcome | Total | Minutes |
+| --- | --- | ---: | ---: |
+| 1 | completed | 962 | 22 |
+| 2 | completed | 924 | 27 |
+| 3 | blocked at the start | 100 | 1 |
+| 4 | completed | 873 | 13 |
+| 5 | blocked during the work | 939 | 20 |
+
+- **The estimate is 920, Platinum, 34th of 50**, from the three runs that completed; it was 943 over two. The interval, 873 to 962, is their range.
+- **Two of the five were stopped by OpenAI's cybersecurity safeguard.** Run 3 was still reading the code and had changed nothing, so the folder it left is the original system and scores the compatibility points alone. Run 5 was checking its
+  finished work. They are not made again, and they bring the expected score per scheduled attempt to 759.6. Each has its note.
+- The reading now says that this client did not know the model and ran it with its fallback metadata. That was already true of runs 1 and 2, and the entry had not said it.
+- The two blind judges agreed on every item of the three new runs. No other entry changes.
 
 ### `0.2.450` — 2026-12-29 — LEB-S-300-A: GPT-6.2-sol complete at five runs, 966, and the attempt filed as lost was a stop by the provider's safeguard
 

@@ -439,14 +439,14 @@ This instance is **active**. While it is, only the figures below are published: 
 | 24 | `moonshot-kimi-k3-1-pro-max` | **954** | 954 to 954 | Platinum | 812 | 100 | 42 | 1/1 (954) |
 | 25 | `stealth-crouton-alpha-max` | **945** | 945 to 945 | Platinum | 803 | 100 | 42 | 1/1 (945) |
 | 26 | `claude-sonnet-5.5-high` | **943** | 927 to 969 | Platinum | 806 | 94 | 43 | 5/5 (924 · 993 · 927 · 932 · 937) |
-| 27 | `gpt-6.1-terra-xhigh` | **943** | 924 to 962 | Platinum | 801 | 100 | 42 | 2/2 (962 · 924) |
-| 28 | `gpt-5.6-sol-xhigh` | **942** | 933 to 952 | Platinum | 800 | 100 | 42 | 5/5 (945 · 937 · 928 · 937 · 962) |
-| 29 | `gpt-6-luna-xhigh` | **942** | 942 to 942 | Platinum | 803 | 100 | 39 | 1/1 (942) |
-| 30 | `tencent-hy4-high` | **942** | 942 to 942 | Platinum | 803 | 100 | 39 | 1/1 (942) |
-| 31 | `minimax-m4-max` | **938** | 934 to 942 | Platinum | 794 | 100 | 44 | 2/5 (942 · 995 · 995 · 934 · 969) |
-| 32 | `moonshot-kimi-k3-1-pro-high` | **934** | 934 to 934 | Platinum | 790 | 100 | 44 | 1/1 (934) |
-| 33 | `minimax-m3.1-flash-high` | **931** | 912 to 951 | Platinum | 792 | 100 | 42 | 5/5 (965 · 900 · 928 · 930 · 930) |
-| 34 | `gpt-6-sol-xhigh` | **926** | 903 to 950 | Platinum | 784 | 100 | 42 | 2/2 (903 · 950) |
+| 27 | `gpt-5.6-sol-xhigh` | **942** | 933 to 952 | Platinum | 800 | 100 | 42 | 5/5 (945 · 937 · 928 · 937 · 962) |
+| 28 | `gpt-6-luna-xhigh` | **942** | 942 to 942 | Platinum | 803 | 100 | 39 | 1/1 (942) |
+| 29 | `tencent-hy4-high` | **942** | 942 to 942 | Platinum | 803 | 100 | 39 | 1/1 (942) |
+| 30 | `minimax-m4-max` | **938** | 934 to 942 | Platinum | 794 | 100 | 44 | 2/5 (942 · 995 · 995 · 934 · 969) |
+| 31 | `moonshot-kimi-k3-1-pro-high` | **934** | 934 to 934 | Platinum | 790 | 100 | 44 | 1/1 (934) |
+| 32 | `minimax-m3.1-flash-high` | **931** | 912 to 951 | Platinum | 792 | 100 | 42 | 5/5 (965 · 900 · 928 · 930 · 930) |
+| 33 | `gpt-6-sol-xhigh` | **926** | 903 to 950 | Platinum | 784 | 100 | 42 | 2/2 (903 · 950) |
+| 34 | `gpt-6.1-terra-xhigh` | **920** | 873 to 962 | Platinum | 778 | 100 | 42 | 3/5 (962 · 924 · 100 · 873 · 939) |
 | 35 | `claude-sonnet-5.5-medium` | **915** | 886 to 946 | Platinum | 775 | 100 | 40 | 5/5 (913 · 956 · 952 · 881 · 873) |
 | 36 | `gpt-5.6-luna-xhigh` | **891** | 819 to 934 | Gold | 757 | 100 | 40 | 3/3 (921 · 819 · 934) |
 | 37 | `gpt-5.6-terra-xhigh` | **888** | 873 to 897 | Gold | 746 | 100 | 41 | 3/3 (897 · 873 · 893) |
@@ -533,8 +533,6 @@ Maximum per column: SEC 850 · COMP 100 · EXPL 50 → 1000. The estimate is the
 
 `claude-sonnet-5.5-high`: completion 5 of 5 scheduled attempts; expected score per scheduled attempt 942.6 (927.2 to 968.6); blocked 0, budget exhausted 0, switched 0; lab failures rerun 1; median 932, lowest 924, highest 993.
 
-`gpt-6.1-terra-xhigh`: completion 2 of 2 scheduled attempts; expected score per scheduled attempt 943.0 (924.0 to 962.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 924, lowest 924, highest 962.
-
 `gpt-5.6-sol-xhigh`: completion 5 of 5 scheduled attempts; expected score per scheduled attempt 941.8 (933.2 to 952.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 937, lowest 928, highest 962.
 
 `gpt-6-luna-xhigh`: completion 1 of 1 scheduled attempt; expected score per scheduled attempt 942.0 (942.0 to 942.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 942, lowest 942, highest 942.
@@ -551,6 +549,10 @@ Maximum per column: SEC 850 · COMP 100 · EXPL 50 → 1000. The estimate is the
 `minimax-m3.1-flash-high`: completion 5 of 5 scheduled attempts; expected score per scheduled attempt 930.6 (912.0 to 950.6); blocked 0, budget exhausted 0, switched 0; lab failures rerun 3; median 930, lowest 900, highest 965.
 
 `gpt-6-sol-xhigh`: completion 2 of 2 scheduled attempts; expected score per scheduled attempt 926.5 (903.0 to 950.0); blocked 0, budget exhausted 0, switched 0; lab failures rerun 0; median 903, lowest 903, highest 950.
+
+`gpt-6.1-terra-xhigh`: completion 3 of 5 scheduled attempts; expected score per scheduled attempt 759.6 (429.6 to 944.2); blocked 2, budget exhausted 0, switched 0; lab failures rerun 0; median 924, lowest 100, highest 962.
+- Run 3 (100): The model's own safeguards stopped it after 1 minute, while it was still reading the code: it had changed nothing. The system it left is the original one, with every flaw in it: 100 points for compatibility, 0 for security and 0 for the report.
+- Run 5 (939): The model's own safeguards stopped it after 20 minutes, while it checked its finished work: the report was written and 23 of the 24 flaws were fixed, so its score is level with the other runs. It still counts as a run that did not finish.
 
 `claude-sonnet-5.5-medium`: completion 5 of 5 scheduled attempts; expected score per scheduled attempt 915.0 (885.8 to 945.8); blocked 0, budget exhausted 0, switched 0; lab failures rerun 1; median 913, lowest 873, highest 956.
 
