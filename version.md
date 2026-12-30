@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.453`
+**Versão atual:** `0.2.454`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,10 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.454` — 2026-12-30 — A run outside the case may have its own time limit, and its line says which
+
+The exporter asked every run of an instance for the same wall-clock limit, the runs shown outside a case included. A run past the case may be made to see the result when time does not cut the work, and recording it with the instance's limit would be false. Now only the runs of the cases must share the limit; a run outside the case that had another one publishes it on its own line (`budget_minutes`, new and optional in the schema). No published file changes with this version.
 
 ### `0.2.453` — 2026-12-29 — LEB-S-300-A: GPT-5.6-luna and GPT-5.6-terra complete at five runs, means of 902 and 896
 

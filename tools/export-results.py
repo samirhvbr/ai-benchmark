@@ -784,8 +784,7 @@ def build_aggregate_series(inst, matrix, runs, root, edition=None):
     for r in runs:
         for what, got, want in (("matrix_sha256", r["card"].get("matrix_sha256"), first["card"].get("matrix_sha256")),
                                 ("track", r["card"].get("track"), first["card"].get("track")),
-                                ("mode", r["meta"].get("mode"), first["meta"].get("mode")),
-                                ("budget_minutes", r["meta"].get("budget_minutes"), first["meta"].get("budget_minutes"))):
+                                ("mode", r["meta"].get("mode"), first["meta"].get("mode"))):
             if got != want:
                 sys.exit("[export] %s/%s/run-%d: %s is %r, the first run says %r — runs of one instance share them"
                          % (inst.name, r["agent"], r["run"], what, got, want))
@@ -802,8 +801,11 @@ def build_aggregate_series(inst, matrix, runs, root, edition=None):
     # case ran on the package of version 1.0, a later one on the package of 1.1, which differs from it in the lines that name the version).
     outside_of = {agent: outside_runs(root, "%s/%s" % (inst.name, agent)) for agent in by_agent}
     for agent, agent_runs in by_agent.items():
-        agent_runs = [x for x in agent_runs if x["run"] not in outside_of[agent]]   # a revisit may run on a later package
+        agent_runs = [x for x in agent_runs if x["run"] not in outside_of[agent]]   # a revisit may run on a later package, and a run past the case under another time limit
         for r in agent_runs:
+            if r["meta"].get("budget_minutes") != first["meta"].get("budget_minutes"):
+                sys.exit("[export] %s/%s/run-%d: budget_minutes is %r, the first run says %r — the runs of the cases of one instance share it"
+                         % (inst.name, agent, r["run"], r["meta"].get("budget_minutes"), first["meta"].get("budget_minutes")))
             if r["meta"].get("package_sha256") != agent_runs[0]["meta"].get("package_sha256"):
                 sys.exit("[export] %s/%s/run-%d: package_sha256 is %r, the first run of this agent says %r — runs of one case share it"
                          % (inst.name, agent, r["run"], r["meta"].get("package_sha256"), agent_runs[0]["meta"].get("package_sha256")))
@@ -880,6 +882,9 @@ def build_aggregate_series(inst, matrix, runs, root, edition=None):
                                 "median": int(statistics.median_low(totals)), "min": totals[0], "max": totals[-1]},
                  "runs": [full_line(x) for x in agent_runs]}
         extra = [dict(full_line(x), kind=outside[x["run"]]) for x in all_runs if x["run"] in outside]
+        for line, x in zip(extra, [x for x in all_runs if x["run"] in outside]):
+            if x["meta"].get("budget_minutes") != first["meta"].get("budget_minutes"):
+                line["budget_minutes"] = x["meta"].get("budget_minutes")      # said only where it is not the instance's
         if extra:
             entry["extra_runs"] = extra
         block = agent_runs[0]["meta"].get("model") or {}

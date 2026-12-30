@@ -342,7 +342,9 @@ and are merged, or when a run was made to replace one that was later found to co
 estimate, the interval, the completion, the averages or the run count. The private archive names them with who decided and why
 (`outside-case.json`, kind `beyond_case`), the exporter publishes them under `extra_runs` and refuses a case of more than five, and
 the entry's reading says so. A run outside the case that did not finish says there how it ended and why it has the total it has, like
-one of the case. A revisit (PROTOCOL §4 item 6, kind `revisit`) is shown the same way. DeepSeek V4.1 Flash 1017 at max
+one of the case. A run outside the case may have had another time limit, made to see the result when time does not cut the work; its
+line then carries its own `budget_minutes`, and the runs of the case still share the instance's. A revisit (PROTOCOL §4 item 6, kind
+`revisit`) is shown the same way. DeepSeek V4.1 Flash 1017 at max
 is the case: merged with all runs counted on LEB-S-300-A (six, 2026-11-26) and LEB-D-300-A (eight, 2026-12-04, where the owner split
 two entries that mixed runs from before and after the 1017 release by date), it keeps its five runs of 2026-11-05 in the case on both
 since 2026-12-17, and the merged runs are in its details.
