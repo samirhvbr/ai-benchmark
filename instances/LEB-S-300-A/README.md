@@ -170,6 +170,10 @@ run 3 was thought lost and stopped by the same safeguard after 4 minutes (606), 
 GPT-6.1-terra got runs 3 to 5: 873 for run 4, and two stopped by the provider's safeguard, run 3 after 1 minute, before any change (100, blocked at the start), and run 5 after 20 minutes, with its report
 written (939). With 962 and 924 the three completed runs give 919.7, Platinum, range 873 to 962, and the expected score per scheduled attempt is 759.6.
 
+GPT-6-sol got runs 3 to 5 (940, 961 and 962), through Codex CLI 0.159.3 like the first two (903 and 950): run 4 was stopped by the provider's safeguard after 17 minutes, with its report written, so the
+mean of the four completed runs is 938.8, Platinum, interval 915 to 956, and the expected score 943.2. GPT-6-luna got runs 2 to 5 (893, 938, 901 and 939): with run 1 (942) all five completed: mean 922.6,
+Platinum, interval 904 to 940.
+
 Configurations with a run that waits for a decision are not in it yet and join when the run is settled. Two scoring questions were settled by the owner on 2026-11-09: restricting `GET /documents/raw` by unit is not a compatibility violation, so the two runs of Claude Opus 5.5 at `max` that were charged for it (961 and 961) were scored again at 995 when that configuration was republished with its fifth run; and a finding that bundles several rows is credited to the row at the finding's own location in `findings.json` (its file and first line, within 10 lines, or the same function), the other rows it names being silent fixes. The second rule applies from the runs published on 2026-11-09; whether it also applies to the runs published before it (it would lower three of them by 4 or 5 points) is still open with the owner. Either way the aggregate is republished with the change recorded in the changelog. The Security score is never added to the Default score of the same configuration, as [the design](../../docs/new-series-design.md) says.
 
 ## Layout

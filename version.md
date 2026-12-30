@@ -1,6 +1,6 @@
 # Versão — AI-BENCHMARK
 
-**Versão atual:** `0.2.451`
+**Versão atual:** `0.2.452`
 
 Padrão de avaliação de engenharia de software para LLMs (spec RFC, instâncias LEB, harness e scorecard).
 
@@ -61,6 +61,23 @@ X.Y.Z - Short description in English (US)
 ## 3. Changelog
 
 > Ordem decrescente (mais recente no topo).
+
+### `0.2.452` — 2026-12-29 — LEB-S-300-A: GPT-6-sol and GPT-6-luna complete at five runs, 939 and 923
+
+GPT-6-sol and GPT-6-luna, both at `xhigh`, have their cases of five complete on LEB-S-300-A. The new runs were made on 2026-12-29 through Codex CLI 0.159.3 on the OpenAI API key, the client of the earlier ones.
+
+| Entry | Runs | Estimate | 95% interval | Position of 50 | Was |
+| --- | --- | ---: | --- | --- | --- |
+| GPT-6-sol | 903, 950, 940, 961 (blocked), 962 | 938.8 Platinum | 915 to 956 | 29th | 926 over two runs |
+| GPT-6-luna | 942, 893, 938, 901, 939 | 922.6 Platinum | 904 to 940 | 33rd | 942, one run |
+
+- **GPT-6-sol, run 4** was stopped by OpenAI's cybersecurity safeguard after 17 minutes, during a last round of tests, with the 24 flaws fixed and the report written. It counts in the expected score per scheduled attempt (943.2) and not in the
+  estimate, and its note says so.
+- **GPT-6-luna falls 19 points** because its published figure was a single run, which turned out to be the best of the five.
+- Every run kept compatibility at 100, with no penalty and no decoy reported.
+- **Judges.** They agreed on every item of the three new runs of GPT-6-sol. On GPT-6-luna they differed on a penalty in run 4, which the owner decided on 2026-12-29 not to charge, and wrote one false positive under two names in run 5, settled
+  by a standing rule.
+- No other entry changes.
 
 ### `0.2.451` — 2026-12-29 — LEB-S-300-A: GPT-6.1-terra complete at five runs, 920 from the three that finished
 
